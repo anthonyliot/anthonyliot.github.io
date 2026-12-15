@@ -1,0 +1,83 @@
+export const demos = {
+  lorenz: {
+    name: 'Lorenz Attractor', label: '01 / PARTICLES', target: 'lorenz', requires: 'WebGPU + WebGL 2',
+    sizes: [16,32,64,128], range: '4,096 – 2,097,152 particles',
+    summary: 'Steer a cloud of particles through a chaotic flow. OpenCL updates the simulation and OpenGL draws each frame.',
+    detail: 'Andrey Tuganov’s 2013 attractor, adapted for WebGPU and WebGL 2. Each 64-lane group updates position, color and lifetime. Two readbacks feed two vertex buffers. The fixed step is 1/60 s. Only short FP32 sequences have a numerical bound. Long trajectories diverge.'
+  },
+  hello: {
+    name: 'Hello OpenCL', label: '02 / ARITHMETIC', target: 'hello', requires: 'WebGPU',
+    sizes: [16], range: '16 lanes · 4 counts',
+    summary: 'Compare square and cube kernels, from the first input to the last untouched lane.',
+    detail: 'The original host checks 16,384 squares. The smaller run checks counts 0, 1, 10 and 16 for both kernels, including the untouched guard values. Two intentional build failures test exact-source admission and option rejection.'
+  },
+  mm1: {
+    name: 'Matrix multiplication', label: '03 / MM1', target: 'matrix', requires: 'WebGPU · 256 threads',
+    sizes: [16,32,64,128,256,512], range: '16² – 512² elements',
+    summary: 'Compute one dot product per lane and compare every element with a CPU reference.',
+    detail: 'MM1 uses 16 × 16 workgroups and global memory. This driver runs the original square counter inputs. Exact products and partial sums require exact output. Otherwise the binary64 comparison uses a dot-product bound scaled by the sum of absolute products.'
+  },
+  mm2: {
+    name: 'Tiled multiplication', label: '04 / MM2', target: 'matrix', requires: 'WebGPU · 2 KiB shared',
+    sizes: [16,32,64,128,256,512], range: '16² – 512² elements',
+    summary: 'Reuse two 16 × 16 tiles in workgroup memory with synchronized loads and reads.',
+    detail: 'MM2 retains uniform local-memory barriers and 256 lanes per group. Square workloads satisfy the audited M ≥ K ≥ N stride restriction. Every result is checked with the MM1 numerical policy.'
+  }
+};
+export function mobile(nav) {
+  return /Android|iPhone|iPod|iPad|Mobile/i.test(nav.userAgent) || (nav.platform==='MacIntel' && nav.maxTouchPoints>1);
+}
+export function initial(id, small) {
+  return id==='hello'?16:id==='lorenz'?(small?16:32):64;
+}
+export function requireGPU(secure, gpu) {
+  if (!secure) throw Error('WebGPU requires HTTPS or a secure loopback address.');
+  if (!gpu) throw Error('WebGPU is unavailable. Use a browser and device with WebGPU enabled.');
+}
+export function workload(side, small, limits) {
+  if (!demos.lorenz.sizes.includes(side)) throw Error('Unsupported cube side');
+  const particles=side**3, groups=particles/64, vector=16*particles;
+  const host=36*particles, gpu=host, vbo=32*particles, mapped=vector, upload=32*particles;
+  // Reserve space for the runtime, transient host copies, staging and canvas.
+  // No portable API reports the amount of device memory still free.
+  const heap=Math.max(48*2**20, host + upload + 16*2**20);
+  const budget=(small?128:512)*2**20;
+  const peak=heap+gpu+vbo+mapped+upload+32*2**20;
+  if (![peak,heap,groups,vector].every(Number.isSafeInteger) || heap>160*2**20 || peak>budget)
+    throw Error('Workload exceeds the conservative memory budget. Select a smaller cube.');
+  const required={maxBufferSize:vector,maxStorageBufferBindingSize:vector,
+    maxComputeWorkgroupSizeX:64,maxComputeInvocationsPerWorkgroup:64,
+    maxComputeWorkgroupsPerDimension:groups,maxStorageBuffersPerShaderStage:3,
+    maxUniformBufferBindingSize:80,maxUniformBuffersPerShaderStage:1,maxBindingsPerBindGroup:4};
+  if (limits) for (const [name,min] of Object.entries(required))
+    if (!Number.isSafeInteger(limits[name]) || limits[name]<min) throw Error(name+' must be at least '+min);
+  return {particles,groups,host,gpu,vbo,mapped,upload,heap,peak,budget,required};
+}
+export function lifecycle() {
+  let phase='idle', paused=false, hidden=false;
+  return {
+    get phase(){ return phase; },
+    get paused(){ return hidden || paused; },
+    start(){ if (phase==='running'||phase==='retiring') return false;
+      phase='running'; paused=false; return true; },
+    pause(value){ if (phase==='running') paused=value; },
+    visibility(value){ hidden=value; },
+    stop(){ if (phase!=='running') return false; phase='retiring'; return true; },
+    finish(){ phase='finished'; }
+  };
+}
+export async function asset(url, expected) {
+  const response=await fetch(url);
+  const name=new URL(url).pathname.split('/').pop();
+  if (!response.ok) throw Error(name+' HTTP '+response.status);
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+    b=>b.toString(16).padStart(2,'0')).join('');
+  if (hash!==expected) throw Error(name+' failed integrity verification. Reload the gallery.');
+  return bytes;
+}
+export function diagnostic(report, trace, category) {
+  const snapshot=trace?.snapshot();
+  if (snapshot && category!=='ALL') snapshot.records=snapshot.records.filter(r=>r.category===category);
+  return JSON.stringify({...report,trace:snapshot,filter:snapshot?category:undefined},null,2);
+}

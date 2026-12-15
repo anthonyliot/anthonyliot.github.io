@@ -1,0 +1,58 @@
+{
+  "version": "0.3.0",
+  "revision": "f6a19e0529381583d7623228671d780908c4f935",
+  "channel": "pages",
+  "toolchain": {
+    "emscripten": "7.0.5-git",
+    "emdawn": "v20261105.214757",
+    "clspv": "1d4213252ab5a849f9c2749859e0e0bf07db3538",
+    "naga": "31.0.1",
+    "spirvTools": "v2026.4"
+  },
+  "demos": {
+    "lorenz": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Tuganov zlib and GLM MIT with notices. Owner release required.",
+      "preview": "lorenz.jpg",
+      "production": {
+        "path": "lorenz/production",
+        "main.js": "c032edaf9f974edb7633bd32ab6c5fe9d2da33046a939848785c8e9e7f6f9884",
+        "main.wasm": "fe214370667a7945a9f2ab04da9719db5be8c6d7421673b5ca67bf0f84e80ce0"
+      },
+      "shader": "01e8eaafe5cfc2763e0542324fbdba1f55a392db80704b2112d5aee4cf899e0e"
+    },
+    "hello": {
+      "cleared": false,
+      "enabled": false,
+      "rights": "Historical WG rights unresolved."
+    },
+    "mm1": {
+      "cleared": false,
+      "enabled": false,
+      "rights": "Historical WG rights unresolved."
+    },
+    "mm2": {
+      "cleared": false,
+      "enabled": false,
+      "rights": "Historical WG rights unresolved."
+    }
+  },
+  "bundle": "v-f55a3b69fc45882afc02",
+  "prefix": "/opencl-webgpu/",
+  "hashes": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo.html": "2f69f2d53c2c2933d1762aca643d25478704959965b3f241dc6124591de4714b",
+    "index.html": "2f69f2d53c2c2933d1762aca643d25478704959965b3f241dc6124591de4714b",
+    "v-f55a3b69fc45882afc02/catalog.json": "1c55f180c76efb7ac08a134b9e82576b2f12b9821e61a2e06b89c6a6e8815ead",
+    "v-f55a3b69fc45882afc02/engine.html": "ad6c7115baeee04ac7bdca9cc91bf8d6cd079d377e4abaaec041a188c6a25641",
+    "v-f55a3b69fc45882afc02/engine.mjs": "a9fb5fd3f3c2db94eb3386ede41bfae9d293f4b8614f1d7619d4b8442bbca0eb",
+    "v-f55a3b69fc45882afc02/gallery.mjs": "fe52c0171dfd73b35a9ff04c60f15581f7ab47e9550f0d5441b6d741ce513672",
+    "v-f55a3b69fc45882afc02/lorenz.jpg": "5db1757cc37a07e030077a3d9e270c23ec858a7d90b9394452140be5e78d26e0",
+    "v-f55a3b69fc45882afc02/lorenz/production/main.js": "c032edaf9f974edb7633bd32ab6c5fe9d2da33046a939848785c8e9e7f6f9884",
+    "v-f55a3b69fc45882afc02/lorenz/production/main.wasm": "fe214370667a7945a9f2ab04da9719db5be8c6d7421673b5ca67bf0f84e80ce0",
+    "v-f55a3b69fc45882afc02/model.mjs": "fcb7dad9e8a23ea00ad509e3c22292de397367f17d03ca12ad7f2fb070f2614b",
+    "v-f55a3b69fc45882afc02/NOTICE.txt": "abe2e013c0768333ef67af3ddc2be26757098ff36d4927c6579bb617c20d3b07",
+    "v-f55a3b69fc45882afc02/style.css": "e8c6185cc323782bdec116f140f44a2910085e4defa8244c9b9b7c7928f6b844"
+  }
+}

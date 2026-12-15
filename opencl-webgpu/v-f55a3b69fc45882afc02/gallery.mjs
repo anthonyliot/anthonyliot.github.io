@@ -1,0 +1,186 @@
+import {demos,initial,mobile,requireGPU,workload,lifecycle,diagnostic} from './model.mjs';
+const $=id=>document.getElementById(id);
+const base=new URL('.',import.meta.url);
+const file=name=>new URL(name,base).href;
+let catalog;
+try {
+  const response=await fetch(file('catalog.json'));
+  if(!response.ok) throw Error('Catalog HTTP '+response.status);
+  catalog=await response.json();
+  $('version').textContent='v'+catalog.version+' · '+catalog.revision.slice(0,9)+' · '+catalog.channel;
+  const id=new URL(location.href).searchParams.get('demo');
+  if(location.pathname.endsWith('demo.html')) demo(id);
+  else home();
+  $('loading').hidden=true;
+} catch(e) { $('loading').textContent='Unable to load demo. '+e.message; }
+function home(){
+  $('gallery').hidden=false;
+  for(const [id,d] of Object.entries(demos)) {
+    const entry=catalog.demos[id];
+    const card=document.createElement('article');
+    const link='./demo.html?demo='+id;
+    card.className=id==='lorenz'?'feature':'';
+    card.innerHTML=(entry.enabled?'<a class="art" href="'+link+'"><img alt="'+d.name+' GPU output" src="'+file(entry.preview)+'"></a>':'')+
+      '<div class="copy"><div class="eyebrow">'+d.label+'</div><h2>'+d.name+'</h2><p>'+d.summary+
+      '</p><small>'+d.requires+'<br>'+d.range+'</small><div class="links">'+
+      (entry.enabled?'<a class="launch" href="'+link+'">Launch <span>↗</span></a>':'<span>Local only · rights pending</span>')+
+      '<a href="#'+id+'">Notes</a></div></div>';
+    $('cards').append(card);
+    const note=document.createElement('details');
+    note.id=id;
+    note.innerHTML='<summary>'+d.name+'</summary><p>'+d.detail+'</p>';
+    $('notes').append(note);
+  }
+  function jump(){
+    const el=$(location.hash.slice(1));
+    if (el?.tagName==='DETAILS') { el.open=true; el.scrollIntoView(); }
+  }
+  addEventListener('hashchange',jump);jump();
+}
+function demo(id) {
+  const entry=catalog.demos[id], d=demos[id];
+  if(!Object.hasOwn(catalog.demos,id) || !entry.enabled) throw Error('Unavailable in this distribution.');
+  const small=mobile(navigator), moving=id==='lorenz';
+  const life=lifecycle();
+  let frame,controls,report,paused=false,timeout,logTime=0;
+  const probe=moving?document.createElement('canvas').getContext('webgl2'):null;
+  const webgl=moving?{available:!!probe, maxVertexAttribs:probe?.getParameter(probe.MAX_VERTEX_ATTRIBS),
+    maxViewport:probe?Array.from(probe.getParameter(probe.MAX_VIEWPORT_DIMS)):[]}:null;
+  document.title=d.name+' · OpenCL → WebGPU';
+  $('demo').hidden=false;
+  $('title').textContent=d.name;
+  $('label').textContent=d.label;
+  $('description').textContent=d.summary;
+  $('poster').src=file(entry.preview);
+  $('hint').textContent=moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
+    id==='hello'?'Square above, cube below. Bar height uses a square-root scale.':'Output heatmap · darker cells have smaller values. Timings are wall clock.';
+  $('info').href='./#'+id;
+  $('wide').hidden=!moving;
+  $('modeLabel').hidden=!entry.debug;
+  if(!entry.debug) $('mode').querySelector('[value=debug]').remove();
+  $('mode').value=entry.debug && new URL(location.href).searchParams.has('debug')?'debug':'production';
+  for (const size of d.sizes) {
+    const opt=new Option(moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
+    if (moving) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
+    $('size').add(opt);
+  }
+  $('size').value=initial(id,small);
+  const display=v=>v==null?'—':v.toLocaleString(undefined,{maximumFractionDigits:2});
+  function makeReport(){
+    const mode=$('mode').value, size=Number($('size').value), files=entry[mode];
+    return {demo:id,name:d.name,mode,size,mobile:small,version:catalog.version,revision:catalog.revision,
+      toolchain:catalog.toolchain,wasm:files['main.wasm'],shader:entry.shader,
+      browser:navigator.userAgent,platform:navigator.platform,webgpu:!!navigator.gpu,secure:isSecureContext,
+      webgl,
+      memory:moving?workload(size,small):null,waits:0,compilation:[],errors:[],cleanup:null,pass:null};
+  }
+  function trace(){return report.mode==='debug'?frame?.contentWindow?.clDiagnostic:null;}
+  function updateLog(){
+    if (!$('debug').open) return;
+    const text=diagnostic(report,trace(),$('filter').value);
+    $('log').textContent=text.length>32000?text.slice(0,32000)+'… Export for all captured records.':text;
+  }
+  function draw(){
+    const running=life.phase==='running', busy=running || life.phase==='retiring';
+    const f=report.frames, m=report.matrix;
+    $('run').hidden=busy;
+    $('reset').disabled=!frame || life.phase==='retiring' || (busy && (!moving || !f?.count));
+    $('pause').hidden=!running || !moving || !f?.count;
+    $('pause').textContent=paused?'Resume':'Pause';
+    for (const key of ['mode','size','stacks']) $(key).disabled=busy;
+    $('stacksLabel').hidden=$('filterLabel').hidden=report.mode!=='debug';
+    const status=report.errors[0] || (life.phase==='retiring'?'Finishing in-flight work…':
+      running?(controls?.parked?'Paused':f?.count?'Running':'Starting GPU work…'):
+      report.pass?(moving?'Stopped · cleanup verified':'Verified · cleanup complete'):
+      report.memory?'Estimated peak '+display(report.memory.peak/2**20)+' MiB · capacity checked at start':'Ready');
+    if ($('state').value!==status) $('state').value=status;
+    $('state').className=report.errors.length?'error':'';
+    $('device').textContent=[d.requires,report.adapter?.vendor,report.adapter?.architecture,report.webgl?.version].filter(Boolean).join(' · ');
+    const values=moving?[['Rendered FPS',f?.fps],['Frame · ms',f?.frameMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
+      ['Particles',report.memory.particles],['Read · B/frame',f?.count?f.readBytes/f.count:null],['GL upload · B/frame',f?.count?f.uploadBytes/f.count:null]]:
+      id==='hello'?[['Original squares',report.checks?.original],['Comparisons',report.comparisons],['Events',report.checks?.events]]:
+      [['Elements verified',report.comparisons],['Dispatch + finish · ms',m?.dispatchFinishMs],['Max abs. error',m?.maxError],
+       ['Upload + alloc · ms',m?.allocationUploadMs],['Readback · ms',m?.readbackMs],['Host total · ms',m?.totalMs]];
+    $('metrics').innerHTML=values.map(([key,v])=>'<div>'+key+'<strong>'+display(v)+'</strong></div>').join('');
+    if (f?.count || report.comparisons) $('mount').style.visibility='visible';
+    if(!running || ($('debug').open && performance.now()-logTime>1000)) {
+      logTime=performance.now();updateLog();
+    }
+  }
+  function configure(){
+    report=makeReport();
+    try {
+      requireGPU(report.secure,report.webgpu);
+      if (moving && !webgl.available) throw Error('WebGL 2 is unavailable on this device.');
+      if (moving && (webgl.maxVertexAttribs<2 || webgl.maxViewport.some(n=>n<1024)))
+        throw Error('WebGL 2 viewport or vertex inputs are insufficient.');
+    } catch(e) { report.errors.push(e.message); }
+    $('run').disabled=!!report.errors.length;
+    draw();
+  }
+  function clear(){
+    clearTimeout(timeout);
+    frame?.remove();frame=null;controls=null;paused=false;
+    $('mount').style.visibility='hidden';
+    configure();
+  }
+  $('mode').onchange=$('size').onchange=clear;
+  $('run').onclick=()=>{
+    if (!life.start()) return;
+    clear();
+    controls={paused:document.hidden,stop:false};
+    life.visibility(document.hidden);
+    frame=document.createElement('iframe');
+    frame.title=d.name+' output';
+    frame.onload=()=>{
+      if(!frame?.contentWindow?.execute) return done('Unable to load the demo engine');
+      frame.contentWindow.execute({r:report,controls,draw,done,stacks:$('stacks').checked,files:entry[report.mode]});
+    };
+    function done(error){
+      clearTimeout(timeout);
+      if(error)report.errors.push(error);
+      const reset=life.phase==='retiring';
+      life.finish();
+      draw();
+      if(reset) $('mount').style.visibility='hidden';
+    }
+    timeout=setTimeout(()=>{
+      if (!report.frames?.count && life.phase==='running') {
+        report.errors.push('Startup delayed. Waiting for outstanding GPU work to retire.');
+        controls.stop=true;draw();
+      }
+    },45000);
+    frame.src=file('engine.html');
+    $('mount').append(frame);
+    draw();
+  };
+  function sync(){
+    life.visibility(document.hidden);
+    if(controls)controls.paused=life.paused;
+  }
+  document.addEventListener('visibilitychange',sync);
+  addEventListener('pagehide',e=>{if(controls){controls.paused=true;if(!e.persisted)controls.stop=true;}});
+  addEventListener('pageshow',sync);
+  $('pause').onclick=()=>{paused=!paused;life.pause(paused);sync();draw();};
+  $('reset').onclick=()=>{
+    if (life.stop()) { controls.stop=true;draw(); }
+    else clear();
+  };
+  addEventListener('keydown',e=>{if(e.key==='Escape' && controls && moving)controls.stop=true;});
+  $('wide').onclick=async()=>{
+    const stage=$('stage');
+    if(document.fullscreenElement) return document.exitFullscreen();
+    if(stage.requestFullscreen && !stage.classList.contains('expanded'))
+      try {await stage.requestFullscreen();return;} catch { /* use the in-page control on iOS */ }
+    $('wide').textContent=stage.classList.toggle('expanded')?'Exit full screen':'Full screen';
+  };
+  document.onfullscreenchange=()=>{$('wide').textContent=document.fullscreenElement?'Exit full screen':'Full screen';};
+  $('debug').ontoggle=$('filter').onchange=updateLog;
+  $('save').onclick=()=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([diagnostic(report,trace(),$('filter').value)],{type:'application/json'}));
+    a.download=id+'-'+catalog.revision.slice(0,9)+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  };
+  configure();
+}
