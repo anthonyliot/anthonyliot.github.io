@@ -15,11 +15,12 @@ try {
 } catch(e) { $('loading').textContent='Unable to load demo. '+e.message; }
 function home(){
   $('gallery').hidden=false;
-  for(const [id,d] of Object.entries(demos)) {
+  for(const id of ['hello','mm1','mm2','lorenz','qjulia','fluid']) {
+    const d=demos[id];
     const entry=catalog.demos[id];
     const card=document.createElement('article');
     const link='./demo.html?demo='+id;
-    card.className=['lorenz','qjulia'].includes(id)?'feature '+id:'';
+    card.className=['lorenz','qjulia','fluid'].includes(id)?'feature '+id:'';
     card.innerHTML=(entry.enabled?'<a class="art" href="'+link+'"><img alt="'+d.name+' GPU output" src="'+file(entry.preview)+'"></a>':'')+
       '<div class="copy"><div class="eyebrow">'+d.label+'</div><h2>'+d.name+'</h2><p>'+d.summary+
       '</p><small>'+d.requires+'<br>'+d.range+'</small><div class="links">'+
@@ -40,7 +41,7 @@ function home(){
 function demo(id) {
   const entry=catalog.demos[id], d=demos[id];
   if(!Object.hasOwn(catalog.demos,id) || !entry.enabled) throw Error('Unavailable in this distribution.');
-  const small=mobile(navigator), moving=id==='lorenz', julia=id==='qjulia', graphical=moving||julia;
+  const small=mobile(navigator), moving=id==='lorenz', julia=id==='qjulia', fluid=id==='fluid', graphical=moving||julia||fluid;
   const life=lifecycle();
   let frame,controls,report,paused=false,timeout,logTime=0;
   const probe=graphical?document.createElement('canvas').getContext('webgl2'):null;
@@ -56,6 +57,13 @@ function demo(id) {
   if(julia)$('run').textContent='Render';
   $('hint').textContent=julia?'Fixed camera · nearest sampling. Resize to scale the view. Timings are wall clock and include readback.':moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
     id==='hello'?'Square above, cube below. Bar height uses a square-root scale.':'Output heatmap · darker cells have smaller values. Timings are wall clock.';
+  $('fluidPanel').hidden=!fluid;
+  $('size').parentElement.hidden=fluid;
+  if(fluid){
+    $('hint').textContent='Drag with one finger or the mouse. Signed divergence shows positive in cyan and negative in orange. '+
+      'Reset to start over after '+(small?120:600)+' steps. Wall times include completion through the first read.';
+    $('view').onchange=$('vectors').onchange=()=>controls?.display?.(Number($('view').value),$('vectors').checked);
+  }
   $('info').href='./#'+id;
   $('wide').hidden=!graphical;
   $('modeLabel').hidden=!entry.debug;
@@ -63,7 +71,8 @@ function demo(id) {
   $('mode').value=entry.debug && new URL(location.href).searchParams.has('debug')?'debug':'production';
   for (const size of d.sizes) {
     const opt=new Option(julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
-    if (moving) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
+    if (moving && size===128) {opt.disabled=true;opt.text+=' · unverified';}
+    else if (moving) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
     $('size').add(opt);
   }
   $('size').value=initial(id,small);
@@ -76,7 +85,26 @@ function demo(id) {
       webgl,
       memory:moving?workload(size,small):null,waits:0,compilation:[],errors:[],cleanup:null,pass:null};
   }
-  function trace(){return report.mode==='debug'?frame?.contentWindow?.clDiagnostic:null;}
+  function trace(){
+    if(report.mode!=='debug')return null;
+    const source=frame?.contentWindow?.clDiagnostic;
+    if(!fluid||!source)return source;
+    return {snapshot(){
+      const snapshot=source.snapshot(), pipelines=new Map();
+      const commands=[];
+      for(const e of snapshot.records){
+        if(e.category!=='WEBGPU')continue;
+        if(e.action==='pipeline')pipelines.set(e.args.id,e.name);
+        if(e.action!=='dispatch')continue;
+        const kernel=pipelines.get(e.args.pipeline);
+        commands.push({kernel,command:e.command,groups:e.args.x,
+          sweep:kernel==='pressure_solve'?commands.length-2:undefined});
+        if(commands.length===25)break;
+      }
+      report.firstSolve=commands;
+      return snapshot;
+    }};
+  }
   function updateLog(){
     if (!$('debug').open) return;
     const text=diagnostic(report,trace(),$('filter').value);
@@ -88,7 +116,7 @@ function demo(id) {
     $('run').hidden=julia?life.phase==='retiring':busy;
     if(julia)$('run').disabled=!!report.errors.length || (running && (report.busy||!f?.count||controls.paused));
     $('preset').disabled=life.phase==='retiring';
-    $('reset').disabled=!frame || life.phase==='retiring' || (busy && !julia && (!moving || !f?.count));
+    $('reset').disabled=!frame || life.phase==='retiring' || (busy && !julia && (!(moving||fluid) || !f?.count));
     $('pause').hidden=!running || !graphical || !f?.count;
     $('pause').textContent=paused?'Resume':'Pause';
     for (const key of ['mode','size','stacks']) $(key).disabled=busy && !(julia && running && key==='size');
@@ -96,12 +124,18 @@ function demo(id) {
     const status=report.errors[0] || (life.phase==='retiring'?'Finishing in-flight work…':
       running && julia?(controls?.paused?'Paused':report.busy?'Rendering…':f?.count?'Rendered · ready':'Starting GPU work…'):
       running?(controls?.parked?'Paused':f?.count?'Running':'Starting GPU work…'):
-      report.pass?(moving?'Stopped · cleanup verified':'Verified · cleanup complete'):
+      report.limitReached?'Step limit reached · cleanup complete':
+      report.pass?(moving||fluid?'Stopped · cleanup verified':'Verified · cleanup complete'):
       report.memory?'Estimated peak '+display(report.memory.peak/2**20)+' MiB · capacity checked at start':'Ready');
     if ($('state').value!==status) $('state').value=status;
     $('state').className=report.errors.length?'error':'';
     $('device').textContent=[d.requires,report.adapter?.vendor,report.adapter?.architecture,report.webgl?.version].filter(Boolean).join(' · ');
-    const values=julia?[['Renders',f?.count],['Frame · ms',f?.frameMs],['Dispatch submit · ms',f?.submitMs],
+    const values=fluid?[
+      ['Rendered FPS',f?.fps],['Steps / s',f?.stepsPerSecond],['Steps',f?.steps],
+      ['Frame · ms',f?.frameMs],['Step · ms',f?.stepMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
+      ['Grid','96 × 96'],['Sweeps / step',f?.pressureSweeps],['Dispatches',f?.dispatches],
+      ['Read · B/step',f?.steps?f.readBytes/f.steps:null],['GL upload · B/step',f?.steps?f.uploadBytes/f.steps:null],['Renders',f?.count]]:
+      julia?[['Renders',f?.count],['Frame · ms',f?.frameMs],['Dispatch submit · ms',f?.submitMs],
       ['Compute + read · ms',f?.computeMs],['Read · B/frame',report.grid?.bytes],['Upload · B/frame',report.grid?.bytes]]:
       moving?[['Rendered FPS',f?.fps],['Frame · ms',f?.frameMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
       ['Particles',report.memory.particles],['Read · B/frame',f?.count?f.readBytes/f.count:null],['GL upload · B/frame',f?.count?f.uploadBytes/f.count:null]]:
@@ -145,6 +179,7 @@ function demo(id) {
     if (!life.start()) return;
     clear();
     controls={paused:document.hidden,stop:false};
+    if(fluid)Object.assign(controls,{view:Number($('view').value),vectors:$('vectors').checked});
     life.visibility(document.hidden);
     frame=document.createElement('iframe');
     frame.title=d.name+' output';
@@ -172,7 +207,7 @@ function demo(id) {
   };
   function sync(){
     life.visibility(document.hidden);
-    if(controls){controls.paused=life.paused;controls.wake?.();draw();}
+    if(controls){controls.paused=life.paused;if(fluid)controls.parked=controls.paused;controls.wake?.();draw();}
   }
   document.addEventListener('visibilitychange',sync);
   addEventListener('pagehide',e=>{if(controls){controls.paused=true;if(!e.persisted)controls.stop=true;controls.wake?.();}});

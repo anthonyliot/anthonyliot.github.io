@@ -1,6 +1,6 @@
 {
   "version": "0.3.0",
-  "revision": "1a989535461bf9e0247a52b1e4869df39585dfc7",
+  "revision": "36fe541b8a79c237f06288997bb98b2aa411f4c8",
   "channel": "pages",
   "toolchain": {
     "emscripten": "7.0.5-git",
@@ -17,8 +17,8 @@
       "preview": "lorenz.jpg",
       "production": {
         "path": "lorenz/production",
-        "main.js": "819f2e91ddb8c10189bf5dcda5d462f12a29170703e963f9d01938a676e72733",
-        "main.wasm": "d7fc11a6c3291b51829191604ec3298cdf47fbe909ea86d4ef2e5552a287403e"
+        "main.js": "2a4812f2a24e242e3ba71561b9177cff733e75722bfb32a5b98f24b3439e26b4",
+        "main.wasm": "ef055bc089b77cbdbf58042e04aaf1c09c5b912f6c2bb14c67fdf84ef10ac2d9"
       },
       "shader": "01e8eaafe5cfc2763e0542324fbdba1f55a392db80704b2112d5aee4cf899e0e"
     },
@@ -29,8 +29,8 @@
       "preview": "qjulia.png",
       "production": {
         "path": "qjulia/production",
-        "main.js": "b0c16ce0b075534360b1c4b40aa5091e55efeeaf8d772e640babc85e94a17864",
-        "main.wasm": "2466e4579f1a0160d469a3bbcbbdbd1a9fd715085d39f50ee7b7a7c5ae1d6609"
+        "main.js": "00f93d0ddbed29648cec5713cb97df63882fb88de647b0dbef5235ab42cd9081",
+        "main.wasm": "2b2f1b4edfdd51d589237f85885de7eb58eb3bf86fb571d09c260fb21852c358"
       },
       "shader": {
         "32x32": {
@@ -62,8 +62,8 @@
       "preview": "hello.svg",
       "production": {
         "path": "hello/production",
-        "main.js": "8a2b5acade5a4e7a5aa0c8bef3e5078d519b7f4592dcc17462b8a408b76df6d8",
-        "main.wasm": "321e9938977974c5bd2b70261a3d1a7cf166a4ee3d2095a513f63d12d094f700",
+        "main.js": "c3f23859e91cd193906f013c92d42cb4e90f1e81654937033962765ed0d6dd67",
+        "main.wasm": "33d4efbc02e0051e525f6c6a15a74becede545b4f4993479801ceb3fd0a536bf",
         "hello.wgsl": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
       },
       "shader": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
@@ -75,8 +75,8 @@
       "preview": "mm1.svg",
       "production": {
         "path": "matrix/production",
-        "main.js": "90f554c4103cfd504a00140bcc2195df9a62347f6390eaf96129b92bf3685092",
-        "main.wasm": "8e6763f67369c1e19cad489083d351112cbb9a67d2bd563560783835f7f9e865"
+        "main.js": "df043c5c93379456ddcd6a6ce06606d19a14808708fe91b277710358de02f58d",
+        "main.wasm": "63e1322ccaf855156bc00658418d75de738b79930c5e6e6e03bae9d05eba57a6"
       },
       "shader": "e709a039d4a242e5d8fd133d533a49c46696cee7a27f5ad2ec21502b3962a9c4"
     },
@@ -87,10 +87,22 @@
       "preview": "mm2.svg",
       "production": {
         "path": "matrix/production",
-        "main.js": "90f554c4103cfd504a00140bcc2195df9a62347f6390eaf96129b92bf3685092",
-        "main.wasm": "8e6763f67369c1e19cad489083d351112cbb9a67d2bd563560783835f7f9e865"
+        "main.js": "df043c5c93379456ddcd6a6ce06606d19a14808708fe91b277710358de02f58d",
+        "main.wasm": "63e1322ccaf855156bc00658418d75de738b79930c5e6e6e03bae9d05eba57a6"
       },
       "shader": "c650e46acc5927fb9a9e52545f3d5da902b53559332e743acf01dbf2cbfa0822"
+    },
+    "fluid": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Schlachter, Kloeckner and WebCLTranslator MIT notices. Owner release approval required.",
+      "preview": "fluid.png",
+      "production": {
+        "path": "fluid/production",
+        "main.js": "18fdac65172714a519e9e0ca045a78057750d15ad075cc2fe72136d9ebfc703e",
+        "main.wasm": "1f21a2098a8af05ec946126c096cfd20cc5c8b9e859abfa02c812a7cecd81cab"
+      },
+      "shader": "bba5d150c77a8a302bfc2a12fc56e961946c33b967c0695336bc7c82c8c8586a"
     }
   }
 }

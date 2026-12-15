@@ -1,40 +1,47 @@
 import {grids} from './julia.mjs';
 export const demos = {
   lorenz: {
-    name: 'Lorenz Attractor', label: '01 / PARTICLES', target: 'lorenz', requires: 'WebGPU + WebGL 2',
-    sizes: [16,32,64,128], range: '4,096 – 2,097,152 particles',
+    name: 'Lorenz Attractor', label: '04 / PARTICLES', target: 'lorenz', requires: 'WebGPU + WebGL 2',
+    sizes: [16,32,64,128], range: '4,096 – 262,144 particles',
     summary: 'Steer a cloud of particles through a chaotic flow. OpenCL updates the simulation and OpenGL draws each frame.',
     detail: 'Andrey Tuganov’s 2013 attractor, adapted for WebGPU and WebGL 2. Each 64-lane group updates position, color and lifetime. Two readbacks feed two vertex buffers. The fixed step is 1/60 s. Only short FP32 sequences have a numerical bound. Long trajectories diverge.'
   },
   qjulia: {
-    name:'QJulia', label:'02 / QUATERNION FRACTAL', target:'qjulia',requires:'WebGPU + WebGL 2',
+    name:'Quaternion Julia', label:'05 / QUATERNION FRACTAL', target:'qjulia',requires:'WebGPU + WebGL 2',
     sizes:grids,range:'32 × 32 – 128 × 128 · two presets',
     summary:'Trace a slice of a four-dimensional Julia set. Switch between two fixed fractals to compare their shapes and lighting.',
     detail:'Apple’s 2008 QJulia Copying example. The original OpenCL kernel writes RGBA8 pixels in 8 × 32 groups. A blocking read feeds a nearest-filtered WebGL texture. The eye is fixed and epsilon is 0.003. Preset C uses the initial orbit and blue material. A uses the second tested orbit and a warm material. Only these finite samples have been checked. Strict floating-point rounding is unsupported.'
   },
   hello: {
-    name: 'Hello OpenCL', label: '03 / ARITHMETIC', target: 'hello', requires: 'WebGPU',
+    name: 'Hello OpenCL', label: '01 / ARITHMETIC', target: 'hello', requires: 'WebGPU',
     sizes: [16], range: '16 lanes · 4 counts',
     summary: 'Compare square and cube kernels, from the first input to the last untouched lane.',
     detail: 'The original host checks 16,384 squares. The smaller run checks counts 0, 1, 10 and 16 for both kernels, including the untouched guard values. Two intentional build failures test exact-source admission and option rejection.'
   },
   mm1: {
-    name: 'Matrix multiplication', label: '04 / MM1', target: 'matrix', requires: 'WebGPU · 256 threads',
+    name: 'Matrix multiplication', label: '02 / MM1', target: 'matrix', requires: 'WebGPU · 256 threads',
     sizes: [16,32,64,128,256,512], range: '16² – 512² elements',
     summary: 'Compute one dot product per lane and compare every element with a CPU reference.',
     detail: 'MM1 uses 16 × 16 workgroups and global memory. This driver runs the original square counter inputs. Exact products and partial sums require exact output. Otherwise the binary64 comparison uses a dot-product bound scaled by the sum of absolute products.'
   },
   mm2: {
-    name: 'Tiled multiplication', label: '05 / MM2', target: 'matrix', requires: 'WebGPU · 2 KiB shared',
+    name: 'Tiled multiplication', label: '03 / MM2', target: 'matrix', requires: 'WebGPU · 2 KiB shared',
     sizes: [16,32,64,128,256,512], range: '16² – 512² elements',
     summary: 'Reuse two 16 × 16 tiles in workgroup memory with synchronized loads and reads.',
     detail: 'MM2 retains uniform local-memory barriers and 256 lanes per group. Square workloads satisfy the audited M ≥ K ≥ N stride restriction. Every result is checked with the MM1 numerical policy.'
+  },
+  fluid: {
+    name:'Fluid Simulation', label:'06 / FLUID DYNAMICS', target:'fluid', requires:'WebGPU + WebGL 2',
+    sizes:[96], range:'96 × 96 · 20 pressure sweeps',
+    summary:'Drag to stir the dye. Follow the flow with velocity vectors or inspect where the fluid converges and spreads.',
+    detail:'Adapted from Kristofer Schlachter’s OpenCLFluids and Anthony Liot’s WebCLTranslator. Each step submits 25 kernels, alternating pressure buffers through 20 Jacobi sweeps to avoid the original in-place race. A WebGL texture displays the newest dye and velocity with pre-projection divergence. Only bounded scripted histories have numerical checks. The session stops at the step limit or on a field range error.'
   }
 };
 export function mobile(nav) {
   return /Android|iPhone|iPod|iPad|Mobile/i.test(nav.userAgent) || (nav.platform==='MacIntel' && nav.maxTouchPoints>1);
 }
 export function initial(id, small) {
+  if(id==='fluid')return 96;
   if(id==='qjulia')return small?'64x64':'128x128';
   return id==='hello'?16:id==='lorenz'?(small?16:32):64;
 }

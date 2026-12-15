@@ -144,7 +144,10 @@ globalThis.execute=async ({r,controls,files,draw,done,stacks})=>{
       const audit=JSON.parse(new TextDecoder().decode(await bytes(r.demo+'.json')));
       for(const a of audit) trace.emit('COMPILER','audit',a.name,0,0,a.args);
     }
-    if (r.demo==='qjulia') {
+    if (r.demo==='fluid') {
+      const {fluidViewer}=await import('./fluid.mjs');
+      fluidViewer(canvas,r,controls,draw,finish,fail);
+    } else if (r.demo==='qjulia') {
       const {juliaViewer}=await import('./julia.mjs');
       juliaViewer(canvas,r,controls,draw,finish,fail);
     } else if (r.demo==='lorenz') particles(r,controls,draw,finish,fail);
@@ -160,7 +163,7 @@ globalThis.execute=async ({r,controls,files,draw,done,stacks})=>{
     }
     const wasmBinary=await bytes('main.wasm');
     globalThis.Module={wasmBinary,onAbort:abort};
-    if(r.demo==='lorenz'||r.demo==='qjulia')globalThis.Module.canvas=canvas;
+    if(['fluid','lorenz','qjulia'].includes(r.demo))globalThis.Module.canvas=canvas;
     const script=document.createElement('script');
     script.src='./'+files.path+'/main.js';
     script.integrity='sha256-'+btoa(String.fromCharCode(...files['main.js'].match(/../g).map(x=>parseInt(x,16))));
