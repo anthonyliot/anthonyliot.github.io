@@ -19,7 +19,7 @@ function home(){
     const entry=catalog.demos[id];
     const card=document.createElement('article');
     const link='./demo.html?demo='+id;
-    card.className=id==='lorenz'?'feature':'';
+    card.className=['lorenz','qjulia'].includes(id)?'feature '+id:'';
     card.innerHTML=(entry.enabled?'<a class="art" href="'+link+'"><img alt="'+d.name+' GPU output" src="'+file(entry.preview)+'"></a>':'')+
       '<div class="copy"><div class="eyebrow">'+d.label+'</div><h2>'+d.name+'</h2><p>'+d.summary+
       '</p><small>'+d.requires+'<br>'+d.range+'</small><div class="links">'+
@@ -40,11 +40,11 @@ function home(){
 function demo(id) {
   const entry=catalog.demos[id], d=demos[id];
   if(!Object.hasOwn(catalog.demos,id) || !entry.enabled) throw Error('Unavailable in this distribution.');
-  const small=mobile(navigator), moving=id==='lorenz';
+  const small=mobile(navigator), moving=id==='lorenz', julia=id==='qjulia', graphical=moving||julia;
   const life=lifecycle();
   let frame,controls,report,paused=false,timeout,logTime=0;
-  const probe=moving?document.createElement('canvas').getContext('webgl2'):null;
-  const webgl=moving?{available:!!probe, maxVertexAttribs:probe?.getParameter(probe.MAX_VERTEX_ATTRIBS),
+  const probe=graphical?document.createElement('canvas').getContext('webgl2'):null;
+  const webgl=graphical?{available:!!probe, maxVertexAttribs:probe?.getParameter(probe.MAX_VERTEX_ATTRIBS),
     maxViewport:probe?Array.from(probe.getParameter(probe.MAX_VIEWPORT_DIMS)):[]}:null;
   document.title=d.name+' · OpenCL → WebGPU';
   $('demo').hidden=false;
@@ -52,23 +52,25 @@ function demo(id) {
   $('label').textContent=d.label;
   $('description').textContent=d.summary;
   $('poster').src=file(entry.preview);
-  $('hint').textContent=moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
+  $('presetLabel').hidden=!julia;
+  if(julia)$('run').textContent='Render';
+  $('hint').textContent=julia?'Fixed camera · nearest sampling. Resize to scale the view. Timings are wall clock and include readback.':moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
     id==='hello'?'Square above, cube below. Bar height uses a square-root scale.':'Output heatmap · darker cells have smaller values. Timings are wall clock.';
   $('info').href='./#'+id;
-  $('wide').hidden=!moving;
+  $('wide').hidden=!graphical;
   $('modeLabel').hidden=!entry.debug;
   if(!entry.debug) $('mode').querySelector('[value=debug]').remove();
   $('mode').value=entry.debug && new URL(location.href).searchParams.has('debug')?'debug':'production';
   for (const size of d.sizes) {
-    const opt=new Option(moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
+    const opt=new Option(julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
     if (moving) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
     $('size').add(opt);
   }
   $('size').value=initial(id,small);
   const display=v=>v==null?'—':v.toLocaleString(undefined,{maximumFractionDigits:2});
   function makeReport(){
-    const mode=$('mode').value, size=Number($('size').value), files=entry[mode];
-    return {demo:id,name:d.name,mode,size,mobile:small,version:catalog.version,revision:catalog.revision,
+    const mode=$('mode').value, size=julia?$('size').value:Number($('size').value), files=entry[mode];
+    return {demo:id,name:d.name,mode,size,preset:julia?$('preset').value:undefined,mobile:small,version:catalog.version,revision:catalog.revision,
       toolchain:catalog.toolchain,wasm:files['main.wasm'],shader:entry.shader,
       browser:navigator.userAgent,platform:navigator.platform,webgpu:!!navigator.gpu,secure:isSecureContext,
       webgl,
@@ -83,20 +85,25 @@ function demo(id) {
   function draw(){
     const running=life.phase==='running', busy=running || life.phase==='retiring';
     const f=report.frames, m=report.matrix;
-    $('run').hidden=busy;
-    $('reset').disabled=!frame || life.phase==='retiring' || (busy && (!moving || !f?.count));
-    $('pause').hidden=!running || !moving || !f?.count;
+    $('run').hidden=julia?life.phase==='retiring':busy;
+    if(julia)$('run').disabled=!!report.errors.length || (running && (report.busy||!f?.count||controls.paused));
+    $('preset').disabled=life.phase==='retiring';
+    $('reset').disabled=!frame || life.phase==='retiring' || (busy && !julia && (!moving || !f?.count));
+    $('pause').hidden=!running || !graphical || !f?.count;
     $('pause').textContent=paused?'Resume':'Pause';
-    for (const key of ['mode','size','stacks']) $(key).disabled=busy;
+    for (const key of ['mode','size','stacks']) $(key).disabled=busy && !(julia && running && key==='size');
     $('stacksLabel').hidden=$('filterLabel').hidden=report.mode!=='debug';
     const status=report.errors[0] || (life.phase==='retiring'?'Finishing in-flight work…':
+      running && julia?(controls?.paused?'Paused':report.busy?'Rendering…':f?.count?'Rendered · ready':'Starting GPU work…'):
       running?(controls?.parked?'Paused':f?.count?'Running':'Starting GPU work…'):
       report.pass?(moving?'Stopped · cleanup verified':'Verified · cleanup complete'):
       report.memory?'Estimated peak '+display(report.memory.peak/2**20)+' MiB · capacity checked at start':'Ready');
     if ($('state').value!==status) $('state').value=status;
     $('state').className=report.errors.length?'error':'';
     $('device').textContent=[d.requires,report.adapter?.vendor,report.adapter?.architecture,report.webgl?.version].filter(Boolean).join(' · ');
-    const values=moving?[['Rendered FPS',f?.fps],['Frame · ms',f?.frameMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
+    const values=julia?[['Renders',f?.count],['Frame · ms',f?.frameMs],['Dispatch submit · ms',f?.submitMs],
+      ['Compute + read · ms',f?.computeMs],['Read · B/frame',report.grid?.bytes],['Upload · B/frame',report.grid?.bytes]]:
+      moving?[['Rendered FPS',f?.fps],['Frame · ms',f?.frameMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
       ['Particles',report.memory.particles],['Read · B/frame',f?.count?f.readBytes/f.count:null],['GL upload · B/frame',f?.count?f.uploadBytes/f.count:null]]:
       id==='hello'?[['Original squares',report.checks?.original],['Comparisons',report.comparisons],['Events',report.checks?.events]]:
       [['Elements verified',report.comparisons],['Dispatch + finish · ms',m?.dispatchFinishMs],['Max abs. error',m?.maxError],
@@ -111,8 +118,8 @@ function demo(id) {
     report=makeReport();
     try {
       requireGPU(report.secure,report.webgpu);
-      if (moving && !webgl.available) throw Error('WebGL 2 is unavailable on this device.');
-      if (moving && (webgl.maxVertexAttribs<2 || webgl.maxViewport.some(n=>n<1024)))
+      if (graphical && !webgl.available) throw Error('WebGL 2 is unavailable on this device.');
+      if (graphical && (webgl.maxVertexAttribs<2 || webgl.maxViewport.some(n=>n<1024)))
         throw Error('WebGL 2 viewport or vertex inputs are insufficient.');
     } catch(e) { report.errors.push(e.message); }
     $('run').disabled=!!report.errors.length;
@@ -124,8 +131,17 @@ function demo(id) {
     $('mount').style.visibility='hidden';
     configure();
   }
-  $('mode').onchange=$('size').onchange=clear;
+  $('mode').onchange=clear;
+  const render=()=>{
+    if(controls?.render)controls.render($('size').value,$('preset').value);
+    else if(controls) {report.size=$('size').value; report.preset=$('preset').value;}
+  };
+  $('size').onchange=$('preset').onchange=()=>{
+    if(julia && life.phase==='running')render();
+    else if(life.phase!=='retiring')clear();
+  };
   $('run').onclick=()=>{
+    if(julia && life.phase==='running')return render();
     if (!life.start()) return;
     clear();
     controls={paused:document.hidden,stop:false};
@@ -147,7 +163,7 @@ function demo(id) {
     timeout=setTimeout(()=>{
       if (!report.frames?.count && life.phase==='running') {
         report.errors.push('Startup delayed. Waiting for outstanding GPU work to retire.');
-        controls.stop=true;draw();
+        controls.stop=true;controls.wake?.();draw();
       }
     },45000);
     frame.src=file('engine.html');
@@ -156,17 +172,17 @@ function demo(id) {
   };
   function sync(){
     life.visibility(document.hidden);
-    if(controls)controls.paused=life.paused;
+    if(controls){controls.paused=life.paused;controls.wake?.();draw();}
   }
   document.addEventListener('visibilitychange',sync);
-  addEventListener('pagehide',e=>{if(controls){controls.paused=true;if(!e.persisted)controls.stop=true;}});
+  addEventListener('pagehide',e=>{if(controls){controls.paused=true;if(!e.persisted)controls.stop=true;controls.wake?.();}});
   addEventListener('pageshow',sync);
   $('pause').onclick=()=>{paused=!paused;life.pause(paused);sync();draw();};
   $('reset').onclick=()=>{
-    if (life.stop()) { controls.stop=true;draw(); }
+    if (life.stop()) { controls.stop=true;controls.wake?.();draw(); }
     else clear();
   };
-  addEventListener('keydown',e=>{if(e.key==='Escape' && controls && moving)controls.stop=true;});
+  addEventListener('keydown',e=>{if(e.key==='Escape' && controls && graphical && !document.fullscreenElement){controls.stop=true;controls.wake?.();}});
   $('wide').onclick=async()=>{
     const stage=$('stage');
     if(document.fullscreenElement) return document.exitFullscreen();

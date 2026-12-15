@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>OpenCL → WebGPU · Demo gallery</title><link rel="stylesheet" href="./v-c86c8b16d992fd2ef007/style.css">
+<title>OpenCL → WebGPU · Demo gallery</title><link rel="stylesheet" href="./v-f8a2029a026aebc0706f/style.css">
 </head><body>
-<header><a class="brand" href="./"><i></i>OpenCL <span>→</span> WebGPU</a><nav><a href="./#gallery">Demos</a><a href="./#guide">Guide</a><a href="./v-c86c8b16d992fd2ef007/NOTICE.txt">Credits ↗</a></nav></header>
+<header><a class="brand" href="./"><i></i>OpenCL <span>→</span> WebGPU</a><nav><a href="./#gallery">Demos</a><a href="./#guide">Guide</a><a href="./v-f8a2029a026aebc0706f/NOTICE.txt">Credits ↗</a></nav></header>
 <main><div id="loading" role="alert">Loading gallery…</div>
 <section id="gallery" hidden>
 <div class="intro"><div><div class="eyebrow">WEBCLTRANSLATOR &nbsp; / &nbsp; EXPERIMENTS</div>
@@ -10,10 +10,10 @@
 <p>Original OpenCL programs running in your browser through WebAssembly and WebGPU. All computation stays on this device.</p></div>
 <div id="cards"></div>
 <section class="later"><h2>In the archive</h2>
-<ul><li>05 &nbsp; Julia Fractal</li><li>06 &nbsp; Fluid Simulation</li><li>07 &nbsp; More historical demos</li></ul>
+<ul><li>06 &nbsp; Fluid Simulation</li><li>07 &nbsp; More historical demos</li></ul>
 <span>Unavailable</span></section>
 <section id="guide"><div class="eyebrow">FIELD GUIDE</div><h2>How it works</h2>
-<p>Emscripten compiles the C++ host to WebAssembly. Exact OpenCL sources select prevalidated WGSL through reflection. Emdawn runs compute commands on a hardware adapter. The CPU only checks results. These experimental profiles do not provide general OpenCL conformance.</p>
+<p>Emscripten compiles the C or C++ host to WebAssembly. Exact OpenCL sources select prevalidated WGSL through reflection. Emdawn runs compute commands on a hardware adapter. The CPU only checks results. These experimental profiles do not provide general OpenCL conformance.</p>
 <div id="notes"></div></section>
 </section>
 <section id="demo" hidden>
@@ -22,6 +22,7 @@
 <p id="hint"></p><div id="metrics"></div></div>
 <aside><div class="eyebrow" id="label"></div><p id="description"></p>
 <label>Workload<select id="size"></select></label>
+<label id="presetLabel" hidden>Fractal preset<select id="preset"><option value="C">C · Cobalt</option><option value="A">A · Amber</option></select></label>
 <label id="modeLabel">Build<select id="mode"><option value="production">Production</option><option value="debug">Debug</option></select></label>
 <label id="stacksLabel" hidden><input id="stacks" type="checkbox"> Include available stacks</label>
 <div class="actions"><button id="run">Start</button><button id="pause" hidden>Pause</button><button id="reset" disabled>Reset</button></div>
@@ -31,6 +32,6 @@
 <details id="debug"><summary>Diagnostics</summary>
 <label id="filterLabel" hidden>Trace filter<select id="filter"><option>ALL</option><option>COMPILER</option><option>API</option><option>WEBGPU</option><option>ASYNC</option><option>ERROR</option></select></label><pre id="log"></pre></details>
 </section></main>
-<footer><span>OpenCL-WebGPU &nbsp; / &nbsp; <span id="version"></span></span><a href="./v-c86c8b16d992fd2ef007/NOTICE.txt">Attribution &amp; licenses</a></footer>
-<script type="module" src="./v-c86c8b16d992fd2ef007/gallery.mjs" onerror="document.querySelector('#loading').textContent='Gallery resources unavailable. Reload this page.'"></script>
+<footer><span>OpenCL-WebGPU &nbsp; / &nbsp; <span id="version"></span></span><a href="./v-f8a2029a026aebc0706f/NOTICE.txt">Attribution &amp; licenses</a></footer>
+<script type="module" src="./v-f8a2029a026aebc0706f/gallery.mjs" onerror="document.querySelector('#loading').textContent='Gallery resources unavailable. Reload this page.'"></script>
 </body></html>

@@ -971,7 +971,9 @@ Apache License
 
 Derived from webcl-translator-wg at a1964ab5c1c601a443c633153d73a2ecb671ff47. Adapted for Emscripten and WebGPU. Original sample and tutorial credits follow.
 
-== Hello · adapted from the Apple OpenCL sample ==
+== QJulia Copying and Hello · adapted from Apple OpenCL samples ==
+
+QJulia by Apple Inc. (2008), webcl-osx-sample at 4d7e058510bc5c9c53e305e3c924e1c8b2ff21f5. Modified qjulia.c host with WebGL 2 presentation, original qjulia_kernel.cl embedded in Wasm, translated WGSL and preview captured from the resulting framebuffer. The following terms apply to both samples.
 
 // Disclaimer: IMPORTANT:  This Apple software is supplied to you by Apple Inc. ("Apple")
 //             in consideration of your agreement to the following terms, and your use,

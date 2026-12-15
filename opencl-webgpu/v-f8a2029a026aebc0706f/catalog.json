@@ -1,0 +1,96 @@
+{
+  "version": "0.3.0",
+  "revision": "1a989535461bf9e0247a52b1e4869df39585dfc7",
+  "channel": "pages",
+  "toolchain": {
+    "emscripten": "7.0.5-git",
+    "emdawn": "v20261105.214757",
+    "clspv": "1d4213252ab5a849f9c2749859e0e0bf07db3538",
+    "naga": "31.0.1",
+    "spirvTools": "v2026.4"
+  },
+  "demos": {
+    "lorenz": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Tuganov zlib and GLM MIT with notices.",
+      "preview": "lorenz.jpg",
+      "production": {
+        "path": "lorenz/production",
+        "main.js": "819f2e91ddb8c10189bf5dcda5d462f12a29170703e963f9d01938a676e72733",
+        "main.wasm": "d7fc11a6c3291b51829191604ec3298cdf47fbe909ea86d4ef2e5552a287403e"
+      },
+      "shader": "01e8eaafe5cfc2763e0542324fbdba1f55a392db80704b2112d5aee4cf899e0e"
+    },
+    "qjulia": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Apple 2008 sample terms with full notice. Separate owner approval required for each release.",
+      "preview": "qjulia.png",
+      "production": {
+        "path": "qjulia/production",
+        "main.js": "b0c16ce0b075534360b1c4b40aa5091e55efeeaf8d772e640babc85e94a17864",
+        "main.wasm": "2466e4579f1a0160d469a3bbcbbdbd1a9fd715085d39f50ee7b7a7c5ae1d6609"
+      },
+      "shader": {
+        "32x32": {
+          "wgsl": "6fae6150fe45537a326db983dd5453bf26474cf50240505c678fd62db0aaf445",
+          "source": "b9ae4355f7bb4dea63fd12aad0d68d1b2cb16921a198d2c8f1ad0371b3d5b768",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        },
+        "64x32": {
+          "wgsl": "a8c6f40ca74c8c32d58267b7037aff362990dec4e15c5f8eb86d70a4fe91a92c",
+          "source": "fba687d21307b527a2e13a1ad5be9db27c4a1778554cebce3126a134c5bd8baf",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        },
+        "64x64": {
+          "wgsl": "c8ea1f575fbe263666e5b169eec455a012f7f7fbeab1e333dac737fd43835253",
+          "source": "3662569ffe16149ffe734eb4ec76d3efd1ffd46698f80beb2fcbe94f200a7e6e",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        },
+        "128x128": {
+          "wgsl": "2bc5ba0503a4c3143cb51db53f909f4257546d5159bc516ff87dbb4ecb1722d3",
+          "source": "873928776a0fd30c189688483257460cf0dac298c75d587425fd5daa9f6c47b7",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        }
+      }
+    },
+    "hello": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and Apple sample terms.",
+      "preview": "hello.svg",
+      "production": {
+        "path": "hello/production",
+        "main.js": "8a2b5acade5a4e7a5aa0c8bef3e5078d519b7f4592dcc17462b8a408b76df6d8",
+        "main.wasm": "321e9938977974c5bd2b70261a3d1a7cf166a4ee3d2095a513f63d12d094f700",
+        "hello.wgsl": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+      },
+      "shader": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+    },
+    "mm1": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm1.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "90f554c4103cfd504a00140bcc2195df9a62347f6390eaf96129b92bf3685092",
+        "main.wasm": "8e6763f67369c1e19cad489083d351112cbb9a67d2bd563560783835f7f9e865"
+      },
+      "shader": "e709a039d4a242e5d8fd133d533a49c46696cee7a27f5ad2ec21502b3962a9c4"
+    },
+    "mm2": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm2.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "90f554c4103cfd504a00140bcc2195df9a62347f6390eaf96129b92bf3685092",
+        "main.wasm": "8e6763f67369c1e19cad489083d351112cbb9a67d2bd563560783835f7f9e865"
+      },
+      "shader": "c650e46acc5927fb9a9e52545f3d5da902b53559332e743acf01dbf2cbfa0822"
+    }
+  }
+}
