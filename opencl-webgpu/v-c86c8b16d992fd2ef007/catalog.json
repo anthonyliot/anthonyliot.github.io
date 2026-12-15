@@ -1,0 +1,63 @@
+{
+  "version": "0.3.0",
+  "revision": "171ad27c1c822e644c9d9e52394fb2f6c8aa4202",
+  "channel": "pages",
+  "toolchain": {
+    "emscripten": "7.0.5-git",
+    "emdawn": "v20261105.214757",
+    "clspv": "1d4213252ab5a849f9c2749859e0e0bf07db3538",
+    "naga": "31.0.1",
+    "spirvTools": "v2026.4"
+  },
+  "demos": {
+    "lorenz": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Tuganov zlib and GLM MIT with notices.",
+      "preview": "lorenz.jpg",
+      "production": {
+        "path": "lorenz/production",
+        "main.js": "c032edaf9f974edb7633bd32ab6c5fe9d2da33046a939848785c8e9e7f6f9884",
+        "main.wasm": "fe214370667a7945a9f2ab04da9719db5be8c6d7421673b5ca67bf0f84e80ce0"
+      },
+      "shader": "01e8eaafe5cfc2763e0542324fbdba1f55a392db80704b2112d5aee4cf899e0e"
+    },
+    "hello": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and Apple sample terms.",
+      "preview": "hello.svg",
+      "production": {
+        "path": "hello/production",
+        "main.js": "483d4bce1773c69d7dea60c562aeed89b95f740420a1fb1cd0e35522b3227ea7",
+        "main.wasm": "df737683212de22df8d4124c7ce198270b171071d3914fbbeb3b6421643c2f4e",
+        "hello.wgsl": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+      },
+      "shader": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+    },
+    "mm1": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm1.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "b32090974d927a08de07ff4f928df06becab6b787233935bd685585501e152bf",
+        "main.wasm": "70b8e5b9f63177748841e805c5e5f31703caca3835e9818b0ed1bd8b05967d51"
+      },
+      "shader": "e709a039d4a242e5d8fd133d533a49c46696cee7a27f5ad2ec21502b3962a9c4"
+    },
+    "mm2": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm2.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "b32090974d927a08de07ff4f928df06becab6b787233935bd685585501e152bf",
+        "main.wasm": "70b8e5b9f63177748841e805c5e5f31703caca3835e9818b0ed1bd8b05967d51"
+      },
+      "shader": "c650e46acc5927fb9a9e52545f3d5da902b53559332e743acf01dbf2cbfa0822"
+    }
+  }
+}

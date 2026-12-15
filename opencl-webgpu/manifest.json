@@ -1,6 +1,6 @@
 {
   "version": "0.3.0",
-  "revision": "f6a19e0529381583d7623228671d780908c4f935",
+  "revision": "171ad27c1c822e644c9d9e52394fb2f6c8aa4202",
   "channel": "pages",
   "toolchain": {
     "emscripten": "7.0.5-git",
@@ -13,7 +13,7 @@
     "lorenz": {
       "cleared": true,
       "enabled": true,
-      "rights": "Tuganov zlib and GLM MIT with notices. Owner release required.",
+      "rights": "Tuganov zlib and GLM MIT with notices.",
       "preview": "lorenz.jpg",
       "production": {
         "path": "lorenz/production",
@@ -23,36 +23,67 @@
       "shader": "01e8eaafe5cfc2763e0542324fbdba1f55a392db80704b2112d5aee4cf899e0e"
     },
     "hello": {
-      "cleared": false,
-      "enabled": false,
-      "rights": "Historical WG rights unresolved."
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and Apple sample terms.",
+      "preview": "hello.svg",
+      "production": {
+        "path": "hello/production",
+        "main.js": "483d4bce1773c69d7dea60c562aeed89b95f740420a1fb1cd0e35522b3227ea7",
+        "main.wasm": "df737683212de22df8d4124c7ce198270b171071d3914fbbeb3b6421643c2f4e",
+        "hello.wgsl": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+      },
+      "shader": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
     },
     "mm1": {
-      "cleared": false,
-      "enabled": false,
-      "rights": "Historical WG rights unresolved."
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm1.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "b32090974d927a08de07ff4f928df06becab6b787233935bd685585501e152bf",
+        "main.wasm": "70b8e5b9f63177748841e805c5e5f31703caca3835e9818b0ed1bd8b05967d51"
+      },
+      "shader": "e709a039d4a242e5d8fd133d533a49c46696cee7a27f5ad2ec21502b3962a9c4"
     },
     "mm2": {
-      "cleared": false,
-      "enabled": false,
-      "rights": "Historical WG rights unresolved."
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm2.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "b32090974d927a08de07ff4f928df06becab6b787233935bd685585501e152bf",
+        "main.wasm": "70b8e5b9f63177748841e805c5e5f31703caca3835e9818b0ed1bd8b05967d51"
+      },
+      "shader": "c650e46acc5927fb9a9e52545f3d5da902b53559332e743acf01dbf2cbfa0822"
     }
   },
-  "bundle": "v-f55a3b69fc45882afc02",
+  "bundle": "v-c86c8b16d992fd2ef007",
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "demo.html": "2f69f2d53c2c2933d1762aca643d25478704959965b3f241dc6124591de4714b",
-    "index.html": "2f69f2d53c2c2933d1762aca643d25478704959965b3f241dc6124591de4714b",
-    "v-f55a3b69fc45882afc02/catalog.json": "1c55f180c76efb7ac08a134b9e82576b2f12b9821e61a2e06b89c6a6e8815ead",
-    "v-f55a3b69fc45882afc02/engine.html": "ad6c7115baeee04ac7bdca9cc91bf8d6cd079d377e4abaaec041a188c6a25641",
-    "v-f55a3b69fc45882afc02/engine.mjs": "a9fb5fd3f3c2db94eb3386ede41bfae9d293f4b8614f1d7619d4b8442bbca0eb",
-    "v-f55a3b69fc45882afc02/gallery.mjs": "fe52c0171dfd73b35a9ff04c60f15581f7ab47e9550f0d5441b6d741ce513672",
-    "v-f55a3b69fc45882afc02/lorenz.jpg": "5db1757cc37a07e030077a3d9e270c23ec858a7d90b9394452140be5e78d26e0",
-    "v-f55a3b69fc45882afc02/lorenz/production/main.js": "c032edaf9f974edb7633bd32ab6c5fe9d2da33046a939848785c8e9e7f6f9884",
-    "v-f55a3b69fc45882afc02/lorenz/production/main.wasm": "fe214370667a7945a9f2ab04da9719db5be8c6d7421673b5ca67bf0f84e80ce0",
-    "v-f55a3b69fc45882afc02/model.mjs": "fcb7dad9e8a23ea00ad509e3c22292de397367f17d03ca12ad7f2fb070f2614b",
-    "v-f55a3b69fc45882afc02/NOTICE.txt": "abe2e013c0768333ef67af3ddc2be26757098ff36d4927c6579bb617c20d3b07",
-    "v-f55a3b69fc45882afc02/style.css": "e8c6185cc323782bdec116f140f44a2910085e4defa8244c9b9b7c7928f6b844"
+    "demo.html": "2e353afc3a4fbe4bebb761ff5d962bde639b64617c574b5bebde10f12c446092",
+    "index.html": "2e353afc3a4fbe4bebb761ff5d962bde639b64617c574b5bebde10f12c446092",
+    "v-c86c8b16d992fd2ef007/catalog.json": "3977e401bb5925d1b724f080a7320f60ce18a355c11f575e78c7163bc43c612e",
+    "v-c86c8b16d992fd2ef007/engine.html": "ad6c7115baeee04ac7bdca9cc91bf8d6cd079d377e4abaaec041a188c6a25641",
+    "v-c86c8b16d992fd2ef007/engine.mjs": "a9fb5fd3f3c2db94eb3386ede41bfae9d293f4b8614f1d7619d4b8442bbca0eb",
+    "v-c86c8b16d992fd2ef007/gallery.mjs": "fe52c0171dfd73b35a9ff04c60f15581f7ab47e9550f0d5441b6d741ce513672",
+    "v-c86c8b16d992fd2ef007/hello-cases.mjs": "1b8bd42809db563a5ad2af270864b85d88643c64846d0888ecc92a5c5cfbb6a1",
+    "v-c86c8b16d992fd2ef007/hello.svg": "0469986a4e5dabed0c0c66b41aaeeeafc1d4592c03e0ff5a5d6444d1638e190f",
+    "v-c86c8b16d992fd2ef007/hello/production/hello.wgsl": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918",
+    "v-c86c8b16d992fd2ef007/hello/production/main.js": "483d4bce1773c69d7dea60c562aeed89b95f740420a1fb1cd0e35522b3227ea7",
+    "v-c86c8b16d992fd2ef007/hello/production/main.wasm": "df737683212de22df8d4124c7ce198270b171071d3914fbbeb3b6421643c2f4e",
+    "v-c86c8b16d992fd2ef007/lorenz.jpg": "5db1757cc37a07e030077a3d9e270c23ec858a7d90b9394452140be5e78d26e0",
+    "v-c86c8b16d992fd2ef007/lorenz/production/main.js": "c032edaf9f974edb7633bd32ab6c5fe9d2da33046a939848785c8e9e7f6f9884",
+    "v-c86c8b16d992fd2ef007/lorenz/production/main.wasm": "fe214370667a7945a9f2ab04da9719db5be8c6d7421673b5ca67bf0f84e80ce0",
+    "v-c86c8b16d992fd2ef007/matrix/production/main.js": "b32090974d927a08de07ff4f928df06becab6b787233935bd685585501e152bf",
+    "v-c86c8b16d992fd2ef007/matrix/production/main.wasm": "70b8e5b9f63177748841e805c5e5f31703caca3835e9818b0ed1bd8b05967d51",
+    "v-c86c8b16d992fd2ef007/mm1.svg": "822c38a7057211c1688796ce6e3d4dc6610aeb74733a40e7e86f65d96433f5cf",
+    "v-c86c8b16d992fd2ef007/mm2.svg": "f8a728377999e0733c7bbef09fcda336e3f4e32a020106a353ee35bbb34ff2ac",
+    "v-c86c8b16d992fd2ef007/model.mjs": "fcb7dad9e8a23ea00ad509e3c22292de397367f17d03ca12ad7f2fb070f2614b",
+    "v-c86c8b16d992fd2ef007/NOTICE.txt": "390090ffffb044d1bdc9f2bc15622935d73d0e76ee58f17c9056984ad5aab896",
+    "v-c86c8b16d992fd2ef007/style.css": "e8c6185cc323782bdec116f140f44a2910085e4defa8244c9b9b7c7928f6b844"
   }
 }
