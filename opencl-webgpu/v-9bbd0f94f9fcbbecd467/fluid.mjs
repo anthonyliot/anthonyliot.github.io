@@ -44,7 +44,8 @@ export function brush() {
 
 export function fluidViewer(canvas,r,controls,draw,finish,fail) {
   const pen=brush(), limit=r.mobile?120:600, interval=r.mobile?100:50;
-  const f=r.frames={count:0,steps:0,limit,fps:null,stepsPerSecond:null,readBytes:0,uploadBytes:0,
+  const deadline=controls.pacing==='deadline';
+  const f=r.frames={pacing:deadline?'deadline':'raf',count:0,steps:0,limit,fps:null,stepsPerSecond:null,readBytes:0,uploadBytes:0,
     writeBytes:0,dispatches:0,pressureSweeps:20,frameMs:0,gpuMs:null};
   r.grid={width:96,height:96,depth:1,dt:Math.fround(.1),H:1,global:cells,local:1};
   r.numerics={noContractionIgnored:284,validation:'Bounded input and finite fields. No CPU simulation in viewer.'};
@@ -54,9 +55,12 @@ export function fluidViewer(canvas,r,controls,draw,finish,fail) {
     r.busy=true;
     stepStart=performance.now();
     return 2+pen.sample();
-  });
+  },!deadline);
   function schedule(){
     if(finished||controls.stop||f.steps>=limit)return;
+    // render() only records intent until the serialized C loop calls next().
+    // No timer debt, catch-up ticks or second Asyncify owner.
+    if(!deadline)return queue.render(true);
     clearTimeout(timer);
     timer=setTimeout(()=>queue.render(true),Math.max(0,interval+stepStart-performance.now()));
   }

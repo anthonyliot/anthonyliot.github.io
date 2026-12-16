@@ -16,8 +16,8 @@ export function juliaRequest(size,preset,limits) {
 
 // State changes only enqueue intent. The C owner asks for another frame
 // after all Asyncify operations and the previous texture upload have retired.
-export function frameQueue(controls,raf,cancel,deliver) {
-  let pending,resolve,scheduled,resize=false;
+export function frameQueue(controls,raf,cancel,deliver,preferRedraw=false) {
+  let redrawn=false,pending,resolve,scheduled,resize=false;
   function wake() {
     if(!resolve) return;
     if(controls.stop) {
@@ -29,6 +29,12 @@ export function frameQueue(controls,raf,cancel,deliver) {
       scheduled=null;
       if(controls.paused||controls.stop)return wake();
       const next=resolve;resolve=null;
+      // Continuous viewers may service a display-only request ahead of a step.
+      // Keep its pending intent and never allow two redraws to starve a solve.
+      if(preferRedraw&&resize&&!redrawn){
+        resize=false;redrawn=true;next(1);return;
+      }
+      redrawn=false;
       const job=pending;pending=null;resize=false;
       next(job?deliver(job):1);
     });
