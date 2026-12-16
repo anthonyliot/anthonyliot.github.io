@@ -15,13 +15,13 @@ try {
 } catch(e) { $('loading').textContent='Unable to load demo. '+e.message; }
 function home(){
   $('gallery').hidden=false;
-  for(const id of ['hello','mm1','mm2','lorenz','qjulia','fluid','particles']) {
+  for(const id of ['hello','mm1','mm2','lorenz','qjulia','fluid','particles','mandel']) {
     const d=demos[id];
     const entry=catalog.demos[id];
     if(!entry)continue;
     const card=document.createElement('article');
     const link='./demo.html?demo='+id;
-    card.className=['lorenz','qjulia','fluid','particles'].includes(id)?'feature '+id:'';
+    card.className=['lorenz','qjulia','fluid','particles','mandel'].includes(id)?'feature '+id:'';
     card.innerHTML=(entry.enabled?'<a class="art" href="'+link+'"><img alt="'+d.name+' GPU output" src="'+file(entry.preview)+'"></a>':'')+
       '<div class="copy"><div class="eyebrow">'+d.label+'</div><h2>'+d.name+'</h2><p>'+d.summary+
       '</p><small>'+d.requires+'<br>'+d.range+'</small><div class="links">'+
@@ -42,7 +42,7 @@ function home(){
 function demo(id) {
   const entry=catalog.demos[id], d=demos[id];
   if(!Object.hasOwn(catalog.demos,id) || !entry.enabled) throw Error('Unavailable in this distribution.');
-  const small=mobile(navigator), points=id==='particles',moving=id==='lorenz'||points, julia=id==='qjulia', fluid=id==='fluid', graphical=moving||julia||fluid;
+  const small=mobile(navigator), points=id==='particles',moving=id==='lorenz'||points, julia=id==='qjulia', fluid=id==='fluid', mandel=id==='mandel', graphical=moving||julia||fluid||mandel;
   const life=lifecycle();
   let frame,controls,report,paused=false,timeout,logTime=0;
   const probe=graphical?document.createElement('canvas').getContext('webgl2'):null;
@@ -59,6 +59,7 @@ function demo(id) {
   if(julia)$('run').textContent='Render';
   $('hint').textContent=points?'Drag to rotate. Scroll or drag with the right button to zoom. Timings include OpenCL readback.':julia?'Fixed camera · nearest sampling. Resize to scale the view. Timings are wall clock and include readback.':moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
     id==='hello'?'Square above, cube below. Bar height uses a square-root scale.':'Output heatmap · darker cells have smaller values. Timings are wall clock.';
+  if(mandel)$('hint').textContent='Drag to pan. Pinch, scroll or right-drag to zoom. Focus the image for arrow keys, + / − zoom, [ ] iterations and Home to recenter.';
   $('fluidPanel').hidden=!fluid;
   $('size').parentElement.hidden=fluid;
   if(fluid){
@@ -72,7 +73,7 @@ function demo(id) {
   if(!entry.debug) $('mode').querySelector('[value=debug]').remove();
   $('mode').value=entry.debug && new URL(location.href).searchParams.has('debug')?'debug':'production';
   for (const size of d.sizes) {
-    const opt=new Option(points?size.toLocaleString()+' particles':julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
+    const opt=new Option(mandel?size+' × '+(size+1):points?size.toLocaleString()+' particles':julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
     if (moving && size===128) {opt.disabled=true;opt.text+=' · unverified';}
     else if (moving&&!points) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
     $('size').add(opt);
@@ -124,7 +125,7 @@ function demo(id) {
     $('run').hidden=julia?life.phase==='retiring':busy;
     if(julia)$('run').disabled=!!report.errors.length || (running && (report.busy||!f?.count||controls.paused));
     $('preset').disabled=life.phase==='retiring';
-    $('reset').disabled=!frame || life.phase==='retiring' || (busy && !julia && (!(moving||fluid) || !f?.count));
+    $('reset').disabled=!frame || life.phase==='retiring' || (busy && !julia && (!(moving||fluid||mandel) || !f?.count));
     $('pause').hidden=!running || !graphical || !f?.count;
     $('pause').textContent=paused?'Resume':'Pause';
     for (const key of ['mode','size','stacks']) $(key).disabled=busy && !(julia && running && key==='size');
@@ -137,7 +138,10 @@ function demo(id) {
     if ($('state').value!==status) $('state').value=status;
     $('state').className=report.errors.length?'error':'';
     $('device').textContent=[d.requires,report.adapter?.vendor,report.adapter?.architecture,report.webgl?.version].filter(Boolean).join(' · ');
-    const values=fluid?[
+    const values=mandel?[
+      ['Renders',f?.count],['Zoom',report.camera?3.5/report.camera.scale:null],['Iterations',report.camera?.limit],
+      ['Compute + read · ms',f?.computeMs],['Frame · ms',f?.frameMs],['Upload · B/frame',report.grid?.bytes]]:
+      fluid?[
       ['Rendered FPS',f?.fps],['Steps / s',f?.stepsPerSecond],['Steps',f?.steps],
       ['Frame · ms',f?.frameMs],['Step · ms',f?.stepMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
       ['Grid','96 × 96'],['Sweeps / step',f?.pressureSweeps],['Dispatches',f?.dispatches],
@@ -214,7 +218,7 @@ function demo(id) {
   };
   function sync(){
     life.visibility(document.hidden);
-    if(controls){controls.paused=life.paused;if(fluid||points)controls.parked=controls.paused;controls.wake?.();draw();}
+    if(controls){controls.paused=life.paused;if(fluid||points||mandel)controls.parked=controls.paused;controls.wake?.();draw();}
   }
   document.addEventListener('visibilitychange',sync);
   addEventListener('pagehide',e=>{if(controls){controls.paused=true;if(!e.persisted)controls.stop=true;controls.wake?.();}});

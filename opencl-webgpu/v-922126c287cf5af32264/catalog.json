@@ -124,6 +124,31 @@
           "64": "e2108082c7a1f2f201b14b3b4d26142ff50b50d427bb0df41a32618aef06b2bc"
         }
       }
+    },
+    "mandel": {
+      "enabled": true,
+      "cleared": true,
+      "rights": "David Bucciarelli MIT notice in NOTICE.txt",
+      "version": "0.4-dev",
+      "revision": "353348d6596e397f970b24f304d9df79d419b871",
+      "preview": "mandel.png",
+      "production": {
+        "path": "mandel/production",
+        "main.js": "e7e19e2d2558798c6a77ba01049d35f1145cd235655afaee686a5f98f1131516",
+        "main.wasm": "c8f61d9390db729407177b1d583897cdb86551c61f146d8444697ce3c1c37b55"
+      },
+      "shader": {
+        "127": {
+          "source": "652f751d3ffc52f2d1da2788768597ab77c5f3ad11c85b3fc3014c7af7218bac",
+          "reflection": "8ed9a84cf2f888cd094ffad13cf24d2d9eb8f1d2d0dc4af04039040bc0b1d222",
+          "wgsl": "a3f463042ca9ba30ca5106c7f386738cfd217b2a5cec94a4c14616954e1603d1"
+        },
+        "255": {
+          "source": "f35efbe8830587dae8703b92cf3f1e12006cca2f2bc72a92a8e6c77824f25b36",
+          "reflection": "32cef94b9f57fff789f1a978216d5579e6a7e6965206dab2a6b93a01a4a8afa5",
+          "wgsl": "220ff9e476a95ee6aa1f8e523e142b88b610c5e8bb3d80a09ebd65c723534295"
+        }
+      }
     }
   }
 }

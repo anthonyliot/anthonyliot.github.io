@@ -41,12 +41,19 @@ export const demos = {
     sizes:[4096,16384],range:'4,096 or 16,384 particles',
     summary:'Tilt a ring of red sparks. Gravity pulls each spark back as it fades and returns to its starting point.',
     detail:'Ian Johnson’s Part 2 tutorial from WebCLTranslator. Five float4 arrays carry position, color, velocity and respawn data. The original update uses two explicit FP32 literals here. OpenCL computes each step at dt = 0.01. WebGL draws two completed readbacks as translucent points. Numerical comparisons cover 120 steps per preset.'
+  },
+  mandel: {
+    name:'MandelGPU',label:'08 / ESCAPE TIME',target:'mandel',requires:'WebGPU + WebGL 2',
+    sizes:[127,255],range:'127 × 128 or 255 × 256 · up to 256 iterations',
+    summary:'Explore the edge of the Mandelbrot set. Brighter contours mark points that take longer to escape.',
+    detail:'David Bucciarelli’s MandelGPU v1.3, scalar path. One work item advances one orbit. WebGL displays the completed RGBA readback. The original palette maps both immediate escape and the iteration limit to black. Relaxed FP32 can shift fine boundaries. See Credits for the original MIT license.'
   }
 };
 export function mobile(nav) {
   return /Android|iPhone|iPod|iPad|Mobile/i.test(nav.userAgent) || (nav.platform==='MacIntel' && nav.maxTouchPoints>1);
 }
 export function initial(id, small) {
+  if(id==='mandel')return small?127:255;
   if(id==='particles')return small?4096:16384;
   if(id==='fluid')return 96;
   if(id==='qjulia')return small?'64x64':'128x128';
