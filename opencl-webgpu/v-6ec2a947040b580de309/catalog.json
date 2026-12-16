@@ -103,6 +103,27 @@
         "main.wasm": "0ee5303426f8f96373686d0e8dcaa61b95dac930071b4b996ec61c2fc9826170"
       },
       "shader": "bba5d150c77a8a302bfc2a12fc56e961946c33b967c0695336bc7c82c8c8586a"
+    },
+    "particles": {
+      "enabled": true,
+      "cleared": true,
+      "rights": "Ian Johnson MIT and WebCLTranslator terms in NOTICE.txt",
+      "version": "0.4-dev",
+      "revision": "6d979d61cc48d3747c0219b8a6623d2e6aca75b9",
+      "preview": "particles.png",
+      "production": {
+        "path": "particles/production",
+        "main.js": "abf3c87673a1072ceecd7cb6e9eba836d553fc89e035076f63ba97cdca1364f1",
+        "main.wasm": "eccf4cc08e0855530e5a8e823aa26561a3d72eaa867b774bcdde4ed2a5e62a3f"
+      },
+      "shader": {
+        "source": "2b00128b963da777e14b760e41e801638a4ce59fcb09bbd1517fd1e9c876f063",
+        "reflection": "8233fd64fd19a736b264b17f69a6b0f034c5fe3c177d32e8a461ade590958dc6",
+        "variants": {
+          "16": "f84ba22eb8a9ef34b9b6f96ebdc65df9cae9cfcfc6f055b27503828d06eb3640",
+          "64": "e2108082c7a1f2f201b14b3b4d26142ff50b50d427bb0df41a32618aef06b2bc"
+        }
+      }
     }
   }
 }

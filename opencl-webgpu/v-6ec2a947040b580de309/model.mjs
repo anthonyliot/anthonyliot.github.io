@@ -35,12 +35,19 @@ export const demos = {
     sizes:[96], range:'96 × 96 · 20 pressure sweeps',
     summary:'Drag to stir the dye. Follow the flow with velocity vectors or inspect where the fluid converges and spreads.',
     detail:'Adapted from Kristofer Schlachter’s OpenCLFluids and Anthony Liot’s WebCLTranslator. Each step submits 25 kernels, alternating pressure buffers through 20 Jacobi sweeps to avoid the original in-place race. A WebGL texture displays the newest dye and velocity with pre-projection divergence. Only bounded scripted histories have numerical checks. The simulation runs until you stop it or a field leaves the checked range. Reset clears the fields.'
+  },
+  particles: {
+    name:'Particles',label:'07 / ADVENTURES IN OPENCL',target:'particles',requires:'WebGPU + WebGL 2',
+    sizes:[4096,16384],range:'4,096 or 16,384 particles',
+    summary:'Tilt a ring of red sparks. Gravity pulls each spark back as it fades and returns to its starting point.',
+    detail:'Ian Johnson’s Part 2 tutorial from WebCLTranslator. Five float4 arrays carry position, color, velocity and respawn data. The original update uses two explicit FP32 literals here. OpenCL computes each step at dt = 0.01. WebGL draws two completed readbacks as translucent points. Numerical comparisons cover 120 steps per preset.'
   }
 };
 export function mobile(nav) {
   return /Android|iPhone|iPod|iPad|Mobile/i.test(nav.userAgent) || (nav.platform==='MacIntel' && nav.maxTouchPoints>1);
 }
 export function initial(id, small) {
+  if(id==='particles')return small?4096:16384;
   if(id==='fluid')return 96;
   if(id==='qjulia')return small?'64x64':'128x128';
   return id==='hello'?16:id==='lorenz'?(small?16:32):64;
@@ -48,6 +55,19 @@ export function initial(id, small) {
 export function requireGPU(secure, gpu) {
   if (!secure) throw Error('WebGPU requires HTTPS or a secure loopback address.');
   if (!gpu) throw Error('WebGPU is unavailable. Use a browser and device with WebGPU enabled.');
+}
+export function pointBudget(count,limits) {
+  if(!demos.particles.sizes.includes(count))throw Error('Unsupported particle count');
+  const bytes=(count+1)*16;
+  // Both compiled variants must be legal. Reserve for the smaller divisor, too.
+  const required={maxBufferSize:bytes,maxStorageBufferBindingSize:bytes,
+    maxComputeWorkgroupSizeX:64,maxComputeInvocationsPerWorkgroup:64,
+    maxComputeWorkgroupsPerDimension:count/16,maxStorageBuffersPerShaderStage:5,
+    maxUniformBufferBindingSize:16,maxUniformBuffersPerShaderStage:1,maxBindingsPerBindGroup:6};
+  if(limits)for(const [name,min] of Object.entries(required))
+    if(!Number.isSafeInteger(limits[name])||limits[name]<min)throw Error(name+' must be at least '+min);
+  return {particles:count,allocatedHostFields:5*16*(16384+1),gpuFields:5*bytes,
+    readBytes:2*bytes,vbo:32*count,required};
 }
 export function workload(side, small, limits) {
   if (!demos.lorenz.sizes.includes(side)) throw Error('Unsupported cube side');

@@ -155,7 +155,7 @@ globalThis.execute=async ({r,controls,files,draw,done,stacks})=>{
       juliaViewer(canvas,r,controls,draw,finish,fail);
     } else if (r.demo==='lorenz') particles(r,controls,draw,finish,fail);
     else if (r.demo==='hello') await helloSetup(r,bytes,finish);
-    else {
+    else if(r.demo!=='particles'){
       globalThis.sample={kernel:r.demo,size:r.size};
       globalThis.matrixImage=values=>plot(values,r.size);
       globalThis.completeSample=ok=>{
@@ -166,6 +166,17 @@ globalThis.execute=async ({r,controls,files,draw,done,stacks})=>{
     }
     const wasmBinary=await bytes('main.wasm');
     globalThis.Module={wasmBinary,onAbort:abort};
+    if(r.demo==='particles'){
+      const {startPoints}=await import('./particles.mjs');
+      // The external port exposes instantiateWasm. Never fetch an unhashed fallback.
+      const compiled=await WebAssembly.compile(wasmBinary);
+      Module.instantiateWasm=(imports,ready)=>{
+        const instance=new WebAssembly.Instance(compiled,imports);
+        ready(instance,compiled);
+        return instance.exports;
+      };
+      startPoints(canvas,r,controls,draw,finish,fail,Module);
+    }
     if(['fluid','lorenz','qjulia'].includes(r.demo))globalThis.Module.canvas=canvas;
     const script=document.createElement('script');
     script.src='./'+files.path+'/main.js';

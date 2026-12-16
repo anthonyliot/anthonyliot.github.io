@@ -1,4 +1,4 @@
-import {demos,initial,mobile,requireGPU,workload,lifecycle,diagnostic} from './model.mjs';
+import {demos,initial,mobile,requireGPU,pointBudget,workload,lifecycle,diagnostic} from './model.mjs';
 const $=id=>document.getElementById(id);
 const base=new URL('.',import.meta.url);
 const file=name=>new URL(name,base).href;
@@ -15,12 +15,13 @@ try {
 } catch(e) { $('loading').textContent='Unable to load demo. '+e.message; }
 function home(){
   $('gallery').hidden=false;
-  for(const id of ['hello','mm1','mm2','lorenz','qjulia','fluid']) {
+  for(const id of ['hello','mm1','mm2','lorenz','qjulia','fluid','particles']) {
     const d=demos[id];
     const entry=catalog.demos[id];
+    if(!entry)continue;
     const card=document.createElement('article');
     const link='./demo.html?demo='+id;
-    card.className=['lorenz','qjulia','fluid'].includes(id)?'feature '+id:'';
+    card.className=['lorenz','qjulia','fluid','particles'].includes(id)?'feature '+id:'';
     card.innerHTML=(entry.enabled?'<a class="art" href="'+link+'"><img alt="'+d.name+' GPU output" src="'+file(entry.preview)+'"></a>':'')+
       '<div class="copy"><div class="eyebrow">'+d.label+'</div><h2>'+d.name+'</h2><p>'+d.summary+
       '</p><small>'+d.requires+'<br>'+d.range+'</small><div class="links">'+
@@ -41,13 +42,14 @@ function home(){
 function demo(id) {
   const entry=catalog.demos[id], d=demos[id];
   if(!Object.hasOwn(catalog.demos,id) || !entry.enabled) throw Error('Unavailable in this distribution.');
-  const small=mobile(navigator), moving=id==='lorenz', julia=id==='qjulia', fluid=id==='fluid', graphical=moving||julia||fluid;
+  const small=mobile(navigator), points=id==='particles',moving=id==='lorenz'||points, julia=id==='qjulia', fluid=id==='fluid', graphical=moving||julia||fluid;
   const life=lifecycle();
   let frame,controls,report,paused=false,timeout,logTime=0;
   const probe=graphical?document.createElement('canvas').getContext('webgl2'):null;
   const webgl=graphical?{available:!!probe, maxVertexAttribs:probe?.getParameter(probe.MAX_VERTEX_ATTRIBS),
     maxViewport:probe?Array.from(probe.getParameter(probe.MAX_VIEWPORT_DIMS)):[]}:null;
   document.title=d.name+' · OpenCL → WebGPU';
+  if(entry.version)$('version').textContent='v'+entry.version+' · '+entry.revision.slice(0,9)+' · '+catalog.channel;
   $('demo').hidden=false;
   $('title').textContent=d.name;
   $('label').textContent=d.label;
@@ -55,7 +57,7 @@ function demo(id) {
   $('poster').src=file(entry.preview);
   $('presetLabel').hidden=!julia;
   if(julia)$('run').textContent='Render';
-  $('hint').textContent=julia?'Fixed camera · nearest sampling. Resize to scale the view. Timings are wall clock and include readback.':moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
+  $('hint').textContent=points?'Drag to rotate. Scroll or drag with the right button to zoom. Timings include OpenCL readback.':julia?'Fixed camera · nearest sampling. Resize to scale the view. Timings are wall clock and include readback.':moving?'Timings are wall clock. Drag to rotate and lift the camera. Move the pointer to steer respawns. Escape stops.':
     id==='hello'?'Square above, cube below. Bar height uses a square-root scale.':'Output heatmap · darker cells have smaller values. Timings are wall clock.';
   $('fluidPanel').hidden=!fluid;
   $('size').parentElement.hidden=fluid;
@@ -70,20 +72,20 @@ function demo(id) {
   if(!entry.debug) $('mode').querySelector('[value=debug]').remove();
   $('mode').value=entry.debug && new URL(location.href).searchParams.has('debug')?'debug':'production';
   for (const size of d.sizes) {
-    const opt=new Option(julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
+    const opt=new Option(points?size.toLocaleString()+' particles':julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
     if (moving && size===128) {opt.disabled=true;opt.text+=' · unverified';}
-    else if (moving) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
+    else if (moving&&!points) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
     $('size').add(opt);
   }
   $('size').value=initial(id,small);
   const display=v=>v==null?'—':v.toLocaleString(undefined,{maximumFractionDigits:2});
   function makeReport(){
     const mode=$('mode').value, size=julia?$('size').value:Number($('size').value), files=entry[mode];
-    return {demo:id,name:d.name,mode,size,preset:julia?$('preset').value:undefined,mobile:small,version:catalog.version,revision:catalog.revision,
+    return {demo:id,name:d.name,mode,size,preset:julia?$('preset').value:undefined,mobile:small,version:entry.version??catalog.version,revision:entry.revision??catalog.revision,
       bundle:base.pathname.split('/').at(-2),toolchain:catalog.toolchain,wasm:files['main.wasm'],shader:entry.shader,
       browser:navigator.userAgent,platform:navigator.platform,webgpu:!!navigator.gpu,secure:isSecureContext,
       webgl,
-      memory:moving?workload(size,small):null,waits:0,compilation:[],errors:[],cleanup:null,pass:null};
+      memory:points?pointBudget(size):moving?workload(size,small):null,waits:0,compilation:[],errors:[],cleanup:null,pass:null};
   }
   function trace(){
     if(report.mode!=='debug')return null;
@@ -142,7 +144,7 @@ function demo(id) {
       ['Read · B/step',f?.steps?f.readBytes/f.steps:null],['GL upload · B/step',f?.steps?f.uploadBytes/f.steps:null],['Renders',f?.count]]:
       julia?[['Renders',f?.count],['Frame · ms',f?.frameMs],['Dispatch submit · ms',f?.submitMs],
       ['Compute + read · ms',f?.computeMs],['Read · B/frame',report.grid?.bytes],['Upload · B/frame',report.grid?.bytes]]:
-      moving?[['Rendered FPS',f?.fps],['Frame · ms',f?.frameMs],['Dispatch + finish · ms',f?.dispatchFinishMs],
+      moving?[['Rendered FPS',f?.fps],['Frame · ms',f?.frameMs],[points?'Compute + read · ms':'Dispatch + finish · ms',points?f?.computeReadMs:f?.dispatchFinishMs],
       ['Particles',report.memory.particles],['Read · B/frame',f?.count?f.readBytes/f.count:null],['GL upload · B/frame',f?.count?f.uploadBytes/f.count:null]]:
       id==='hello'?[['Original squares',report.checks?.original],['Comparisons',report.comparisons],['Events',report.checks?.events]]:
       [['Elements verified',report.comparisons],['Dispatch + finish · ms',m?.dispatchFinishMs],['Max abs. error',m?.maxError],
@@ -212,7 +214,7 @@ function demo(id) {
   };
   function sync(){
     life.visibility(document.hidden);
-    if(controls){controls.paused=life.paused;if(fluid)controls.parked=controls.paused;controls.wake?.();draw();}
+    if(controls){controls.paused=life.paused;if(fluid||points)controls.parked=controls.paused;controls.wake?.();draw();}
   }
   document.addEventListener('visibilitychange',sync);
   addEventListener('pagehide',e=>{if(controls){controls.paused=true;if(!e.persisted)controls.stop=true;controls.wake?.();}});
