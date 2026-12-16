@@ -34,7 +34,7 @@ export const demos = {
     name:'Fluid Simulation', label:'06 / FLUID DYNAMICS', target:'fluid', requires:'WebGPU + WebGL 2',
     sizes:[96], range:'96 × 96 · 20 pressure sweeps',
     summary:'Drag to stir the dye. Follow the flow with velocity vectors or inspect where the fluid converges and spreads.',
-    detail:'Adapted from Kristofer Schlachter’s OpenCLFluids and Anthony Liot’s WebCLTranslator. Each step submits 25 kernels, alternating pressure buffers through 20 Jacobi sweeps to avoid the original in-place race. A WebGL texture displays the newest dye and velocity with pre-projection divergence. Only bounded scripted histories have numerical checks. The session stops at the step limit or on a field range error.'
+    detail:'Adapted from Kristofer Schlachter’s OpenCLFluids and Anthony Liot’s WebCLTranslator. Each step submits 25 kernels, alternating pressure buffers through 20 Jacobi sweeps to avoid the original in-place race. A WebGL texture displays the newest dye and velocity with pre-projection divergence. Only bounded scripted histories have numerical checks. The simulation runs until you stop it or a field leaves the checked range. Reset clears the fields.'
   }
 };
 export function mobile(nav) {
@@ -95,4 +95,16 @@ export function diagnostic(report, trace, category) {
   const snapshot=trace?.snapshot();
   if (snapshot && category!=='ALL') snapshot.records=snapshot.records.filter(r=>r.category===category);
   return JSON.stringify({...report,trace:snapshot,filter:snapshot?category:undefined},null,2);
+}
+
+// Monotonic active time from the first completed step. Visibility and user
+// pauses can overlap. Each fresh module owns its own clock.
+export function sessionClock(frames,now=()=>performance.now()){
+  let since;
+  frames.elapsedMs=0;
+  return function update(suspended){
+    const at=now();
+    if(since!=null)frames.elapsedMs+=at-since;
+    since=suspended||!frames.steps?undefined:at;
+  };
 }

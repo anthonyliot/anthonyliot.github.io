@@ -1,4 +1,4 @@
-import {asset,workload} from './model.mjs';
+import {asset,workload,sessionClock} from './model.mjs';
 const canvas=document.querySelector('canvas');
 function plot(values,side) {
   canvas.width=canvas.height=side;
@@ -41,7 +41,9 @@ async function helloSetup(r,bytes,finish) {
 }
 function particles(r,controls,draw,finish,fail) {
   const p=globalThis.particles={side:r.size,errors:r.errors,dispatch:[],readBytes:0,uploadBytes:0};
-  const stats=r.frames={count:0,fps:null,frameMs:0,dispatchFinishMs:0,readBytes:0,uploadBytes:0,gpuMs:null};
+  const stats=r.frames={count:0,steps:0,fps:null,frameMs:0,dispatchFinishMs:0,readBytes:0,uploadBytes:0,gpuMs:null};
+  const clock=sessionClock(stats);
+  controls.wake=()=>clock(controls.paused||document.hidden||controls.stop);
   let since, samples=0, lastDraw=0, drag, cursor=[.5,.5];
   const resize=()=>{
     const box=canvas.getBoundingClientRect();
@@ -95,7 +97,8 @@ function particles(r,controls,draw,finish,fail) {
     else if ((samples+=1)>0 && now-since>=500) {
       stats.fps=1000*samples/(now-since); samples=0; since=now;
     }
-    stats.count++;
+    stats.steps=++stats.count;
+    controls.wake();
     stats.frameMs=ms;
     stats.meanFrameMs=(stats.meanFrameMs??0)+(ms-(stats.meanFrameMs??0))/stats.count;
     stats.dispatchFinishMs=p.dispatch.pop();
@@ -105,7 +108,7 @@ function particles(r,controls,draw,finish,fail) {
     if (stats.count===1 || now-lastDraw>200) { draw(); lastDraw=now; }
     return !controls.stop;
   };
-  globalThis.finishParticles=clean=>finish(clean && stats.count>0,clean);
+  globalThis.finishParticles=clean=>{clock(true);finish(clean && stats.count>0,clean);};
 }
 globalThis.execute=async ({r,controls,files,draw,done,stacks})=>{
   let ended=false;

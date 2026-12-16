@@ -61,7 +61,7 @@ function demo(id) {
   $('size').parentElement.hidden=fluid;
   if(fluid){
     $('hint').textContent='Drag with one finger or the mouse. Signed divergence shows positive in cyan and negative in orange. '+
-      'Reset to start over after '+(small?120:600)+' steps. Wall times include completion through the first read.';
+      'Pause to take a break. Reset to clear the fields. If a field exceeds its safe range, reset and start again.';
     $('view').onchange=$('vectors').onchange=()=>controls?.display?.(Number($('view').value),$('vectors').checked);
   }
   $('info').href='./#'+id;
@@ -80,7 +80,7 @@ function demo(id) {
   function makeReport(){
     const mode=$('mode').value, size=julia?$('size').value:Number($('size').value), files=entry[mode];
     return {demo:id,name:d.name,mode,size,preset:julia?$('preset').value:undefined,mobile:small,version:catalog.version,revision:catalog.revision,
-      toolchain:catalog.toolchain,wasm:files['main.wasm'],shader:entry.shader,
+      bundle:base.pathname.split('/').at(-2),toolchain:catalog.toolchain,wasm:files['main.wasm'],shader:entry.shader,
       browser:navigator.userAgent,platform:navigator.platform,webgpu:!!navigator.gpu,secure:isSecureContext,
       webgl,
       memory:moving?workload(size,small):null,waits:0,compilation:[],errors:[],cleanup:null,pass:null};
@@ -108,7 +108,13 @@ function demo(id) {
   function updateLog(){
     if (!$('debug').open) return;
     const text=diagnostic(report,trace(),$('filter').value);
-    $('log').textContent=text.length>32000?text.slice(0,32000)+'… Export for all captured records.':text;
+    const f=report.frames;
+    if((fluid||moving)&&f){
+      const s=Math.floor(f.elapsedMs/1000);
+      const time=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+      $('log').textContent='Active '+time+' · '+f.steps+' simulation steps\n\n';
+    }else $('log').textContent='';
+    $('log').textContent+=text.length>32000?text.slice(0,32000)+'… Export for all captured records.':text;
   }
   function draw(){
     const running=life.phase==='running', busy=running || life.phase==='retiring';
@@ -124,7 +130,6 @@ function demo(id) {
     const status=report.errors[0] || (life.phase==='retiring'?'Finishing in-flight work…':
       running && julia?(controls?.paused?'Paused':report.busy?'Rendering…':f?.count?'Rendered · ready':'Starting GPU work…'):
       running?(controls?.parked?'Paused':f?.count?'Running':'Starting GPU work…'):
-      report.limitReached?'Step limit reached · cleanup complete':
       report.pass?(moving||fluid?'Stopped · cleanup verified':'Verified · cleanup complete'):
       report.memory?'Estimated peak '+display(report.memory.peak/2**20)+' MiB · capacity checked at start':'Ready');
     if ($('state').value!==status) $('state').value=status;

@@ -1,3 +1,4 @@
+import {sessionClock} from './model.mjs';
 import {frameQueue} from './julia.mjs';
 
 export const grid=96, cells=grid*grid;
@@ -43,10 +44,11 @@ export function brush() {
 }
 
 export function fluidViewer(canvas,r,controls,draw,finish,fail) {
-  const pen=brush(), limit=r.mobile?120:600, interval=r.mobile?100:50;
+  const pen=brush(), interval=r.mobile?100:50;
   const deadline=controls.pacing==='deadline';
-  const f=r.frames={pacing:deadline?'deadline':'raf',count:0,steps:0,limit,fps:null,stepsPerSecond:null,readBytes:0,uploadBytes:0,
+  const f=r.frames={pacing:deadline?'deadline':'raf',count:0,steps:0,elapsedMs:0,fps:null,stepsPerSecond:null,readBytes:0,uploadBytes:0,
     writeBytes:0,dispatches:0,pressureSweeps:20,frameMs:0,gpuMs:null};
+  const clock=sessionClock(f);
   r.grid={width:96,height:96,depth:1,dt:Math.fround(.1),H:1,global:cells,local:1};
   r.numerics={noContractionIgnored:284,validation:'Bounded input and finite fields. No CPU simulation in viewer.'};
   let timer,finished=false,ready=false,start,lastFrames=0,lastSteps=0,lastDraw=0,stepStart=0;
@@ -57,7 +59,7 @@ export function fluidViewer(canvas,r,controls,draw,finish,fail) {
     return 2+pen.sample();
   },!deadline);
   function schedule(){
-    if(finished||controls.stop||f.steps>=limit)return;
+    if(finished||controls.stop)return;
     // render() only records intent until the serialized C loop calls next().
     // No timer debt, catch-up ticks or second Asyncify owner.
     if(!deadline)return queue.render(true);
@@ -77,6 +79,7 @@ export function fluidViewer(canvas,r,controls,draw,finish,fail) {
   canvas.addEventListener('webglcontextlost',lost);
   addEventListener('resize',resize);
   controls.wake=()=>{
+    clock(controls.paused||controls.stop);
     if(controls.paused||controls.stop){
       pen.clear();start=null;
       if(!controls.stop)f.fps=f.stepsPerSecond=null;
@@ -114,7 +117,7 @@ export function fluidViewer(canvas,r,controls,draw,finish,fail) {
           maxTexture:gl.getParameter(gl.MAX_TEXTURE_SIZE),maxViewport:Array.from(gl.getParameter(gl.MAX_VIEWPORT_DIMS))};
         ready=true;
       }
-      if(steps!==f.steps+Number(advance)||steps>limit||ptr+cells*16>heap.byteLength)
+      if(steps!==f.steps+Number(advance)||!Number.isSafeInteger(steps)||ptr+cells*16>heap.byteLength)
         return fail('Invalid Fluid frame or output range');
       r.extent=[canvas.width,canvas.height];
       r.view=['density','divergence','signed'][view];
@@ -129,6 +132,7 @@ export function fluidViewer(canvas,r,controls,draw,finish,fail) {
         f.meanStepMs=(f.meanStepMs??0)+(stepMs-(f.meanStepMs??0))/steps;
         f.meanDispatchFinishMs=(f.meanDispatchFinishMs??0)+(completionMs-(f.meanDispatchFinishMs??0))/steps;
         f.meanFrameMs=(f.meanFrameMs??0)+(frameMs-(f.meanFrameMs??0))/steps;
+        clock(controls.paused||controls.stop);
         schedule();
       }
       if(now-start>=500){
@@ -136,11 +140,10 @@ export function fluidViewer(canvas,r,controls,draw,finish,fail) {
         f.stepsPerSecond=1000*(steps-lastSteps)/(now-start);
         start=now;lastFrames=f.count;lastSteps=steps;
       }
-      if(!advance||f.count===1||steps===limit||now-lastDraw>200){draw();lastDraw=now;}
-      if(steps===limit){r.limitReached=true;controls.stop=true;controls.wake();}
+      if(!advance||f.count===1||now-lastDraw>200){draw();lastDraw=now;}
     },
     finish(line,clean,released){
-      finished=true;clearTimeout(timer);
+      clock(true);finished=true;clearTimeout(timer);
       removeEventListener('resize',resize);
       for(const name of events)canvas.removeEventListener(name,input);
       canvas.removeEventListener('webglcontextlost',lost);

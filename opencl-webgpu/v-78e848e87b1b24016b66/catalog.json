@@ -100,7 +100,7 @@
       "production": {
         "path": "fluid/production",
         "main.js": "18fdac65172714a519e9e0ca045a78057750d15ad075cc2fe72136d9ebfc703e",
-        "main.wasm": "1f21a2098a8af05ec946126c096cfd20cc5c8b9e859abfa02c812a7cecd81cab"
+        "main.wasm": "0ee5303426f8f96373686d0e8dcaa61b95dac930071b4b996ec61c2fc9826170"
       },
       "shader": "bba5d150c77a8a302bfc2a12fc56e961946c33b967c0695336bc7c82c8c8586a"
     }
