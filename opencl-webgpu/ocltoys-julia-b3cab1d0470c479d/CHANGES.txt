@@ -1,0 +1,13 @@
+OCLToys v1.0 JuliaGPU, David Bucciarelli. See AUTHORS.txt.
+Copyright (C) 1998–2013 by the OCLToys authors. GPL version 3 or later.
+This modified program comes without warranty. See LICENSE.txt for terms.
+18 December 2026 · OpenCL-WebGPU changes by Anthony Liot
+Adapted the OpenCL host and rewrote quaternion iteration, analytic gradient,
+bounded traversal, shadowing and shading. Browser presentation, interaction,
+WebGPU execution and the application package were added. Progressive 2x2
+sampling retains quarter weights and resets on parameter changes.
+The original project acknowledged Keenan Crane's quaternion Julia work
+and Tom Beddard's ambient occlusion idea. No original shader is bundled.
+The combined program is distributed under GPL-3.0-or-later. Preserve
+the underlying notices and the separate terms in NOTICE.txt.
+Editable source and build files are in source.tar.gz alongside this page.

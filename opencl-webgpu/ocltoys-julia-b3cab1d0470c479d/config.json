@@ -1,0 +1,8 @@
+{
+  "app": "toys",
+  "wasm": "37eaddfede6998d73e705fc436e737c3217e0813ead46ef65e083fdc6e8ab921",
+  "shader": "92ccc15b6a71ac7b79c541a03734e2d99743b50908c21b1153046f233c17490f",
+  "mode": "production",
+  "test": false,
+  "id": "orbit-v1"
+}
