@@ -1,0 +1,120 @@
+import {frameQueue} from './julia.mjs';
+import {rasterDisplay} from './rgba.mjs';
+const $=s=>document.querySelector(s);
+const cfg=await fetch("config.json").then(r=>r.json()).catch(()=>null);
+const canvas=$('canvas'),status=$('output'),w=128,h=80;
+const report=globalThis.beaconReport={config:cfg,commands:0,resets:0,browser:navigator.userAgent,errors:[],waits:0,frames:0,dispatches:0};
+const c={stop:false,paused:false};
+let last,average;
+let display,previous,action=1,elapsed=0,drag,manualPause=false,done=false;
+const queue=frameQueue(c,requestAnimationFrame.bind(window),cancelAnimationFrame.bind(window),()=>1);
+function stop(){
+  c.stop=true;queue.wake();
+}
+function fail(error){
+  report.errors.push(String(error));status.textContent=String(error);stop();
+}
+function visibility(){
+  c.paused=manualPause||document.hidden;
+  if(c.paused)drag=null;
+  last=previous=undefined;queue.wake();
+}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+document.addEventListener('visibilitychange',visibility);
+addEventListener('pagehide',stop);
+$('#pause').onclick=()=>{
+  manualPause=!manualPause;visibility();$('#pause').textContent=manualPause?'Resume':'Pause';
+};
+function command(ch){
+  if(c.stop||action===32&&ch!==' ')return;
+  action=ch.charCodeAt(0);
+  if(ch===' '&&manualPause)$('#pause').click();
+}
+$('#reset').onclick=()=>{drag=null;command(' ');};
+for(const b of document.querySelectorAll('[data-step]'))
+  b.onclick=()=>{if(!c.paused&&!c.stop)command(b.dataset.step);};
+$('#stop').onclick=stop;
+$('#report').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  a.download='Beacon-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('#full').hidden=!canvas.requestFullscreen;
+$('#full').onclick=()=>canvas.requestFullscreen().catch(e=>status.textContent=e.message);
+addEventListener('keydown',e=>{
+  if(e.target.closest?.('button,a')&&e.key===' ')return;
+  if(c.stop||e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key.toLowerCase();
+  const ch=({arrowleft:'j',arrowright:'l',pageup:'i',pagedown:'k'})[k]||k;
+  if(['a','s','w','d','r','f','i','j','k','l',' '].includes(ch))command(ch);
+  else if(k==='escape'||k==='q')stop();
+  else return;
+  e.preventDefault();
+});
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary||c.paused||c.stop)return;
+  drag=e;if(e.isTrusted)canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(drag?.pointerId===e.pointerId)drag=null;
+};
+canvas.onpointermove=e=>{
+  if(!drag||drag.pointerId!==e.pointerId)return;
+  const x=e.clientX-drag.clientX,y=e.clientY-drag.clientY;
+  if(Math.max(Math.abs(x),Math.abs(y))<5)return;
+  command(Math.abs(x)>Math.abs(y)?x>0?'l':'j':y>0?'k':'i');drag=e;
+};
+function complete(error){
+  if(done)return;done=true;
+  if(error)fail(error);
+  display?.release();
+  report.glReleased=!!display;
+  document.querySelectorAll('button:not(#report)').forEach(b=>b.disabled=true);
+  status.hidden=false;
+  status.textContent=report.errors[0]||(report.clean&&report.status===0?'Stopped · resources released':'Shutdown error');
+  $('#restart').hidden=false;
+}
+addEventListener('error',e=>fail(e.message));
+addEventListener('unhandledrejection',e=>fail(e.reason));
+globalThis.runtimeTrace={adapter:a=>report.adapter=a,limits:l=>report.limits=l,error:fail,
+  begin:()=>report.waits++,end:ok=>{if(!ok)fail('GPU wait failed');}};
+globalThis.juggler={
+  async next(heap,p){
+    queue.render(true);
+    if(!await queue.next())return 0;
+    const t=performance.now();
+    if(previous!=null)elapsed+=Math.min(100,t-previous)/1000;
+    previous=t;heap[p/8]=elapsed;
+    const key=action;action=1;
+    if(key===32)report.resets++;else if(key!==1)report.commands++;
+    return key;
+  },
+  draw(heap,p,size,frame,kind,ms){
+    try{
+      if(kind||size!==w*h*4)throw Error('Frame size');
+      const data=heap.slice(p,p+size);
+      display.paint(data);report.frames++;report.dispatches++;
+      const t=performance.now();
+      if(last!=null)average=average==null?t-last:average*.9+(t-last)*.1;
+      last=t;
+      report.frameMs=ms;
+      report.fps=average>0?1000/average:0;
+      status.textContent=(report.adapter?.vendor||'WebGPU')+' · '+report.frames+' frames · '+report.fps.toFixed(1)+' fps · '+ms.toFixed(1)+' ms compute + copy (wall)';
+      return 1;
+    }catch(e){fail(e);return 0;}
+  }
+};
+try{
+  if(!navigator.gpu)throw Error('WebGPU is required');
+  display=rasterDisplay(canvas,w,h);
+  visibility();
+  if(cfg?.width!==w||cfg.height!==h)throw Error('Invalid Beacon configuration');
+  const response=await fetch('viewer.wasm');
+  const wasmBinary=new Uint8Array(await response.arrayBuffer());
+  if(!response.ok||new Uint8Array(await crypto.subtle.digest('SHA-256',wasmBinary)).toHex()!==cfg.wasm)throw Error('Wasm integrity failure');
+  globalThis.Module={wasmBinary,onAbort:complete,printErr:fail,onOpenCLComplete(installed,status,clean){
+    Object.assign(report,{installed,status,clean});complete();
+  }};
+  const script=document.createElement('script');script.src='viewer.js';script.onerror=()=>complete('Wasm loader missing');
+  document.head.append(script);
+}catch(e){complete(e)}

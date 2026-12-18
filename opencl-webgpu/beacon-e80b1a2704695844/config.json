@@ -1,0 +1,10 @@
+{
+  "app": "beacon",
+  "runtime": "002028fefb72fb618b33dec568463eaf47d4d93adc8e68a4131e7af5af6b1e97",
+  "js": "95f56ced740d90b653c92ba327d4f1e832a64db4137dd56a36a524f9d0342cff",
+  "wasm": "0df7e5e45ee9967525372bb5833a19413825df18b8f899e26a6c00f7fb9e30f9",
+  "wgsl": "f2cedeb966f7b9486e2823e9766bdd72473dda2982220ba96630cf5d975de400",
+  "variant": "projection-v1",
+  "width": 128,
+  "height": 80
+}

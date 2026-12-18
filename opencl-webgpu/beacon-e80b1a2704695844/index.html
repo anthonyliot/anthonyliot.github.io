@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beacon · OpenCL-WebGPU</title>
+<style>
+*{box-sizing:border-box}body{max-width:51rem;margin:auto;padding:clamp(1rem,4vw,2rem);font:1rem/1.5 system-ui;color:#e3ecec;background:#0b1621}
+a{color:#8ae5dd;text-underline-offset:.2em}h1{font-size:2.25rem;letter-spacing:-.045em;line-height:1.1;margin:1rem 0 .5rem}
+p,footer{color:#b1c4cf}p{margin:.4rem 0 1rem}canvas{background:#040a10;display:block;width:100%;touch-action:none;border-radius:.6rem;image-rendering:pixelated}
+canvas:fullscreen{object-fit:contain;background:#040a10}
+nav,footer div{display:flex;flex-wrap:wrap;gap:.55rem;margin:.65rem 0}
+button{border:1px solid #486378;border-radius:.5rem;background:#192f44;color:inherit;font:inherit;font-weight:550;padding:.58rem .9rem;min-height:44px;cursor:pointer}
+button:disabled{opacity:.55}#pause{background:#8ae5dd;color:#041a24}output{display:block;min-height:2rem;padding-top:.5rem;font-variant-numeric:tabular-nums;color:#ffd69b}
+footer{margin-top:1.2rem;border-top:1px solid #344b59;padding-top:1rem;font-size:.9rem}nav a{align-self:center}
+</style>
+<a href="../index.html">← All demonstrations</a>
+<h1>Beacon</h1>
+<p>Follow a clockwork lighthouse keeper. WebGPU traces light through a scene of 84 spheres at 128 × 80 pixels.</p>
+<canvas width="128" height="80" aria-label="Live ray-traced animation"></canvas>
+<output aria-live="off">Starting WebGPU…</output>
+<nav aria-label="Playback"><button id="pause">Pause</button><button id="reset">Reset</button><button id="full">Full screen</button><button id="stop">Stop</button><a id="restart" hidden href="./index.html">Restart</a></nav>
+<nav aria-label="Move camera"><button data-step="w">Forward</button><button data-step="s">Back</button><button data-step="a">Left</button><button data-step="d">Right</button><button data-step="r">Up</button><button data-step="f">Down</button></nav>
+<p>Drag to look around. Use WASD to move, R/F to rise or descend and IJKL to turn. Reset returns to the moving camera.</p>
+<button id="report">Export diagnostics</button>
+<footer>Based on Holger Bettag’s jugCLer ray tracer (2013). Original Beacon scene and animation by OpenCL-WebGPU. Modified renderer, GPLv3 or later, without warranty.
+<div><a href="source.tar.gz" download>Download corresponding source</a><a href="LICENSE.txt">License</a><a href="AUTHORS.txt">Authors</a><a href="CHANGES.txt">Changes</a><a href="NOTICE.txt">Notices</a></div></footer>
+<script type="module" src="play.mjs"></script></html>
