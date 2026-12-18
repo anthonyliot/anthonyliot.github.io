@@ -149,12 +149,43 @@
           "wgsl": "220ff9e476a95ee6aa1f8e523e142b88b610c5e8bb3d80a09ebd65c723534295"
         }
       }
+    },
+    "ocltoys-mandel": {
+      "enabled": true,
+      "preview": "ocltoys-mandel-24758df17522cf21/navigation.jpg",
+      "shader": {
+        "127": {
+          "source": "a94fb1f52618345e6b05ff5b10308bb068fbe70903625c7aa3b91eb24a9cfb71",
+          "reflection": "8ed9a84cf2f888cd094ffad13cf24d2d9eb8f1d2d0dc4af04039040bc0b1d222",
+          "wgsl": "a3f463042ca9ba30ca5106c7f386738cfd217b2a5cec94a4c14616954e1603d1"
+        },
+        "255": {
+          "source": "d96686241ce201e79da105908034eaee473d50260ad7d4d40b256082ade6d9cc",
+          "reflection": "32cef94b9f57fff789f1a978216d5579e6a7e6965206dab2a6b93a01a4a8afa5",
+          "wgsl": "220ff9e476a95ee6aa1f8e523e142b88b610c5e8bb3d80a09ebd65c723534295"
+        }
+      },
+      "production": {
+        "path": "ocltoys-mandel-24758df17522cf21/assets/production",
+        "main.js": "ce70694cd15db0080315b931c214245214086a8ada9b02b0b3aa6514e62ec732",
+        "main.wasm": "2a15b2bf558e784f9b312d229ed91673ea7fffb704fc65bf1316c2600d80a24a"
+      },
+      "route": "ocltoys-mandel-24758df17522cf21/demo.html?demo=mandel",
+      "rights": "GPL-3.0-or-later",
+      "authors": "OCLToys authors including David Bucciarelli",
+      "source": {
+        "file": "ocltoys-mandel-24758df17522cf21/source.tar.gz",
+        "sha256": "24758df17522cf2159981794a288b3fc859497cdc3bf4c6bf7a078be441ba315",
+        "files": 1211
+      },
+      "license": "ocltoys-mandel-24758df17522cf21/COPYING.txt",
+      "notice": "ocltoys-mandel-24758df17522cf21/NOTICE.txt"
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "2924a5a3d94c92bf1cb021d289dbd4bf5f6a4670232f3cec105eb20847cf6d15",
+    "index.html": "4a7cb5d17fbe6e348989f6135703a9b0900f8a63682b4a9fd6643776137f5a30",
     "demo.html": "2924a5a3d94c92bf1cb021d289dbd4bf5f6a4670232f3cec105eb20847cf6d15",
     "v-922126c287cf5af32264/NOTICE.txt": "e4b8e61bae5680ffedf2348e19d89ea03874a635ef0e7cd62ac55c5b20c77936",
     "v-922126c287cf5af32264/catalog.json": "cefba5bececeec40ced05680ddc8b6928b3dc91fa9ab104a2681d6eeef63fee4",
@@ -191,10 +222,30 @@
     "v-922126c287cf5af32264/mandel.png": "4d63d734b6b01dd5f1a3e3ecc733afc9e4c9d8fbfde7630aa42417c552ebc617",
     "v-922126c287cf5af32264/mandel.mjs": "6820c089fa105bbb988cfd9a5b2ffa7e03ff95529f415a74c5d296269ef6f410",
     "v-922126c287cf5af32264/mandel/production/main.js": "e7e19e2d2558798c6a77ba01049d35f1145cd235655afaee686a5f98f1131516",
-    "v-922126c287cf5af32264/mandel/production/main.wasm": "c8f61d9390db729407177b1d583897cdb86551c61f146d8444697ce3c1c37b55"
+    "v-922126c287cf5af32264/mandel/production/main.wasm": "c8f61d9390db729407177b1d583897cdb86551c61f146d8444697ce3c1c37b55",
+    "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
+    "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "ocltoys-mandel-24758df17522cf21/NOTICE.txt": "ff877671a9f7a1951c8e6eee9d75afdc0af8656a70afae6200ac72f285037598",
+    "ocltoys-mandel-24758df17522cf21/assets/base-model.mjs": "dbfbf4675c6d75c3d01e4a27f55ae3a4e406f064713e92636abdc9ee36673e32",
+    "ocltoys-mandel-24758df17522cf21/assets/catalog.json": "b235e0c699b06856d973877774f0dba2cfc4b4f8a8f357a57da46459e3421742",
+    "ocltoys-mandel-24758df17522cf21/assets/controls.mjs": "b347858cb4a7354e7625b19c25ebe3885f1d7bc452ff822c0da6b70fdd08c93d",
+    "ocltoys-mandel-24758df17522cf21/assets/engine.html": "97a92d953905f2fcf36e8c3253bee74e74234e35418e19125d57d886d9f9ce18",
+    "ocltoys-mandel-24758df17522cf21/assets/engine.mjs": "168979851622bac133e012531093f8e832cb40b49534ccc56d46811ffaab68f4",
+    "ocltoys-mandel-24758df17522cf21/assets/gallery.mjs": "2fbdd8f8ef2f8aab043b58c90d94b2c029383d105efd7f47aea3592ffe247cd1",
+    "ocltoys-mandel-24758df17522cf21/assets/julia.mjs": "337b99ab89e388ef4039f4b3073f3a1b69bf6e874b2e7358bb00136f0b27a230",
+    "ocltoys-mandel-24758df17522cf21/assets/mandel.mjs": "6820c089fa105bbb988cfd9a5b2ffa7e03ff95529f415a74c5d296269ef6f410",
+    "ocltoys-mandel-24758df17522cf21/assets/model.mjs": "6e344fc46acb0f79c25db390cd62b43406c7ba139aa82bd88a8cd32e154f897e",
+    "ocltoys-mandel-24758df17522cf21/assets/navigation.jpg": "d332b1eaf0be1aaa2cdf543d4a75d0b17f84d856f9161b2827302b70b38515b1",
+    "ocltoys-mandel-24758df17522cf21/assets/style.css": "ea3ae11518408d2029f6c637db87783aa01e3ac609df314d5e9445c85bbceac3",
+    "ocltoys-mandel-24758df17522cf21/card.mjs": "ceabaf2a850a5ee89624c7650936ed06b4ec22a49d9fdbea3de0da9b1d2038cf",
+    "ocltoys-mandel-24758df17522cf21/demo.html": "f134569ed8958d739493b81ac1f99dc1dc7a26a22f261d3533302b0fcf862507",
+    "ocltoys-mandel-24758df17522cf21/assets/production/main.js": "ce70694cd15db0080315b931c214245214086a8ada9b02b0b3aa6514e62ec732",
+    "ocltoys-mandel-24758df17522cf21/assets/production/main.wasm": "2a15b2bf558e784f9b312d229ed91673ea7fffb704fc65bf1316c2600d80a24a",
+    "ocltoys-mandel-24758df17522cf21/source.tar.gz": "24758df17522cf2159981794a288b3fc859497cdc3bf4c6bf7a078be441ba315"
   },
-  "baseManifest": "00679bc005f939909dd8463c4a5a8dc3d60800b76447fa7ae886530bf5345a4b",
+  "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-922126c287cf5af32264",
   "baseViewerRevision": "0a39bc14ce8cd74a40b7bfe42367a1daae67601f",
-  "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95"
+  "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
+  "rollback": "d55963a4653b7adf3650ba43c396153546232da8"
 }

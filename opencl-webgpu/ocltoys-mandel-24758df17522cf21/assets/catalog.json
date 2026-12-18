@@ -1,0 +1,32 @@
+{
+  "bundle": "assets",
+  "channel": "OCLToys 1.0 · web 1",
+  "revision": "2a15b2bf558e784f9b312d229ed91673ea7fffb704fc65bf1316c2600d80a24a",
+  "version": "0.4-dev",
+  "toolchain": {
+    "sdk": "f6451561d7e41847abaf1e028b0193d12371b954ab4867ceac0c3a7b136e024b"
+  },
+  "demos": {
+    "mandel": {
+      "enabled": true,
+      "preview": "navigation.jpg",
+      "shader": {
+        "127": {
+          "source": "a94fb1f52618345e6b05ff5b10308bb068fbe70903625c7aa3b91eb24a9cfb71",
+          "reflection": "8ed9a84cf2f888cd094ffad13cf24d2d9eb8f1d2d0dc4af04039040bc0b1d222",
+          "wgsl": "a3f463042ca9ba30ca5106c7f386738cfd217b2a5cec94a4c14616954e1603d1"
+        },
+        "255": {
+          "source": "d96686241ce201e79da105908034eaee473d50260ad7d4d40b256082ade6d9cc",
+          "reflection": "32cef94b9f57fff789f1a978216d5579e6a7e6965206dab2a6b93a01a4a8afa5",
+          "wgsl": "220ff9e476a95ee6aa1f8e523e142b88b610c5e8bb3d80a09ebd65c723534295"
+        }
+      },
+      "production": {
+        "path": "production",
+        "main.js": "ce70694cd15db0080315b931c214245214086a8ada9b02b0b3aa6514e62ec732",
+        "main.wasm": "2a15b2bf558e784f9b312d229ed91673ea7fffb704fc65bf1316c2600d80a24a"
+      }
+    }
+  }
+}
