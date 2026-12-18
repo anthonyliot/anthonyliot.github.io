@@ -52,28 +52,33 @@ function particles(r,controls,draw,finish,fail) {
   };
   Object.assign(controls,{azimuth:0,altitude:0,isPaused(){
     const paused=controls.paused || document.hidden;
-    if(paused) { since=null; samples=0; stats.fps=null; }
+    if(paused) { drag=null; since=null; samples=0; stats.fps=null; }
     if(controls.parked!==paused) { controls.parked=paused; draw(); }
     return paused;
   }});
   resize();
   addEventListener('resize',resize);
   canvas.onpointerdown=e=>{
-    canvas.setPointerCapture(e.pointerId);
-    drag=[e.clientX,e.clientY];
+    if(controls.stop||controls.paused||document.hidden||drag)return;
+    // Safari may retire a contact before capture. A stale pointer is not
+    // an application error and must not abort the live Wasm instance.
+    try{canvas.setPointerCapture(e.pointerId);}
+    catch(error){if(error.name==='NotFoundError')return;throw error;}
+    drag=[e.clientX,e.clientY,e.pointerId];
     canvas.onpointermove(e);
   };
   canvas.onpointermove=e=>{
     const box=canvas.getBoundingClientRect();
+    if(!box.width||!box.height||drag&&drag[2]!==e.pointerId)return;
     if (drag) {
       controls.azimuth+=(e.clientX-drag[0])*5/box.width;
       controls.altitude=Math.max(-30,Math.min(30,controls.altitude+(e.clientY-drag[1])*70/box.height));
-      drag=[e.clientX,e.clientY];
+      drag=[e.clientX,e.clientY,e.pointerId];
     }
     cursor=[(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height].map(v=>Math.min(1,Math.max(0,v)));
     [controls.x,controls.y]=cursor.map(x=>x*controls.extent);
   };
-  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{drag=null;};
+  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(drag?.[2]===e.pointerId)drag=null;};
   canvas.addEventListener('webglcontextlost',()=>fail('WebGL context lost'));
   addEventListener('keydown',e=>{if(e.key==='Escape') controls.stop=true;});
   globalThis.admitParticles=()=>{
