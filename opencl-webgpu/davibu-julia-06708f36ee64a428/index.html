@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenCL-WebGPU · Davibu studio</title>
+<link rel="stylesheet" href="viewer.css">
+</head><body>
+<header><strong><i></i> OpenCL<span> / </span>WebGPU</strong><small>DAVIBU</small></header>
+<main>
+<section>
+<div class="title"><h1 id="title">Fractal</h1><span id="version"></span></div>
+<div class="stage">
+<canvas aria-label="GPU render. Drag to orbit, pinch to zoom." tabindex="0"></canvas>
+<div class="actions">
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+<button id="full" aria-label="Full screen">⛶</button>
+</div>
+</div>
+<div class="bar"><button id="pause">Pause</button><button id="reset">Reset</button><button id="save">Save PNG</button><button id="stop">Stop</button></div>
+<output role="status">Preparing the OpenCL program…</output>
+<div class="metrics"><div><small>GRID</small><b id="size">—</b></div><div><small>WALL TIME</small><b id="time">—</b></div><div><small>FRAMES</small><b id="count">0</b></div><div><small>ADAPTER</small><b id="gpu">—</b></div></div>
+</section>
+<aside>
+<h2>Scene</h2>
+<label>Resolution <select id="grid"><option value="144">144 × 96</option><option value="288">288 × 192</option></select></label>
+<label>Sampling <select id="samples"><option value="1">Center</option><option value="2">2 × 2</option></select></label>
+<label>Shadows <input type="checkbox" id="shadow" checked></label>
+<h2 id="param">Quaternion</h2>
+<div class="pairs"><div><div class="pad" id="a" aria-label="First coordinate pair"><i></i></div><small id="av"></small></div><div><div class="pad" id="b" aria-label="Second coordinate pair"><i></i></div><small id="bv"></small></div></div>
+<p id="muHelp">Drag each point to change two components of μ. Each axis runs from −1.5 to +1.5.</p>
+<h2>Navigation</h2>
+<p>Drag to orbit. Pinch or scroll to zoom. Right-drag to move the light. Use WASD to travel and R or F for height.</p>
+<button id="report">Export diagnostics</button>
+</aside>
+</main>
+<footer>David Bucciarelli · Davibu · 2009 <a href="LICENSE.txt">Original license</a><span>Experimental relaxed FP32</span> <a href="NOTICE.txt">Notices</a> <a href="../index.html">Gallery</a></footer>
+<script type="module" src="viewer.mjs"></script></body></html>

@@ -1,0 +1,8 @@
+{
+  "app": "julia",
+  "wasm": "36eb8ac6425211e617cff1b9209dea868230c83f01cd54a8922686eaad497942",
+  "shader": "2e1ef57d56a2bdda77a29641f54919f2ec4c97653bfec40de826ffde3d449986",
+  "mode": "production",
+  "test": false,
+  "id": "orbit-v1"
+}

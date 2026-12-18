@@ -176,17 +176,44 @@
       "source": {
         "file": "ocltoys-mandel-24758df17522cf21/source.tar.gz",
         "sha256": "24758df17522cf2159981794a288b3fc859497cdc3bf4c6bf7a078be441ba315",
-        "files": 1211
+        "files": 1211,
+        "editablePage": {
+          "file": "ocltoys-mandel-24758df17522cf21/demo.html",
+          "sha256": "4153924051c8354c8ed1f7a44914d94dd87ef54ebc43b4173fc4f678f27389c4",
+          "destination": "site/demo.html"
+        }
       },
       "license": "ocltoys-mandel-24758df17522cf21/COPYING.txt",
       "notice": "ocltoys-mandel-24758df17522cf21/NOTICE.txt"
+    },
+    "davibu-julia": {
+      "enabled": true,
+      "cleared": true,
+      "rights": "David Bucciarelli MIT headers, replacement OpenCL-WebGPU implementation, bundled notices",
+      "version": "1.2",
+      "route": "davibu-julia-06708f36ee64a428/index.html",
+      "preview": "davibu-julia-06708f36ee64a428/capture.jpg",
+      "production": {
+        "march.js": "3df7054679c3c6f101966e174581cbe51a81a1f595f62217bf7f74158dd3d638",
+        "march.wasm": "36eb8ac6425211e617cff1b9209dea868230c83f01cd54a8922686eaad497942"
+      },
+      "shader": "2e1ef57d56a2bdda77a29641f54919f2ec4c97653bfec40de826ffde3d449986",
+      "origin": "wolfviking0/webcl-davibu@2742ff59dc6d067e6932633dac6f9ae34076ec2e",
+      "variant": "JuliaGPU v1.2 / orbit-v1 / analytic normals / relaxed FP32",
+      "sourceSha256": "0feb082e9410f836d991ea8f38fa8bddde1061d5838a6e879f11e2ebcee0382d",
+      "credits": "David Bucciarelli. Historical references: Keenan Crane (quaternion Julia), Tom Beddard (ambient occlusion idea).",
+      "toolchain": {
+        "emscripten": "7.0.5",
+        "emdawn": "v20261105.214757",
+        "naga": "31.0.1"
+      }
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "884dee2d520ad1763c7cee9b44c24834ce13f220b5b415b6ed05f8e2bf678ea6",
-    "demo.html": "b2f9e4e71c531d19d2d0c184e7656f3806a4a8801b596fedccb8abdfc6e8ab88",
+    "index.html": "7c1c5140ae931252edd9c7e84fb3fc4a14a75ccbf8ea12869dff0ef1b84e7416",
+    "demo.html": "e54361783250f160a0f7eee639eb433a3fbcff1b3ea031503f017071dc9061e2",
     "v-e4a46fb5314c40ecc552/NOTICE.txt": "e4b8e61bae5680ffedf2348e19d89ea03874a635ef0e7cd62ac55c5b20c77936",
     "v-e4a46fb5314c40ecc552/catalog.json": "cefba5bececeec40ced05680ddc8b6928b3dc91fa9ab104a2681d6eeef63fee4",
     "v-e4a46fb5314c40ecc552/engine.html": "ad6c7115baeee04ac7bdca9cc91bf8d6cd079d377e4abaaec041a188c6a25641",
@@ -238,14 +265,26 @@
     "ocltoys-mandel-24758df17522cf21/assets/navigation.jpg": "d332b1eaf0be1aaa2cdf543d4a75d0b17f84d856f9161b2827302b70b38515b1",
     "ocltoys-mandel-24758df17522cf21/assets/style.css": "ea3ae11518408d2029f6c637db87783aa01e3ac609df314d5e9445c85bbceac3",
     "ocltoys-mandel-24758df17522cf21/card.mjs": "ceabaf2a850a5ee89624c7650936ed06b4ec22a49d9fdbea3de0da9b1d2038cf",
-    "ocltoys-mandel-24758df17522cf21/demo.html": "f134569ed8958d739493b81ac1f99dc1dc7a26a22f261d3533302b0fcf862507",
+    "ocltoys-mandel-24758df17522cf21/demo.html": "4153924051c8354c8ed1f7a44914d94dd87ef54ebc43b4173fc4f678f27389c4",
     "ocltoys-mandel-24758df17522cf21/assets/production/main.js": "ce70694cd15db0080315b931c214245214086a8ada9b02b0b3aa6514e62ec732",
     "ocltoys-mandel-24758df17522cf21/assets/production/main.wasm": "2a15b2bf558e784f9b312d229ed91673ea7fffb704fc65bf1316c2600d80a24a",
-    "ocltoys-mandel-24758df17522cf21/source.tar.gz": "24758df17522cf2159981794a288b3fc859497cdc3bf4c6bf7a078be441ba315"
+    "ocltoys-mandel-24758df17522cf21/source.tar.gz": "24758df17522cf2159981794a288b3fc859497cdc3bf4c6bf7a078be441ba315",
+    "davibu-julia-06708f36ee64a428/LICENSE.txt": "956f5248eb7fc9109a8d949514bceaf823f0b73eade1e16eed0c862efa9b32b1",
+    "davibu-julia-06708f36ee64a428/NOTICE.txt": "c3e4ea1149f31b228a7d2d4829f5b765e679bc8d705a6f3772468724bc948b90",
+    "davibu-julia-06708f36ee64a428/config.json": "5605ef60d725d31595936a30cc9c645a37a27e9e1349d731d73011c3807e0985",
+    "davibu-julia-06708f36ee64a428/index.html": "59f122b58bdb5142678639ab883ad2cc70a7b8a0f7f4c2a9e61d4e202ff2a46f",
+    "davibu-julia-06708f36ee64a428/julia.mjs": "337b99ab89e388ef4039f4b3073f3a1b69bf6e874b2e7358bb00136f0b27a230",
+    "davibu-julia-06708f36ee64a428/mandel.mjs": "6820c089fa105bbb988cfd9a5b2ffa7e03ff95529f415a74c5d296269ef6f410",
+    "davibu-julia-06708f36ee64a428/march.js": "3df7054679c3c6f101966e174581cbe51a81a1f595f62217bf7f74158dd3d638",
+    "davibu-julia-06708f36ee64a428/march.wasm": "36eb8ac6425211e617cff1b9209dea868230c83f01cd54a8922686eaad497942",
+    "davibu-julia-06708f36ee64a428/viewer.css": "b50df3f1f1a6716170c70be8f9f4bd1ef99cb5110603434c9b9f26f504eceb7e",
+    "davibu-julia-06708f36ee64a428/viewer.mjs": "5362559423d5d844422f32954c962055b5027182035981db089d691ebe64f772",
+    "davibu-julia-06708f36ee64a428/capture.jpg": "3ff3b08b42d5485ac29a76c6f90fbb1aab24d341a317b3a3b59a7a222cf016b3",
+    "davibu-julia-06708f36ee64a428/card.mjs": "af2893a8d9824d09579268373ef54d28ede8bbaeb240c1740210dd61d5553ac4"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e4a46fb5314c40ecc552",
   "baseViewerRevision": "0a39bc14ce8cd74a40b7bfe42367a1daae67601f",
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
-  "maintenanceBase": "702bda6966056c24b9591833f31c692e0e39075327d04f9134444565afbf805b"
+  "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5"
 }
