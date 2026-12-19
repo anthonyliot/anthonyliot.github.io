@@ -1,0 +1,16 @@
+[
+  {
+    "width": 512,
+    "height": 320,
+    "wasm": "grid-512.wasm",
+    "loader": "grid-512.js",
+    "digest": "6f018f9ac9ce942de6e810448efe502bd4d09b2d4dd09401e31b45794fd9722a"
+  },
+  {
+    "width": 1024,
+    "height": 640,
+    "wasm": "grid-1024.wasm",
+    "loader": "grid-1024.js",
+    "digest": "2c96b48aa7f26c9e600785d7e2c1de61c1eddf39be99752734f64b12b2ca68d0"
+  }
+]

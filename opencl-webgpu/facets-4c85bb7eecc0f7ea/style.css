@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#132f36;background:#f4f2e9;--rule:#bcc8bc}
+main{width:min(94%,990px);margin:0 auto 2rem}
+header,footer,.row,.readout,.controls,.title,dl div{display:flex;align-items:center;gap:.6rem}
+header,footer,.controls,.readout,dl div{justify-content:space-between}
+header,footer{padding:18px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule)}
+a{color:inherit;text-underline-offset:4px}
+header span,.readout,dd,strong{font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.title{align-items:baseline;gap:1rem;padding:24px 0 20px}
+h1{font:normal clamp(3rem,7vw,5rem)/.94 Georgia,serif;letter-spacing:-.065em;margin:0}
+h1 span{color:#c13d24}strong{color:#426361}
+.stage{position:relative;background:#263649;overflow:hidden;border-radius:13px 13px 0 0;aspect-ratio:8 / 5}
+img,canvas{width:100%;height:auto;vertical-align:top}
+canvas{cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}
+.readout{position:absolute;inset:14px 16px auto;color:#fff;pointer-events:none}
+.controls{padding:12px;background:#122e35;border-radius:0 0 13px 13px;flex-wrap:wrap;color:white}
+.row{flex-wrap:wrap}.row:first-child{flex:1}
+label{display:flex;align-items:center;gap:8px;flex:1;font-size:13px}
+input{width:100%;min-width:64px;max-width:230px;accent-color:#8ee2c4}
+button,select{font:600 14px system-ui;color:inherit;min-height:44px;min-width:44px;padding:0 13px;border-radius:9px;border:1px solid #6a8184;background:transparent;cursor:pointer}
+select{background:#122e35}button:hover,select:hover{border-color:currentColor}button:disabled{opacity:.55;cursor:default}
+#spin{background:#86e1c5;color:#142e36;min-width:85px;border-color:transparent}
+#state{font-size:.9rem;color:#3a5250;min-height:21px}
+.details{display:grid;grid-template-columns:3fr 2fr;gap:7%;border-block:1px solid var(--rule);padding:22px 0}
+h2{font:normal 27px/1.2 Georgia,serif;margin:0 0 8px}.details p,dl{margin:0}
+dl div{border-bottom:1px solid var(--rule);padding:5px 0;font-size:14px}
+@media(max-width:780px){.controls .row{width:100%;flex:auto;justify-content:space-between}.row{gap:6px}label{font-size:0}.details{display:block}dl{margin-top:15px}}
+@media(max-width:450px){header span,.readout,strong{font-size:10px}.controls{padding:9px}button,select{padding:0 9px}footer{font-size:14px}.title{gap:10px}main{width:95%}}

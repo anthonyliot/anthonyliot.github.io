@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f2e9">
+<title>Facets · The Lightkeeper</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><a href="../index.html#gallery">← All demonstrations</a><span>OpenCL / WebGPU</span></header>
+<div class="title"><h1>Facets<span>.</span></h1><strong>The Lightkeeper</strong></div>
+<section>
+<div class="stage"><img src="capture.png" alt="Lighthouse at sunset, captured on WebGPU"><canvas hidden aria-label="A lighthouse on a floating island. Use left and right arrows to orbit." tabindex="0"></canvas>
+<div class="readout"><span id="frame">Preview</span><span id="angle">—</span></div></div>
+<div class="controls">
+<div class="row"><button id="back" aria-label="Previous view">←</button><button id="spin">Play</button><button id="forward" aria-label="Next view">→</button>
+<label>Orbit <input id="orbit" type="range" min="0" max="15" value="2" aria-label="Orbit angle"></label></div>
+<div class="row"><select aria-label="Compute resolution" id="size"><option value="512">512 × 320</option><option value="1024">1024 × 640</option></select>
+<button id="reset">Reset</button><button id="stop">Stop</button></div>
+</div></section>
+<p id="state" role="status">Starting OpenCL on WebGPU…</p>
+<div class="details">
+<div><h2>Explore the island</h2>
+<p>Drag across the water or use the arrow keys to orbit in 16 steps. Play makes one turn at a time through the same views. Change the pixel grid to see finer edges.</p></div>
+<dl><div><dt>Triangles</dt><dd id="faces">—</dd></div><div><dt>Render + readback</dt><dd id="time">—</dd></div><div><dt>Frames</dt><dd id="total">0</dd></div></dl></div>
+<footer><a href="NOTICE.txt">Credits and licenses</a><div class="row"><button id="save" disabled>Save PNG</button><button id="report">Diagnostics</button></div></footer>
+</main><script type="module" src="./viewer.mjs"></script></body></html>

@@ -272,12 +272,37 @@
         "probe.wasm": "1b7048e4cb9630034c7d2338d798d674b7be067151b3e579e41e924afef346d7",
         "probe.js": "3fa385bec6ad92660b753fcd1c63b696e90a83f53a3614afd163b810ed9ea63d"
       }
+    },
+    "facets": {
+      "enabled": true,
+      "variant": "Original scene and direct triangle rasterization",
+      "route": "facets-4c85bb7eecc0f7ea/index.html",
+      "preview": "facets-4c85bb7eecc0f7ea/capture.png",
+      "rights": "facets-4c85bb7eecc0f7ea/NOTICE.txt",
+      "grids": [
+        [
+          512,
+          320
+        ],
+        [
+          1024,
+          640
+        ]
+      ],
+      "production": {
+        "grid-1024.js": "c31d889787779f6f5d94ab0e4d54f414af3df0139ffc048b85c5ac634b8aea87",
+        "grid-1024.wasm": "2c96b48aa7f26c9e600785d7e2c1de61c1eddf39be99752734f64b12b2ca68d0",
+        "grid-512.js": "f218c44f04d70751c4a3e98fb907545eb5f1c7e7c2c7c63bee5c90bbfbd9a7b4",
+        "grid-512.wasm": "6f018f9ac9ce942de6e810448efe502bd4d09b2d4dd09401e31b45794fd9722a",
+        "viewer.mjs": "6594be6392d11f46af8b7c7b0bb7ccedd69b73b0ccb4b8f2672e4fd01f69ffa2",
+        "card.mjs": "8aaa8cae8df7af20d0e3981225f79ffd882207c09835a761464accfdff11d0b1"
+      }
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "b6f2eb830f9535353736eb757848657e7346d75bbfdc1b2f3e6f1f079b4f34b6",
+    "index.html": "4b29053178bb89c2a07f7ab4c8f30b29299469412ea2405ef5db4ec8faa3ebb5",
     "demo.html": "e54361783250f160a0f7eee639eb433a3fbcff1b3ea031503f017071dc9061e2",
     "v-e4a46fb5314c40ecc552/NOTICE.txt": "e4b8e61bae5680ffedf2348e19d89ea03874a635ef0e7cd62ac55c5b20c77936",
     "v-e4a46fb5314c40ecc552/catalog.json": "cefba5bececeec40ced05680ddc8b6928b3dc91fa9ab104a2681d6eeef63fee4",
@@ -383,7 +408,18 @@
     "smallpt-6dfbbb945d1f6898/view.mjs": "b9a780b01a5c717d03f6cee6ea137a977e4bf3d17fa5f50dc57b9a2a941cc0b2",
     "smallpt-6dfbbb945d1f6898/card.mjs": "5d2dc0030bb6e2b73c851822d5960051809e5f606000ece4e40f237323721222",
     "smallpt-6dfbbb945d1f6898/view.css": "ca83867cce571de1cbb22200d83c746136ee3705069db809f6cdcc3bc7677f09",
-    "smallpt-6dfbbb945d1f6898/NOTICE.txt": "90116370d4db26732aa59efe2c39ac0a72289e32c1ee6f47153a5ca0f588e3f9"
+    "smallpt-6dfbbb945d1f6898/NOTICE.txt": "90116370d4db26732aa59efe2c39ac0a72289e32c1ee6f47153a5ca0f588e3f9",
+    "facets-4c85bb7eecc0f7ea/NOTICE.txt": "4e5829f7b549eb97dd3b71e577fcc9c057de5f440bc9b6b2f8d3e5053f6e05f0",
+    "facets-4c85bb7eecc0f7ea/capture.png": "ecbd37437b41bece7907527b7a2eb3d5819385cb50dae7ff468fb56de4e83c0a",
+    "facets-4c85bb7eecc0f7ea/grid-1024.js": "c31d889787779f6f5d94ab0e4d54f414af3df0139ffc048b85c5ac634b8aea87",
+    "facets-4c85bb7eecc0f7ea/grid-1024.wasm": "2c96b48aa7f26c9e600785d7e2c1de61c1eddf39be99752734f64b12b2ca68d0",
+    "facets-4c85bb7eecc0f7ea/grid-512.js": "f218c44f04d70751c4a3e98fb907545eb5f1c7e7c2c7c63bee5c90bbfbd9a7b4",
+    "facets-4c85bb7eecc0f7ea/grid-512.wasm": "6f018f9ac9ce942de6e810448efe502bd4d09b2d4dd09401e31b45794fd9722a",
+    "facets-4c85bb7eecc0f7ea/grids.json": "fdf0fb9c9ef7907d7e49debcc9bca334a2a934eb567c2c2177d3f83f06e316ef",
+    "facets-4c85bb7eecc0f7ea/index.html": "d9de6b0131e5262df749a1bd8c769dc5963faceab3e6c1ab8e464060d2ee2162",
+    "facets-4c85bb7eecc0f7ea/style.css": "11fb172da8b1a87be5b88ac0e275680294fe6751fd5f59061d28dd80b741c144",
+    "facets-4c85bb7eecc0f7ea/viewer.mjs": "6594be6392d11f46af8b7c7b0bb7ccedd69b73b0ccb4b8f2672e4fd01f69ffa2",
+    "facets-4c85bb7eecc0f7ea/card.mjs": "8aaa8cae8df7af20d0e3981225f79ffd882207c09835a761464accfdff11d0b1"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e4a46fb5314c40ecc552",
@@ -391,7 +427,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "3bd82b8a83406c33491700e31c666be7f6cd1cb8",
-    "manifest": "5b6304bb360fbd6dec63d950330072c24b9d5600335cafc099c01a2c18d0e284"
+    "parent": "6fb043e4385869e7a6d2907d27fc89e918feeff3",
+    "manifest": "799715d315697cd473574eb7102b3f87a884ef28720ec3ed1a8e55ae0061af8a"
   }
 }
