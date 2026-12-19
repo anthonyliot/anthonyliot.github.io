@@ -297,12 +297,35 @@
         "viewer.mjs": "6594be6392d11f46af8b7c7b0bb7ccedd69b73b0ccb4b8f2672e4fd01f69ffa2",
         "card.mjs": "8aaa8cae8df7af20d0e3981225f79ffd882207c09835a761464accfdff11d0b1"
       }
+    },
+    "vista": {
+      "enabled": true,
+      "variant": "Original atmospheric transport study",
+      "route": "vista-d3569ae7c77f7a58/index.html",
+      "preview": "vista-d3569ae7c77f7a58/capture.png",
+      "rights": "vista-d3569ae7c77f7a58/NOTICE.txt",
+      "grids": [
+        [
+          256,
+          144
+        ],
+        [
+          512,
+          288
+        ]
+      ],
+      "production": {
+        "probe.js": "e832bb2a1c69edfdf853608a5c7a65753bb5c59728be9dea5632fc18103fe714",
+        "probe.wasm": "a74ce25ee9059c07fab41949ca66c7b164e1014736c71dd747b22057556879d4",
+        "viewer.mjs": "96243c215da232a15fe4180f414ab9c24f1969a91bc9f28d65b85cf517858eba",
+        "card.mjs": "c803dda3452c3e7452ec7b5e30f80db734e0f176bae4217fdafcc03a4620e75d"
+      }
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "4b29053178bb89c2a07f7ab4c8f30b29299469412ea2405ef5db4ec8faa3ebb5",
+    "index.html": "7afd3906356a2ef8768ae93b680717161315bd8848ab21d20e3b8b6130a073c8",
     "demo.html": "e54361783250f160a0f7eee639eb433a3fbcff1b3ea031503f017071dc9061e2",
     "v-e4a46fb5314c40ecc552/NOTICE.txt": "e4b8e61bae5680ffedf2348e19d89ea03874a635ef0e7cd62ac55c5b20c77936",
     "v-e4a46fb5314c40ecc552/catalog.json": "cefba5bececeec40ced05680ddc8b6928b3dc91fa9ab104a2681d6eeef63fee4",
@@ -419,7 +442,16 @@
     "facets-4c85bb7eecc0f7ea/index.html": "d9de6b0131e5262df749a1bd8c769dc5963faceab3e6c1ab8e464060d2ee2162",
     "facets-4c85bb7eecc0f7ea/style.css": "11fb172da8b1a87be5b88ac0e275680294fe6751fd5f59061d28dd80b741c144",
     "facets-4c85bb7eecc0f7ea/viewer.mjs": "6594be6392d11f46af8b7c7b0bb7ccedd69b73b0ccb4b8f2672e4fd01f69ffa2",
-    "facets-4c85bb7eecc0f7ea/card.mjs": "8aaa8cae8df7af20d0e3981225f79ffd882207c09835a761464accfdff11d0b1"
+    "facets-4c85bb7eecc0f7ea/card.mjs": "8aaa8cae8df7af20d0e3981225f79ffd882207c09835a761464accfdff11d0b1",
+    "vista-d3569ae7c77f7a58/NOTICE.txt": "e4f243fcdc6ae64cc27966b3b4ee5bf29ecb53d0ea963843ef79ba74b7170a64",
+    "vista-d3569ae7c77f7a58/capture.png": "7af8572d760e591654ad76a894f76b7b283735b03b1abef6ee7fed5cb0d27273",
+    "vista-d3569ae7c77f7a58/config.json": "c50514b4b03cefc9d7ec5428a1274b7381fa9eb993822e147312f1b4fe11acee",
+    "vista-d3569ae7c77f7a58/index.html": "a23e3b76e67e2bcee76b58b3e66839dbe3b5f8a023226ab48b2b7fbf5f135800",
+    "vista-d3569ae7c77f7a58/probe.js": "e832bb2a1c69edfdf853608a5c7a65753bb5c59728be9dea5632fc18103fe714",
+    "vista-d3569ae7c77f7a58/probe.wasm": "a74ce25ee9059c07fab41949ca66c7b164e1014736c71dd747b22057556879d4",
+    "vista-d3569ae7c77f7a58/viewer.mjs": "96243c215da232a15fe4180f414ab9c24f1969a91bc9f28d65b85cf517858eba",
+    "vista-d3569ae7c77f7a58/vista.css": "0928f8c6fc84e9081c7725e8c54ab9e476bc290ca461a47fc4a5fa8f00aaaf0c",
+    "vista-d3569ae7c77f7a58/card.mjs": "c803dda3452c3e7452ec7b5e30f80db734e0f176bae4217fdafcc03a4620e75d"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e4a46fb5314c40ecc552",
@@ -427,7 +459,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "6fb043e4385869e7a6d2907d27fc89e918feeff3",
-    "manifest": "799715d315697cd473574eb7102b3f87a884ef28720ec3ed1a8e55ae0061af8a"
+    "parent": "4632e05916f608b0c961146150e8ece3bc1492c4",
+    "manifest": "8cdfb6039f7c9dd581e5b71ab6fb4cfa62c61df659f8d950d1dda35d6eb2fb7e"
   }
 }

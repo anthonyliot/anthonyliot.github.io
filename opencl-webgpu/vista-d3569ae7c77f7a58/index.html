@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131a"><title>Vista · OpenCL-WebGPU</title>
+<link rel="stylesheet" href="vista.css">
+</head><body><main>
+<header><a href="../index.html">← &nbsp; All demonstrations</a><span>OPENCL / WEBGPU</span></header>
+<div class="intro"><h1>Vista</h1><span class="tag">Experimental</span></div>
+<p class="lead">Five mirrored spheres, one sunset. Change the fog to see how light fades with distance.</p>
+<div class="layout">
+<section aria-label="Rendered image">
+<div id="stage">
+<img id="still" src="capture.png" alt="WebGPU capture of metallic spheres suspended in blue and orange haze">
+<canvas hidden width="512" height="288" aria-label="Progressive ray tracing output"></canvas>
+<span id="badge">WebGPU capture</span>
+<div class="inspect">
+<button id="zoom" title="Display magnification" aria-pressed="false" aria-label="Magnify image" disabled>2×</button>
+<button id="expand" aria-label="Full screen" title="Full screen" hidden>
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+</button></div></div>
+<progress id="bar" max="4" value="0" aria-label="Completed samples"></progress>
+<div class="line"><span id="status" role="status">Preparing WebGPU…</span><span id="steps">0 / 4 samples</span></div>
+<dl>
+<div><dt>Last sample</dt><dd id="time">—</dd></div><div><dt>Samples / s</dt><dd id="rate">—</dd></div>
+<div><dt>Dispatches</dt><dd id="dispatches">—</dd></div><div><dt>Field storage</dt><dd id="storage">—</dd></div>
+</dl>
+</section>
+<aside aria-label="Render settings">
+<div class="line"><h2>Render settings</h2><span class="dot" id="activity">Ready</span></div>
+<fieldset id="fog"><legend>Atmosphere</legend>
+<div class="choice"><button id="thin" value="1" aria-pressed="true"><i></i>Light haze</button>
+<button id="mist" value="2" aria-pressed="false"><i></i>Dense fog</button></div></fieldset>
+<fieldset id="size"><legend>Resolution</legend>
+<div class="choice"><button id="standard" value="256" aria-pressed="true">Standard<small>256 × 144</small></button>
+<button id="high" value="512" aria-pressed="false">High<small>512 × 288</small></button></div></fieldset>
+<fieldset id="samples"><legend>Samples per pixel</legend>
+<div class="choice"><button value="1" aria-pressed="false">1</button><button value="2" aria-pressed="false">2</button><button value="4" aria-pressed="true">4</button></div></fieldset>
+<div class="actions"><button id="reset" disabled>Reset</button><button id="pause" disabled>Pause</button><button id="stop" disabled>Stop</button></div>
+<p>Settings restart the render. Use 2× and drag to inspect the image at the same compute resolution.</p>
+</aside>
+</div>
+<footer><div><p id="device">A secure browser with hardware WebGPU is required.</p>
+<p>Browser timings cover computation and readback. Field storage counts OpenCL buffers.</p></div>
+<div class="actions"><button id="png" disabled>Save PNG</button><button id="json">Diagnostics</button></div></footer>
+<details><summary>How the scene works</summary>
+<p>One primary ray hits a sphere or the backdrop. The surface reflects a secondary ray toward a distant light field. Each sample chooses mirror or diffuse reflection, then applies fog along the camera ray. The film averages up to four samples on the GPU. Grain at low sample counts is expected.</p>
+<p>The image uses a 12-byte RGB film and a fixed camera. Magnification affects only the display. Saved images use the full computed frame.</p>
+</details>
+<p class="credit">An original scene inspired by David Bucciarelli’s OCLToys smallptgpu and Kevin Beason’s smallpt. <a href="NOTICE.txt">Attribution and licenses</a></p>
+</main><script type="module" src="viewer.mjs"></script>
+</body></html>
