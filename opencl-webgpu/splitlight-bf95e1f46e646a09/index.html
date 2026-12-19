@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111417"><title>Splitlight · OpenCL-WebGPU</title><link rel="stylesheet" href="view.css"></head>
+<body><main>
+<header><a href="../index.html">← &nbsp; All demonstrations</a><span>OPENCL / WEBGPU &nbsp; / &nbsp; LIGHT TRANSPORT</span></header>
+<h1>Splitlight <small>Experimental</small></h1>
+<p>Trace light through glass and across a mirrored sphere. Swipe the scene to change cameras.</p>
+<div class="grid"><section>
+<div id="stage"><img alt="WebGPU capture of the mirror, amber and glass spheres" id="still" src="capture.png">
+<canvas hidden aria-label="Progressive path tracing"></canvas><b id="badge">WebGPU capture</b></div>
+<progress id="meter" max="8" value="0" aria-label="Samples completed"></progress>
+<div id="state" role="status">Checking hardware WebGPU…</div>
+<div class="stats">
+<div>Samples / pixel<strong id="count">—</strong></div><div>Last sample<strong id="time">—</strong></div>
+<div>Samples / s<strong id="rate">—</strong></div><div>Render time<strong id="total">—</strong></div>
+</div></section>
+<aside><h2>Render settings</h2>
+<p class="scene">MIRROR + GLASS &nbsp; / &nbsp; 2 BOUNCES</p><label>Camera<select id="pose"></select></label>
+<div id="bands" aria-label="Three bands per sample"><i></i><i></i><i></i></div>
+<label>Resolution<select id="width"></select></label>
+<label>Samples / pixel<select id="samples"><option>1</option><option>2</option><option>4</option><option selected>8</option></select></label>
+<div class="actions"><button id="pause">Pause</button><button id="reset">Reset</button><button id="stop">Stop</button></div>
+<p>Each sample is traced in three bands. They reverse order on alternate passes. The shifted camera uses 64 × 36 and up to four samples per pixel.</p></aside></div>
+<footer><div><p id="facts">Hardware WebGPU and a secure browser are required.</p><p>Wall-clock sample times exclude verification, preview and startup. Noise is expected at low sample counts.</p></div>
+<div class="actions"><button id="save" disabled>Save PNG</button><button id="report">Save diagnostics</button></div></footer>
+<p>Adapted from David Bucciarelli’s SmallptGPU v1.6 and Kevin Beason’s smallpt. A new scene rendered on one GPU. <a href="NOTICE.txt">Attribution and licenses</a></p>
+</main><script type="module" src="view.mjs"></script></body></html>

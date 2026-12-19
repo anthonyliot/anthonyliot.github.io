@@ -1,0 +1,55 @@
+{
+  "wasm": "79bee9e0d580ed5f6e78e00f3c02b44aba0f696952f962cb4912179b979d705e",
+  "cases": [
+    {
+      "args": [
+        64,
+        2,
+        3,
+        0
+      ],
+      "hashes": [
+        "88275f35556b70926bce8c234967f0aef7d72b97e5706529f49163a1f93de30d",
+        "908ee15adb61ac2580be34a98e2bf43a536b5283f03f2f10d4f2cd6c2da27209",
+        "6d8b391bde1a64a79bc3603b2cb72dffffdd9be71d626414d1a78abd19d8c695",
+        "55053cf76de13fdb543d55af97ee5b9757bc038bac6fafeaf1e8476be7b5faca",
+        "c8332da430c43e24c90b13993be17e63410ac72a75daa6cbd8ca2f8eb979d29b",
+        "4edf45adc4f5936ea87afa0bab3f1e0b2d173b4a492cb4953da4dbf82804d0c1",
+        "7a3df398872c8e5bd5cf478f5624a1345f4e9f74bd82854c37172d8ff9e67d83",
+        "4d8fb819b42b60c919c93dd3afcf184bf1b9ee433765f2f8c2844c26822a17cb"
+      ]
+    },
+    {
+      "args": [
+        128,
+        2,
+        3,
+        0
+      ],
+      "hashes": [
+        "04516997e2aa37ea7651893e7e0441de94419c04541158a0819f540bbeac6f38",
+        "28eeb2ff7255bd9b0f9e09e8a508ac83aaced0c023c3ad96c8b4cadeacdad9e4",
+        "84fd6f0e5f904ad5ac29782378448cc2027703aeb9a10d2ab73eb1236d82dfeb",
+        "d454ee2053fc9ae9ffb5538c97b2399e7e4a8b36b6a79282113ee0ab8a0d414f",
+        "284d57291f78ee2d6559e3e3843dccbb78e793f80347e66a4be4ed57629df379",
+        "522b78a96c9e44e8ae7e6aca8c2e2b607e91a5ac0d6beece41aad0531516b57b",
+        "9eda605436df8393662e9887a8f951e426cbc47d7af5b8ddcdeefe99a27da804",
+        "40f3a7f858a9942798bad31cdcb0105280c5de211cdd8058521559b45a09c25b"
+      ]
+    },
+    {
+      "args": [
+        64,
+        2,
+        3,
+        12
+      ],
+      "hashes": [
+        "b95e44b8d08e338d1cf19c8320c7b94fdbe3bbc8f9fd65daace0b10b3f12c90d",
+        "1f3f1990181c4fbbf2f828c0179e1ea79c6329ef74392b23455ece9584bdf1ef",
+        "00dc399fcad41b8a7623fac7a5df71cd4e66121a0a6fe8b428457cfacd0d534f",
+        "8628fe739ba325582205599fb97fda692996fee5d142aa6c36ce93bb7041356e"
+      ]
+    }
+  ]
+}

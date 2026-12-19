@@ -320,12 +320,36 @@
         "viewer.mjs": "96243c215da232a15fe4180f414ab9c24f1969a91bc9f28d65b85cf517858eba",
         "card.mjs": "c803dda3452c3e7452ec7b5e30f80db734e0f176bae4217fdafcc03a4620e75d"
       }
+    },
+    "splitlight": {
+      "enabled": true,
+      "variant": "Original five-sphere scene on portable v1.6-derived transport",
+      "route": "splitlight-bf95e1f46e646a09/index.html",
+      "preview": "splitlight-bf95e1f46e646a09/capture.png",
+      "rights": "splitlight-bf95e1f46e646a09/NOTICE.txt",
+      "grids": [
+        [
+          64,
+          36
+        ],
+        [
+          128,
+          72
+        ]
+      ],
+      "production": {
+        "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+        "probe.js": "df63d4e5041d0ac2f5a958adea8d87be3a64674199289bde17c51813e07b0470",
+        "probe.wasm": "79bee9e0d580ed5f6e78e00f3c02b44aba0f696952f962cb4912179b979d705e",
+        "view.mjs": "b1133df0c6e15045d97cd9c27ae3d92e437a40b9125a357c0352eb614a80ee91",
+        "card.mjs": "5cfa225c3710213c05edbbb79d7af27b95fe3e636913131f98d79bbe9d4815da"
+      }
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "7afd3906356a2ef8768ae93b680717161315bd8848ab21d20e3b8b6130a073c8",
+    "index.html": "5c223d8ed566aedbfb461af65a2d6cba37d6932fdcddfdbf0c2105440d56ddac",
     "demo.html": "e54361783250f160a0f7eee639eb433a3fbcff1b3ea031503f017071dc9061e2",
     "v-e4a46fb5314c40ecc552/NOTICE.txt": "e4b8e61bae5680ffedf2348e19d89ea03874a635ef0e7cd62ac55c5b20c77936",
     "v-e4a46fb5314c40ecc552/catalog.json": "cefba5bececeec40ced05680ddc8b6928b3dc91fa9ab104a2681d6eeef63fee4",
@@ -451,7 +475,17 @@
     "vista-d3569ae7c77f7a58/probe.wasm": "a74ce25ee9059c07fab41949ca66c7b164e1014736c71dd747b22057556879d4",
     "vista-d3569ae7c77f7a58/viewer.mjs": "96243c215da232a15fe4180f414ab9c24f1969a91bc9f28d65b85cf517858eba",
     "vista-d3569ae7c77f7a58/vista.css": "0928f8c6fc84e9081c7725e8c54ab9e476bc290ca461a47fc4a5fa8f00aaaf0c",
-    "vista-d3569ae7c77f7a58/card.mjs": "c803dda3452c3e7452ec7b5e30f80db734e0f176bae4217fdafcc03a4620e75d"
+    "vista-d3569ae7c77f7a58/card.mjs": "c803dda3452c3e7452ec7b5e30f80db734e0f176bae4217fdafcc03a4620e75d",
+    "splitlight-bf95e1f46e646a09/NOTICE.txt": "c74c43c799ea3e8918865e36ab05d210976eac8d04165d62a10cafaec7cadafd",
+    "splitlight-bf95e1f46e646a09/capture.png": "4b0ab90e9aaaa016e466df1b765f16e02a3dd2c9dfecc1f5b84c933783945963",
+    "splitlight-bf95e1f46e646a09/config.json": "379ab1912d60b3d0ad67a88983b10a43c2b238ffb6df388ea799ed20de62933b",
+    "splitlight-bf95e1f46e646a09/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "splitlight-bf95e1f46e646a09/index.html": "c2cf23eb83b5604b1c0fbd31a5d129473bbff64c1e697ec21bc2a0ee85f89c09",
+    "splitlight-bf95e1f46e646a09/probe.js": "df63d4e5041d0ac2f5a958adea8d87be3a64674199289bde17c51813e07b0470",
+    "splitlight-bf95e1f46e646a09/probe.wasm": "79bee9e0d580ed5f6e78e00f3c02b44aba0f696952f962cb4912179b979d705e",
+    "splitlight-bf95e1f46e646a09/view.css": "7715e59b120b1aab00724a1ae026da47ad3c431f288d7f908758c5179dfe12e5",
+    "splitlight-bf95e1f46e646a09/view.mjs": "b1133df0c6e15045d97cd9c27ae3d92e437a40b9125a357c0352eb614a80ee91",
+    "splitlight-bf95e1f46e646a09/card.mjs": "5cfa225c3710213c05edbbb79d7af27b95fe3e636913131f98d79bbe9d4815da"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e4a46fb5314c40ecc552",
@@ -459,7 +493,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "4632e05916f608b0c961146150e8ece3bc1492c4",
-    "manifest": "8cdfb6039f7c9dd581e5b71ab6fb4cfa62c61df659f8d950d1dda35d6eb2fb7e"
+    "parent": "d6604308f88d9b185f962bb118e2db5547057918",
+    "manifest": "861c03110e5b3faddb199ce35fba0d1f8d35311249f21a6c5297cb95c4a6b9be"
   }
 }
