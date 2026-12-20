@@ -333,30 +333,158 @@
       "origin": "wolfviking0/webcl-davibu@2742ff59dc6d067e6932633dac6f9ae34076ec2e",
       "version": "1.6",
       "variant": "Portable progressive transport, up to two indirect bounces",
-      "route": "smallpt-5a419d0095f3741b/index.html",
-      "preview": "smallpt-5a419d0095f3741b/capture.png",
+      "route": "smallpt-11dc34af7f548780/index.html",
+      "preview": "smallpt-11dc34af7f548780/capture.png",
       "rights": "MIT adaptation and separate dependency notices in NOTICE.txt",
       "production": {
         "probe.wasm": "1b7048e4cb9630034c7d2338d798d674b7be067151b3e579e41e924afef346d7",
         "probe.js": "3fa385bec6ad92660b753fcd1c63b696e90a83f53a3614afd163b810ed9ea63d",
-        "refine.wasm": "dbcaa76f5e69fa1a7a80321cc84e2e180e4f39c952c79c5b9fa7c4daf83571c6",
-        "refine.js": "5c7105d3c61b17ccb46ee5a81c82a15a4a08b9e55d148884a59b0e4a47c81280"
+        "refine.wasm": "9cbcc932834cf44ce6c43be87e0ec2f9aa6d54f059ddac4dd49c99e9e58079cb",
+        "refine.js": "b79fd8318e5412bc7da147e696eb6324a9bf8a42f9696c709b15e0afb97778e4",
+        "ultra.js": "dc7244819e49ac6288c5408fc454ba183e72454cc4343f818e4eed41d5a9b250",
+        "ultra.wasm": "6f365657a2277878257a23d501afcc414a98dcf2cf88f4acb4e264413c49fe12"
       },
       "cleared": true,
       "refinement": {
-        "widths": [
-          64,
-          128,
-          256
-        ],
         "limits": [
           16,
           32,
           64
         ],
-        "material": 3,
-        "pose": 24,
-        "depth": 2
+        "settings": [
+          [
+            128,
+            0,
+            3,
+            24
+          ],
+          [
+            128,
+            1,
+            3,
+            24
+          ],
+          [
+            128,
+            2,
+            0,
+            0
+          ],
+          [
+            128,
+            2,
+            2,
+            24
+          ],
+          [
+            128,
+            2,
+            3,
+            0
+          ],
+          [
+            128,
+            2,
+            3,
+            12
+          ],
+          [
+            128,
+            2,
+            3,
+            24
+          ],
+          [
+            256,
+            2,
+            3,
+            24
+          ],
+          [
+            64,
+            0,
+            0,
+            0
+          ],
+          [
+            64,
+            0,
+            3,
+            24
+          ],
+          [
+            64,
+            1,
+            3,
+            0
+          ],
+          [
+            64,
+            1,
+            3,
+            24
+          ],
+          [
+            64,
+            2,
+            0,
+            0
+          ],
+          [
+            64,
+            2,
+            0,
+            24
+          ],
+          [
+            64,
+            2,
+            1,
+            0
+          ],
+          [
+            64,
+            2,
+            1,
+            24
+          ],
+          [
+            64,
+            2,
+            2,
+            0
+          ],
+          [
+            64,
+            2,
+            2,
+            24
+          ],
+          [
+            64,
+            2,
+            3,
+            0
+          ],
+          [
+            64,
+            2,
+            3,
+            12
+          ],
+          [
+            64,
+            2,
+            3,
+            24
+          ],
+          [
+            512,
+            2,
+            3,
+            24
+          ]
+        ]
       }
     },
     "facets": {
@@ -435,7 +563,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "4dcc690f654279923d75f3733606c6d058811e15e9c8bd9564417078e46efff8",
+    "index.html": "a51f46d92a175bab721146e8aa46256d7ac84ee9150dcb672fa1425045eccc8a",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -631,7 +759,21 @@
     "smallpt-5a419d0095f3741b/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
     "smallpt-5a419d0095f3741b/refine.wasm": "dbcaa76f5e69fa1a7a80321cc84e2e180e4f39c952c79c5b9fa7c4daf83571c6",
     "smallpt-5a419d0095f3741b/refine.js": "5c7105d3c61b17ccb46ee5a81c82a15a4a08b9e55d148884a59b0e4a47c81280",
-    "smallpt-5a419d0095f3741b/config.json": "663aa8ed9cccbf9bc9930af1257aeec18d22e0e2289444626ad0be41c2b6249f"
+    "smallpt-5a419d0095f3741b/config.json": "663aa8ed9cccbf9bc9930af1257aeec18d22e0e2289444626ad0be41c2b6249f",
+    "smallpt-11dc34af7f548780/index.html": "c7ae0493d1ed330634fdcf58c3e31e424d7efd3b231a0d6a3562a1a72f4a50a0",
+    "smallpt-11dc34af7f548780/card.mjs": "fcd8102329d0d8f98c446e75ce98c80ebc01ee85fbfb35f23e41b5e8bf808311",
+    "smallpt-11dc34af7f548780/view.mjs": "131c94a3e80785325d4cf6b85d0d7e7fbe41aa88f46072622220054c98af8392",
+    "smallpt-11dc34af7f548780/view.css": "70a5009da8493a71ac35653b02e86c3064743c654c6fadfbc8703cbe6131901c",
+    "smallpt-11dc34af7f548780/probe.js": "3fa385bec6ad92660b753fcd1c63b696e90a83f53a3614afd163b810ed9ea63d",
+    "smallpt-11dc34af7f548780/probe.wasm": "1b7048e4cb9630034c7d2338d798d674b7be067151b3e579e41e924afef346d7",
+    "smallpt-11dc34af7f548780/capture.png": "16cba47453f5c2fbc4a9f2e180cbef50238a1f6bf227aee7663276cda4e26e40",
+    "smallpt-11dc34af7f548780/NOTICE.txt": "90116370d4db26732aa59efe2c39ac0a72289e32c1ee6f47153a5ca0f588e3f9",
+    "smallpt-11dc34af7f548780/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "smallpt-11dc34af7f548780/refine.js": "b79fd8318e5412bc7da147e696eb6324a9bf8a42f9696c709b15e0afb97778e4",
+    "smallpt-11dc34af7f548780/refine.wasm": "9cbcc932834cf44ce6c43be87e0ec2f9aa6d54f059ddac4dd49c99e9e58079cb",
+    "smallpt-11dc34af7f548780/ultra.js": "dc7244819e49ac6288c5408fc454ba183e72454cc4343f818e4eed41d5a9b250",
+    "smallpt-11dc34af7f548780/ultra.wasm": "6f365657a2277878257a23d501afcc414a98dcf2cf88f4acb4e264413c49fe12",
+    "smallpt-11dc34af7f548780/config.json": "cfa5a3b6325d456191ecd0ac85cb6e6992cc5a3528382ae93c092748bc25c1e6"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -639,7 +781,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "7c8960f4037aba68a4310105825d6871c631086c",
-    "manifest": "d0c4e07e84825e74eeedbc7e8394c17dae1e678111350bb24fefce11fa6874f7"
+    "parent": "60a97f518688e0fde4eee56d31404c1d3e1f8f46",
+    "manifest": "35bc7e2aaac109676fe5826c081d174406c631a4af44c61462f7a07a95afb4c5"
   }
 }
