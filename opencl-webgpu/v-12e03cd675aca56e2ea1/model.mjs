@@ -38,7 +38,7 @@ export const demos = {
   },
   particles: {
     name:'Particles',label:'07 / ADVENTURES IN OPENCL',target:'particles',requires:'WebGPU + WebGL 2',
-    sizes:[4096,16384],range:'4,096 or 16,384 particles',
+    sizes:[4096,16384,32768,65536],range:'4,096 to 65,536 particles',
     summary:'Tilt a ring of red sparks. Gravity pulls each spark back as it fades and returns to its starting point.',
     detail:'Ian Johnson’s Part 2 tutorial from WebCLTranslator. Five float4 arrays carry position, color, velocity and respawn data. The original update uses two explicit FP32 literals here. OpenCL computes each step at dt = 0.01. WebGL draws two completed readbacks as translucent points. Numerical comparisons cover 120 steps per preset.'
   },
@@ -73,7 +73,7 @@ export function pointBudget(count,limits) {
     maxUniformBufferBindingSize:16,maxUniformBuffersPerShaderStage:1,maxBindingsPerBindGroup:6};
   if(limits)for(const [name,min] of Object.entries(required))
     if(!Number.isSafeInteger(limits[name])||limits[name]<min)throw Error(name+' must be at least '+min);
-  return {particles:count,allocatedHostFields:5*16*(16384+1),gpuFields:5*bytes,
+  return {particles:count,allocatedHostFields:5*16*(65536+1),gpuFields:5*bytes,
     readBytes:2*bytes,vbo:32*count,required};
 }
 export function workload(side, small, limits) {

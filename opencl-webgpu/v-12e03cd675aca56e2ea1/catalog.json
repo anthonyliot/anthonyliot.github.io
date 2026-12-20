@@ -109,12 +109,12 @@
       "cleared": true,
       "rights": "Ian Johnson MIT and WebCLTranslator terms in NOTICE.txt",
       "version": "0.4-dev",
-      "revision": "6d979d61cc48d3747c0219b8a6623d2e6aca75b9",
+      "revision": "224c4d8d1e7870ffa59cbecbfe3a09cdb6bb91d5f5f1844f8a08cf75161d5131",
       "preview": "particles.png",
       "production": {
         "path": "particles/production",
-        "main.js": "abf3c87673a1072ceecd7cb6e9eba836d553fc89e035076f63ba97cdca1364f1",
-        "main.wasm": "eccf4cc08e0855530e5a8e823aa26561a3d72eaa867b774bcdde4ed2a5e62a3f"
+        "main.js": "97772d1e0365744adefb7489405f635cbbdfee1ba3d1819f35616df065262e3c",
+        "main.wasm": "224c4d8d1e7870ffa59cbecbfe3a09cdb6bb91d5f5f1844f8a08cf75161d5131"
       },
       "shader": {
         "source": "2b00128b963da777e14b760e41e801638a4ce59fcb09bbd1517fd1e9c876f063",
@@ -123,7 +123,14 @@
           "16": "f84ba22eb8a9ef34b9b6f96ebdc65df9cae9cfcfc6f055b27503828d06eb3640",
           "64": "e2108082c7a1f2f201b14b3b4d26142ff50b50d427bb0df41a32618aef06b2bc"
         }
-      }
+      },
+      "hostSha256": "c60d6a80b4e85830e6236bc0e98cc1f9efab07d488629f55752ca33a6e669322",
+      "presets": [
+        4096,
+        16384,
+        32768,
+        65536
+      ]
     },
     "mandel": {
       "enabled": true,
