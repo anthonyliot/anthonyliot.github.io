@@ -1,0 +1,33 @@
+{
+  "app": "beacon",
+  "runtime": "002028fefb72fb618b33dec568463eaf47d4d93adc8e68a4131e7af5af6b1e97",
+  "js": "9c651cf23196b7f9e199dfc0581fe9cc96b1062a0bd09cf0e0b7bb6a8b706bb8",
+  "wasm": "9b433e40dbc4b037be41ee3a841457922a4a5f6516ad2d4c533bf58f1b8ad873",
+  "wgsl": "f2cedeb966f7b9486e2823e9766bdd72473dda2982220ba96630cf5d975de400",
+  "variant": "projection-v1",
+  "width": 128,
+  "height": 80,
+  "grids": [
+    {
+      "name": "Compact",
+      "width": 128,
+      "height": 80,
+      "bytes": 40960,
+      "label": "Compact · 128 × 80"
+    },
+    {
+      "name": "Standard",
+      "width": 256,
+      "height": 160,
+      "bytes": 163840,
+      "label": "Standard · 256 × 160"
+    },
+    {
+      "name": "High",
+      "width": 512,
+      "height": 320,
+      "bytes": 655360,
+      "label": "High · 512 × 320"
+    }
+  ]
+}
