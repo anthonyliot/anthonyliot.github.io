@@ -1,3 +1,4 @@
+import {mandelStudy as sizesPlan} from './resolution.mjs';
 import {demos,initial,mobile,requireGPU,pointBudget,workload,lifecycle,diagnostic} from './model.mjs';
 const $=id=>document.getElementById(id);
 const base=new URL('.',import.meta.url);
@@ -73,7 +74,7 @@ function demo(id) {
   if(!entry.debug) $('mode').querySelector('[value=debug]').remove();
   $('mode').value=entry.debug && new URL(location.href).searchParams.has('debug')?'debug':'production';
   for (const size of d.sizes) {
-    const opt=new Option(mandel?size+' × '+(size+1):points?['Compact','Standard','High','Ultra'][d.sizes.indexOf(size)]+' · '+size.toLocaleString()+' particles':julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
+    const opt=new Option(mandel?sizesPlan.get(size).label:points?['Compact','Standard','High','Ultra'][d.sizes.indexOf(size)]+' · '+size.toLocaleString()+' particles':julia?size.replace('x',' × '):moving?size+'³ · '+(size**3).toLocaleString()+' particles':id==='hello'?'16 lanes · all counts':size+' × '+size,size);
     if (moving && size===128) {opt.disabled=true;opt.text+=' · unverified';}
     else if (moving&&!points) try {workload(size,small);} catch {opt.disabled=true;opt.text+=' · exceeds budget';}
     $('size').add(opt);

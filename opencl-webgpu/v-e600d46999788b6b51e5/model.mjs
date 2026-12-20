@@ -1,3 +1,4 @@
+import {mandelStudy as sizesPlan} from './resolution.mjs';
 import {grids} from './julia.mjs';
 export const demos = {
   lorenz: {
@@ -44,7 +45,7 @@ export const demos = {
   },
   mandel: {
     name:'MandelGPU',label:'08 / ESCAPE TIME',target:'mandel',requires:'WebGPU + WebGL 2',
-    sizes:[127,255],range:'127 × 128 or 255 × 256 · up to 256 iterations',
+    sizes:sizesPlan.entries.map(e=>e.width),range:'127 × 128 through 1020 × 1024 · up to 256 iterations',
     summary:'Explore the edge of the Mandelbrot set. Brighter contours mark points that take longer to escape.',
     detail:'David Bucciarelli’s MandelGPU v1.3, scalar path. One work item advances one orbit. WebGL displays the completed RGBA readback. The original palette maps both immediate escape and the iteration limit to black. Relaxed FP32 can shift fine boundaries. See Credits for the original MIT license.'
   }

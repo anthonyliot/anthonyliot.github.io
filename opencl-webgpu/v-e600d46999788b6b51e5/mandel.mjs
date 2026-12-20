@@ -1,3 +1,4 @@
+import {mandelStudy as sizesPlan} from './resolution.mjs';
 import {frameQueue} from './julia.mjs';
 
 export function budget(width,limits){
@@ -30,12 +31,18 @@ export function rasterDisplay(canvas,w,h){
   }
   return {gl,release,paint(data){
     if(data.length!==w*h*4||gl.isContextLost())throw Error('Invalid display or pixel count');
+    function check(stage){
+      const code=gl.getError();
+      if(code!==gl.NO_ERROR)throw Error('RGBA '+stage+' failed (GL '+code+')');
+    }
+    check('setup');
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);
     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,data);
+    check('upload');
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER,fb);
     gl.blitFramebuffer(0,0,w,h,0,0,w,h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);
-    if(gl.getError()!==gl.NO_ERROR)throw Error('RGBA display failed');
+    check('blit');
   }};
 }
 
@@ -106,7 +113,7 @@ export function startRaster(canvas,r,controls,draw,finish,fail,module){
     admit(){
       try{
         if(r.adapter?.isFallbackAdapter!==false)throw Error('Hardware adapter required');
-        const {width,height}=r.grid=budget(r.size,r.limits);
+        const {width,height}=r.grid=sizesPlan.dispatch(r.size,64,r.limits);
         display=rasterDisplay(canvas,width,height);
         clearContacts=navigate(canvas,v=>{if(!controls.stop&&!controls.paused)q.render(v);});
         return width;
