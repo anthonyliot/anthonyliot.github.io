@@ -333,12 +333,30 @@
       "origin": "wolfviking0/webcl-davibu@2742ff59dc6d067e6932633dac6f9ae34076ec2e",
       "version": "1.6",
       "variant": "Portable progressive transport, up to two indirect bounces",
-      "route": "smallpt-6dfbbb945d1f6898/index.html",
-      "preview": "smallpt-6dfbbb945d1f6898/capture.png",
+      "route": "smallpt-5a419d0095f3741b/index.html",
+      "preview": "smallpt-5a419d0095f3741b/capture.png",
       "rights": "MIT adaptation and separate dependency notices in NOTICE.txt",
       "production": {
         "probe.wasm": "1b7048e4cb9630034c7d2338d798d674b7be067151b3e579e41e924afef346d7",
-        "probe.js": "3fa385bec6ad92660b753fcd1c63b696e90a83f53a3614afd163b810ed9ea63d"
+        "probe.js": "3fa385bec6ad92660b753fcd1c63b696e90a83f53a3614afd163b810ed9ea63d",
+        "refine.wasm": "dbcaa76f5e69fa1a7a80321cc84e2e180e4f39c952c79c5b9fa7c4daf83571c6",
+        "refine.js": "5c7105d3c61b17ccb46ee5a81c82a15a4a08b9e55d148884a59b0e4a47c81280"
+      },
+      "cleared": true,
+      "refinement": {
+        "widths": [
+          64,
+          128,
+          256
+        ],
+        "limits": [
+          16,
+          32,
+          64
+        ],
+        "material": 3,
+        "pose": 24,
+        "depth": 2
       }
     },
     "facets": {
@@ -417,7 +435,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "8016ed51ac97e801015835ae9fb7f3c7b190f69c62e1f885af0abb8470d218d6",
+    "index.html": "4dcc690f654279923d75f3733606c6d058811e15e9c8bd9564417078e46efff8",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -601,7 +619,19 @@
     "v-e600d46999788b6b51e5/qjulia/production/main.js": "00f93d0ddbed29648cec5713cb97df63882fb88de647b0dbef5235ab42cd9081",
     "v-e600d46999788b6b51e5/qjulia/production/main.wasm": "2b2f1b4edfdd51d589237f85885de7eb58eb3bf86fb571d09c260fb21852c358",
     "v-e600d46999788b6b51e5/resolution.mjs": "47c7a49fb52d08ff6ea68e4acc72f28995846d1093e393d77e96cb2ef0f578ab",
-    "v-e600d46999788b6b51e5/style.css": "8ab2f3071f97db6c4fa8ddd8e23bef762a3b60af9d65b95f75756d97be0abf05"
+    "v-e600d46999788b6b51e5/style.css": "8ab2f3071f97db6c4fa8ddd8e23bef762a3b60af9d65b95f75756d97be0abf05",
+    "smallpt-5a419d0095f3741b/index.html": "9e1f5b45f5ecef9ce1b3ebc05e83958991b4f5f464b020d270459420ae6f7846",
+    "smallpt-5a419d0095f3741b/view.css": "9582c9a3e79bc0807b55d7536bf4163c7fb174f9dd135b41bc795dfe9d27e17a",
+    "smallpt-5a419d0095f3741b/card.mjs": "8f02ef1f4b6ac92f543de784cecaa481ae717ebedc02a9ce8af5f0fbf5fac3da",
+    "smallpt-5a419d0095f3741b/view.mjs": "33cb83fc8df81f90e6d7a4af4d80a81693e4b733c276dfa104cfdbf717d2387b",
+    "smallpt-5a419d0095f3741b/probe.js": "3fa385bec6ad92660b753fcd1c63b696e90a83f53a3614afd163b810ed9ea63d",
+    "smallpt-5a419d0095f3741b/probe.wasm": "1b7048e4cb9630034c7d2338d798d674b7be067151b3e579e41e924afef346d7",
+    "smallpt-5a419d0095f3741b/capture.png": "16cba47453f5c2fbc4a9f2e180cbef50238a1f6bf227aee7663276cda4e26e40",
+    "smallpt-5a419d0095f3741b/NOTICE.txt": "90116370d4db26732aa59efe2c39ac0a72289e32c1ee6f47153a5ca0f588e3f9",
+    "smallpt-5a419d0095f3741b/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "smallpt-5a419d0095f3741b/refine.wasm": "dbcaa76f5e69fa1a7a80321cc84e2e180e4f39c952c79c5b9fa7c4daf83571c6",
+    "smallpt-5a419d0095f3741b/refine.js": "5c7105d3c61b17ccb46ee5a81c82a15a4a08b9e55d148884a59b0e4a47c81280",
+    "smallpt-5a419d0095f3741b/config.json": "663aa8ed9cccbf9bc9930af1257aeec18d22e0e2289444626ad0be41c2b6249f"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -609,7 +639,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "de534dcade9a901bf8d6304bc10ee505abc3020b",
-    "manifest": "d1cfdaa0ece87131538d8b831ead82fe2abbc8c3c2bee5c09617c6743bacf1d5"
+    "parent": "7c8960f4037aba68a4310105825d6871c631086c",
+    "manifest": "d0c4e07e84825e74eeedbc7e8394c17dae1e678111350bb24fefce11fa6874f7"
   }
 }
