@@ -191,11 +191,11 @@
       "cleared": true,
       "rights": "David Bucciarelli MIT headers, replacement OpenCL-WebGPU implementation, bundled notices",
       "version": "1.2",
-      "route": "davibu-julia-06708f36ee64a428/index.html",
-      "preview": "davibu-julia-06708f36ee64a428/capture.jpg",
+      "route": "davibu-julia-c01d948c7ccf3d05/index.html",
+      "preview": "davibu-julia-c01d948c7ccf3d05/capture.jpg",
       "production": {
         "march.js": "3df7054679c3c6f101966e174581cbe51a81a1f595f62217bf7f74158dd3d638",
-        "march.wasm": "36eb8ac6425211e617cff1b9209dea868230c83f01cd54a8922686eaad497942"
+        "march.wasm": "f19f5d03a18c82378a3f5080e85e9d00c9a1fab875869634db466a66ded7266a"
       },
       "shader": "2e1ef57d56a2bdda77a29641f54919f2ec4c97653bfec40de826ffde3d449986",
       "origin": "wolfviking0/webcl-davibu@2742ff59dc6d067e6932633dac6f9ae34076ec2e",
@@ -206,7 +206,30 @@
         "emscripten": "7.0.5",
         "emdawn": "v20261105.214757",
         "naga": "31.0.1"
-      }
+      },
+      "grids": [
+        {
+          "name": "Compact",
+          "width": 144,
+          "height": 96,
+          "bytes": 55296,
+          "label": "Compact · 144 × 96"
+        },
+        {
+          "name": "Standard",
+          "width": 288,
+          "height": 192,
+          "bytes": 221184,
+          "label": "Standard · 288 × 192"
+        },
+        {
+          "name": "High",
+          "width": 510,
+          "height": 340,
+          "bytes": 693600,
+          "label": "High · 510 × 340"
+        }
+      ]
     },
     "ocltoys-julia": {
       "enabled": true,
@@ -349,7 +372,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "5c223d8ed566aedbfb461af65a2d6cba37d6932fdcddfdbf0c2105440d56ddac",
+    "index.html": "5c46576af5b433264968d10f82ed08a7991b6d3696bb2fefd23f00781c050c27",
     "demo.html": "e54361783250f160a0f7eee639eb433a3fbcff1b3ea031503f017071dc9061e2",
     "v-e4a46fb5314c40ecc552/NOTICE.txt": "e4b8e61bae5680ffedf2348e19d89ea03874a635ef0e7cd62ac55c5b20c77936",
     "v-e4a46fb5314c40ecc552/catalog.json": "cefba5bececeec40ced05680ddc8b6928b3dc91fa9ab104a2681d6eeef63fee4",
@@ -485,7 +508,19 @@
     "splitlight-bf95e1f46e646a09/probe.wasm": "79bee9e0d580ed5f6e78e00f3c02b44aba0f696952f962cb4912179b979d705e",
     "splitlight-bf95e1f46e646a09/view.css": "7715e59b120b1aab00724a1ae026da47ad3c431f288d7f908758c5179dfe12e5",
     "splitlight-bf95e1f46e646a09/view.mjs": "b1133df0c6e15045d97cd9c27ae3d92e437a40b9125a357c0352eb614a80ee91",
-    "splitlight-bf95e1f46e646a09/card.mjs": "5cfa225c3710213c05edbbb79d7af27b95fe3e636913131f98d79bbe9d4815da"
+    "splitlight-bf95e1f46e646a09/card.mjs": "5cfa225c3710213c05edbbb79d7af27b95fe3e636913131f98d79bbe9d4815da",
+    "davibu-julia-c01d948c7ccf3d05/LICENSE.txt": "956f5248eb7fc9109a8d949514bceaf823f0b73eade1e16eed0c862efa9b32b1",
+    "davibu-julia-c01d948c7ccf3d05/NOTICE.txt": "c3e4ea1149f31b228a7d2d4829f5b765e679bc8d705a6f3772468724bc948b90",
+    "davibu-julia-c01d948c7ccf3d05/capture.jpg": "3ff3b08b42d5485ac29a76c6f90fbb1aab24d341a317b3a3b59a7a222cf016b3",
+    "davibu-julia-c01d948c7ccf3d05/card.mjs": "94e9eae31aa40bee6ea42f07cc3904a2371e97c7c6a78b628269cff73bba0dc3",
+    "davibu-julia-c01d948c7ccf3d05/config.json": "72778c0335d4c73b6bc413bc33ae713e75dcff83aee091183a78e1e902d41ef0",
+    "davibu-julia-c01d948c7ccf3d05/index.html": "7dd482e854a0ce1766cec12936e10eacdd5fcd228f9fb2e890871893a86082cb",
+    "davibu-julia-c01d948c7ccf3d05/julia.mjs": "337b99ab89e388ef4039f4b3073f3a1b69bf6e874b2e7358bb00136f0b27a230",
+    "davibu-julia-c01d948c7ccf3d05/mandel.mjs": "6820c089fa105bbb988cfd9a5b2ffa7e03ff95529f415a74c5d296269ef6f410",
+    "davibu-julia-c01d948c7ccf3d05/march.js": "3df7054679c3c6f101966e174581cbe51a81a1f595f62217bf7f74158dd3d638",
+    "davibu-julia-c01d948c7ccf3d05/march.wasm": "f19f5d03a18c82378a3f5080e85e9d00c9a1fab875869634db466a66ded7266a",
+    "davibu-julia-c01d948c7ccf3d05/viewer.css": "b50df3f1f1a6716170c70be8f9f4bd1ef99cb5110603434c9b9f26f504eceb7e",
+    "davibu-julia-c01d948c7ccf3d05/viewer.mjs": "f0269379169c15670f2dff5acbcab02f34964703abbe1f0917d652c9407a7565"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e4a46fb5314c40ecc552",
@@ -493,7 +528,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "d6604308f88d9b185f962bb118e2db5547057918",
-    "manifest": "861c03110e5b3faddb199ce35fba0d1f8d35311249f21a6c5297cb95c4a6b9be"
+    "parent": "3ee0c1d19386e48e25facc760155f575f5358bbd",
+    "manifest": "9613bab6eeda4e0f559eca9175e366279105ad24a3af3dab75105210053a49e8"
   }
 }
