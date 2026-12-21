@@ -627,12 +627,30 @@
           "label": "High · 512 × 320"
         }
       ]
+    },
+    "alcove": {
+      "variant": "Original cut-paper scene with direct area-light shadows",
+      "grids": [
+        [
+          512,
+          320
+        ]
+      ],
+      "production": {
+        "alcove.js": "4ae8b5b6093a97a4e4f4f5453f6df62532182050d4f8234d104b5e98039f9270",
+        "alcove.wasm": "aeb2b4ba4afdef96880c4da5a53d7acf34fb6f902915809f7a35d3364171f5ea",
+        "viewer.mjs": "88f64d74bd32572cfe16d11282e8e76c21f8be646fdea75c7e7f4912553d6b1d"
+      },
+      "enabled": true,
+      "route": "alcove-00033fcb4650e2f6/index.html",
+      "preview": "alcove-00033fcb4650e2f6/capture.png",
+      "rights": "alcove-00033fcb4650e2f6/NOTICE.txt"
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "9604cb2dba310bc2a3164f000ca124eee3e0a2753d08183f9d2cb46e500b1446",
+    "index.html": "cf7bb4ea76ac299c4dc1d5af95b1c9cb01accd6a9f31f54ce6cee0287fd86d63",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -867,7 +885,15 @@
     "clock-e4bb188e8141f5bd/source.tar.gz": "560708569fce66570851b710c474392f0577a4f02673a65c9f0ce223fcb73816",
     "clock-e4bb188e8141f5bd/viewer.js": "94af51ac3853da0bbda67f430592ab9908da4d221a8a9abc5683e850443cf051",
     "clock-e4bb188e8141f5bd/viewer.wasm": "615a32d20d9c365be802082a290d6f2440ccffa497eb8902d7b711eb9a867ac1",
-    "clock-e4bb188e8141f5bd/card.mjs": "8f41aa4117e3d3e10f465abd78ce824f79ae7d99e858dc7df3646c25c4c9f7f9"
+    "clock-e4bb188e8141f5bd/card.mjs": "8f41aa4117e3d3e10f465abd78ce824f79ae7d99e858dc7df3646c25c4c9f7f9",
+    "alcove-00033fcb4650e2f6/NOTICE.txt": "f7e6484a399915c069dfe7a696af10e9be2b6011abe44e68bcbb5d62d9360015",
+    "alcove-00033fcb4650e2f6/alcove.js": "4ae8b5b6093a97a4e4f4f5453f6df62532182050d4f8234d104b5e98039f9270",
+    "alcove-00033fcb4650e2f6/alcove.wasm": "aeb2b4ba4afdef96880c4da5a53d7acf34fb6f902915809f7a35d3364171f5ea",
+    "alcove-00033fcb4650e2f6/capture.png": "5164b633a9aad74596f8df65689f88eb8156280fce720c0fa3f8958f2b34f8e0",
+    "alcove-00033fcb4650e2f6/index.html": "756880db00f21b4288a41e61587940a86d9cce1dd1a29022316b9b4adcba97ed",
+    "alcove-00033fcb4650e2f6/style.css": "24d6b63a520f3d51815547cb6448afb5017c9992192679708e3eeaa5fcb1d911",
+    "alcove-00033fcb4650e2f6/viewer.mjs": "88f64d74bd32572cfe16d11282e8e76c21f8be646fdea75c7e7f4912553d6b1d",
+    "alcove-00033fcb4650e2f6/card.mjs": "925905a73fa7be214e3214f48c38f5f625b310d333a723b7ef8e8e8308244d52"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -875,7 +901,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "d54dd0efecc4fbbf95171ad4699b1d621ea0d067",
-    "manifest": "7dcfee2038a17351787ff56a09c041a4d40490834f8dd3bb04f83aa0f3660fb9"
+    "parent": "ed1bef0112ef306b731ee1d984e3a83f82358dbf",
+    "manifest": "0b0e0fd1c6c27c1850bcba63261a147c300b24f4beb728b0615f55b9e08c954c"
   }
 }

@@ -1,0 +1,43 @@
+:root{color:#302338;background:#fcf6e8;accent-color:#af3627;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body,p,h1,h2,dl,dd{margin:0}
+main{max-width:1000px;margin:auto;padding:0 clamp(12px,3vw,32px) 36px}
+header,.title,footer,dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding-block:16px;font-size:.95rem}
+header{border-bottom:1px solid #ddccbe}
+a{color:#913528;text-underline-offset:4px}
+.title{align-items:baseline;justify-content:flex-start;padding:clamp(10px,3vw,22px) 0}
+h1,h2,.title p{font:500 clamp(48px,8vw,80px)/1 Georgia,serif;letter-spacing:-.045em}
+h2,.title p{font-size:clamp(20px,3vw,28px);line-height:1.2;letter-spacing:-.015em}
+.title p{font-style:italic;color:#913528}
+.film{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;background:#31253f;color:#fcf6e8}
+#start{position:absolute;inset:45% 0 0;text-align:center;pointer-events:none}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize}
+#progress{position:absolute;right:12px;bottom:12px;padding:5px 13px;border-radius:6px;background:#251a35dc;pointer-events:none}
+.controls{display:grid;grid-template-columns:auto minmax(80px,1fr) auto auto repeat(4,auto);align-items:center;gap:8px;margin-block:14px}
+input,button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+input{width:100%;min-width:0;margin:0}
+button,select{border:1px solid #ccafa0;border-radius:8px;background:#fffaf0;padding:7px 11px}
+button:enabled:hover,button[aria-pressed=true]{background:#302338;color:#fcf6e8}
+button:disabled,input:disabled,select:disabled{opacity:.6;cursor:default}
+#tour{background:#a73424;color:white;border-color:transparent}
+#tour[aria-pressed=true]{background:#302338}
+#state{font-size:.92rem;color:#65384b;overflow-wrap:anywhere}
+.caption{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;padding:20px 0;margin-top:16px;border-block:1px solid #ddccbe}
+.caption p{margin:.6rem 0}
+dl div{padding:5px 0;gap:4px}
+dl div:last-child{font-size:.84rem}
+dl div:not(:last-child){border-bottom:1px dotted #ddccbe}
+dd,output,#progress{font-variant-numeric:tabular-nums}
+output{margin-left:4px}
+footer{justify-content:flex-end;gap:8px}
+footer a{margin-right:auto}
+@media(max-width:780px){
+  .controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .controls label{grid-column:span 1}
+  .controls select,.controls input{grid-column:span 3}
+  .controls output{display:block;margin-left:0;font-size:.8rem}
+  .caption{grid-template-columns:1fr;gap:12px}
+  button{padding:6px}
+}
+@media(max-width:390px){.controls{gap:5px;font-size:.92rem}.title{gap:5px}header{font-size:.8rem}}

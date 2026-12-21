@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf6e8">
+<title>Alcove · Red-crowned dawn</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><a href="../index.html#gallery">← All demonstrations</a><span>OpenCL / WebGPU</span></header>
+  <div class="title"><h1>Alcove</h1><p>Red-crowned dawn</p></div>
+  <section aria-label="Cut-paper scene">
+    <div class="film">
+      <p id="start">Opening the scene…</p>
+      <canvas width="512" height="320" tabindex="0" aria-label="A paper crane against a hillside at dawn. Drag horizontally or use the arrow keys to change your viewpoint."></canvas>
+      <div id="progress" aria-label="Progressive sample count">0 / 4</div>
+    </div>
+    <div class="controls">
+      <label for="pan">View <output id="number">4 / 7</output></label>
+      <input id="pan" aria-label="Viewpoint" type="range" min="0" max="6" step="1" value="3">
+      <label for="light">Light</label>
+      <select id="light"><option value="0">Left</option><option value="1" selected>Overhead</option><option value="2">Right</option></select>
+      <button id="tour" aria-pressed="false">Play</button>
+      <button id="pause" aria-pressed="false">Pause</button>
+      <button id="reset">Reset</button>
+      <button id="stop">Stop</button>
+    </div>
+  </section>
+  <p id="state" role="status">Starting the OpenCL renderer on WebGPU…</p>
+  <div class="caption">
+    <div>
+      <h2>Explore the paper layers</h2>
+      <p>Drag across the crane or press ← and → to shift your view. Move the light to see where each sheet casts a shadow. Play sweeps the camera back and forth.</p>
+      <p>Four light samples refine each view. The canvas updates at one, two and four samples. Shadows use the actual depth of the visible paper.</p>
+    </div>
+    <dl>
+      <div><dt>Compute grid</dt><dd>512 × 320</dd></div>
+      <div><dt>Paper triangles</dt><dd id="layers">—</dd></div>
+      <div><dt>Last sample¹</dt><dd id="time">—</dd></div>
+      <div><dt>Presented frames</dt><dd id="total">0</dd></div>
+      <div><dt>¹ Host dispatch and readback time</dt></div>
+    </dl>
+  </div>
+  <footer><a href="NOTICE.txt">Credits and licenses</a><button id="save" disabled>Save PNG</button><button id="report">Diagnostics</button></footer>
+</main>
+<script type="module" src="./viewer.mjs"></script>
+</body>
+</html>
