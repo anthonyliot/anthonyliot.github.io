@@ -677,37 +677,47 @@
       "rights": "ridge-ab6f20c13b3ddd7c/NOTICE.txt"
     },
     "haze": {
-      "version": "1.0",
-      "variant": "Haze Orbit / two-event matte / relaxed FP32",
+      "version": "1.1",
+      "variant": "Haze Orbit / two-event matte / Standard and compensated optics",
       "origin": "OCLToys SmallptGPU by David Bucciarelli. Original scene and field composition by Anthony Liot.",
       "source": {
-        "file": "haze-2fc8107f93aca39e/source.tar.gz",
-        "sha256": "b87c2a95c7db7fa28d71e4e6f03273075a3b6eb75a779336497c317b008d37bb",
-        "files": 1247
+        "file": "haze-59d251d293160dfa/source.tar.gz",
+        "sha256": "ac7deeccc16a4faeda5618e035a888d8fe33a95748076a802ef2a11c3b0058c5",
+        "files": 1265
       },
       "grids": [
         [
           129,
           73
+        ],
+        [
+          258,
+          146
+        ],
+        [
+          516,
+          292
         ]
       ],
       "debug": false,
       "production": {
         "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
-        "viewer.mjs": "f0d35bbd5b3c3b93f3cfb26ef9fca8a874c5518b0ed2127f5c0ce52d66cc8bbe",
+        "viewer.mjs": "15023157f7336c3e56c7a69ff2a65c14690360a716ac0d525e67db5a1904d432",
         "probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
-        "probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734"
+        "probe-wide.js": "9486505c6bf4e2a57b519b64ec631763f76549749d5bd00e17c114655ea9dc23",
+        "probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734",
+        "probe-wide.wasm": "cd15f27c72c2ec4b8a5cc1467292287557d296bdc1e6ded66e1ca3beddfc3e65"
       },
       "enabled": true,
-      "route": "haze-2fc8107f93aca39e/index.html",
-      "preview": "haze-2fc8107f93aca39e/capture.png",
-      "rights": "haze-2fc8107f93aca39e/NOTICE.txt"
+      "route": "haze-59d251d293160dfa/index.html",
+      "preview": "haze-59d251d293160dfa/capture.png",
+      "rights": "haze-59d251d293160dfa/NOTICE.txt"
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "6bf628cd69bf30c4db0c87bfa5bfa5a401db1a1a87b0ce7943acd897af26e43c",
+    "index.html": "5dab1bdfcc41be45456a95a512bf81478a2d146fbf56db15afab3197819d282f",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -985,7 +995,23 @@
     "alcove-6c28b1dfca085b3b/ultra.js": "535fc06ee415d7a64dfa61eba1efbdbaabdfd313ff363f1aac7846bc4df3c6a7",
     "alcove-6c28b1dfca085b3b/ultra.wasm": "cebc93ba82a66119a0e258c87f8e1d09bdd6b491c9e667a1103afce9cbf14ca5",
     "alcove-6c28b1dfca085b3b/viewer.mjs": "00f5e3f2a4eab55318d9397d6301e0e9f783bb46b63b1986a35d4ca735524a37",
-    "alcove-6c28b1dfca085b3b/card.mjs": "63914fad2b5d2f5b60c6c4a9f3b9699bbbab2f583b4fb69b2382e5f30f471ade"
+    "alcove-6c28b1dfca085b3b/card.mjs": "63914fad2b5d2f5b60c6c4a9f3b9699bbbab2f583b4fb69b2382e5f30f471ade",
+    "haze-59d251d293160dfa/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
+    "haze-59d251d293160dfa/CHANGES.txt": "3e637731bbc00a8c7162140e71b7aacd66350674dbdb236f329e4e936d5dfcfa",
+    "haze-59d251d293160dfa/LICENSE.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "haze-59d251d293160dfa/NOTICE.txt": "d82b847ebe92ea56910afa2bfa77e4681c89182daf2ce11f02906334e22949c3",
+    "haze-59d251d293160dfa/capture.png": "935904d5b156a43790da153439c45742c85ba9c51738123593f7cfdd5bdfca67",
+    "haze-59d251d293160dfa/config.json": "fb2ad3dd510ea05946ba0b3f834517880c4fb26fe8c132991c93d87e8ad6f90d",
+    "haze-59d251d293160dfa/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "haze-59d251d293160dfa/index.html": "118ae3389fa7437be541cbe4f93379718ac274f43d93d91bd2406f8d4325b235",
+    "haze-59d251d293160dfa/probe-wide.js": "9486505c6bf4e2a57b519b64ec631763f76549749d5bd00e17c114655ea9dc23",
+    "haze-59d251d293160dfa/probe-wide.wasm": "cd15f27c72c2ec4b8a5cc1467292287557d296bdc1e6ded66e1ca3beddfc3e65",
+    "haze-59d251d293160dfa/probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
+    "haze-59d251d293160dfa/probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734",
+    "haze-59d251d293160dfa/source.tar.gz": "ac7deeccc16a4faeda5618e035a888d8fe33a95748076a802ef2a11c3b0058c5",
+    "haze-59d251d293160dfa/studio.css": "8b1928a5ae8776eaf324a84fd3d1c0d35aee26ed6bc8c83017c266f0d9f000ce",
+    "haze-59d251d293160dfa/viewer.mjs": "15023157f7336c3e56c7a69ff2a65c14690360a716ac0d525e67db5a1904d432",
+    "haze-59d251d293160dfa/card.mjs": "e005839de774f4af3613abbf2701afed33823585583d2ad1ee36ce9b95214d61"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -993,7 +1019,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "56cc1082145cc6dc201a4fc441c8512e3c493583",
-    "manifest": "605980be0029c06c9c3867d778d8be2429f10938b65ba4098eaaddb9ae8555b0"
+    "parent": "89c194e16975c15a2498f19c98f5bbc29f414f7b",
+    "manifest": "e598e45990c03b60c0afa17dc315e3ffaeb66ecebcdd730661a3478f104fb840"
   }
 }

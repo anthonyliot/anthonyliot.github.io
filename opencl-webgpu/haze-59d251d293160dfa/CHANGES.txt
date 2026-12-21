@@ -1,0 +1,25 @@
+Haze Orbit · OCLToys SmallptGPU adaptation · 20 December 2026
+
+Copyright 2026 Anthony Liot, OpenCL-WebGPU. Combined program under the
+GNU General Public License version 3 or later. See LICENSE.txt, AUTHORS.txt
+and NOTICE.txt. The free corresponding source is in source.tar.gz.
+
+David “Dade” Bucciarelli's OCLToys SmallptGPU and Kevin Beason's smallpt
+inspired this study. The historical Cornell Fog scene, code archive and
+native results are not part of the application. The new arrangement uses
+a soft light enclosure, a curved slate and matte spheres. Rays can scatter
+through mist and reflect off the subjects. Each path has two events and each
+frame averages up to four samples. The camera is fixed. Glass, additional
+bounces and free navigation are outside this edition.
+
+Standard retains the original 129 × 73 viewer executable. High traces
+258 × 146 and Ultra traces 516 × 292. Their new OpenCL host uses bounded
+tiles with persistent GPU sample state, compensated camera projection,
+selected intersections and attenuation, one rounding of the weighted
+mean per step, and device comparisons against independently generated
+monotone color boundaries. Different grids trace different rays.
+
+Drag the comparison slider to reveal the first sample on the left and
+the latest on the right. Changes of grid and sample count restart the
+sequence. Only complete, validated frames are shown. Pause and stop wait
+for pending work to reach the next safe tile or sample boundary.
