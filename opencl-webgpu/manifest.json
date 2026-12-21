@@ -590,13 +590,13 @@
         "probe.js": "76019aa38b0fc0dc762b40428076c1a2b679126246f1ef578c991aa40da50d9b",
         "probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
         "ultra.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
-        "ultra.wasm": "d6fe37c5eb607150697e4f3cd2e89c423b8aa9284b3f72ac9e9f5748083d86eb",
-        "viewer.mjs": "6d8dc61e60c5191488d5cae23f9c938c5029eadb5d360bb56271fea85b22a812"
+        "ultra.wasm": "b0edd223cd9d10e608dfe8fe5afbca139facbf80cfaca498db6740d565abf9ec",
+        "viewer.mjs": "b9fb1255e06de776baa40249335dd94ff0e029b5bfe429cff593420104097703"
       },
       "enabled": true,
-      "route": "cornell-e6a4e83151426725/index.html",
-      "preview": "cornell-e6a4e83151426725/capture.png",
-      "rights": "cornell-e6a4e83151426725/NOTICE.txt"
+      "route": "cornell-746b8668e206f0ce/index.html",
+      "preview": "cornell-746b8668e206f0ce/capture.png",
+      "rights": "cornell-746b8668e206f0ce/NOTICE.txt"
     },
     "clock": {
       "enabled": true,
@@ -743,7 +743,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "764234b7bd1809206f150dd4f44399899e78f2b0940ac916f70b9ca2eb1de089",
+    "index.html": "83463dddad43f44688e660f1c2e541d700c9f4e069e2e97b57dd754a03fe8326",
     "demo.html": "9772e7c7089910abb44f23faa9333910b1a9d730bad5ee2dc4b1dea49beffe6c",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1124,7 +1124,21 @@
     "ridge-7f73ad7aac3b15ec/index.html": "f9fcbcdc50f69308359d3b9064c943f4ab1c27d116c4d9c8e75009b3eb1988e9",
     "ridge-7f73ad7aac3b15ec/style.css": "3dfd036b3661ce3f1e5360994a1ff4f70f1802c17de545997b3050ec2f3653b4",
     "ridge-7f73ad7aac3b15ec/viewer.mjs": "f003eea7eb88a3345acce81e67635c5bd8cb36c7bab610270588c725a4d0f426",
-    "ridge-7f73ad7aac3b15ec/card.mjs": "8558bb4193aca1ffc1813a84b5015d9410abc1013af80229dfe2c5c6c8af1f28"
+    "ridge-7f73ad7aac3b15ec/card.mjs": "8558bb4193aca1ffc1813a84b5015d9410abc1013af80229dfe2c5c6c8af1f28",
+    "cornell-746b8668e206f0ce/NOTICE.txt": "b2eb326f52fd1e5900d7cacc96894436e881b0017b205524b97ece095cc0a4e9",
+    "cornell-746b8668e206f0ce/capture.png": "cec46c9a1c98140864e552e38dae43293f91764e00145d8618bb45befbb4f7ba",
+    "cornell-746b8668e206f0ce/config.json": "a46e68299eed6e7f781a7e38cf13dfae85ee4bcf2a718047243ed827a95dc959",
+    "cornell-746b8668e206f0ce/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "cornell-746b8668e206f0ce/high.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
+    "cornell-746b8668e206f0ce/high.wasm": "6da6299cb3458171b448f9b14cc9e8de3dddd26b52e7b934416d2e191e1c8a76",
+    "cornell-746b8668e206f0ce/index.html": "a15eb1f195ba5d1fa7fe4c8e7cc0fc11ae22e7a00677cc7e44ddefa2e76e1799",
+    "cornell-746b8668e206f0ce/probe.js": "76019aa38b0fc0dc762b40428076c1a2b679126246f1ef578c991aa40da50d9b",
+    "cornell-746b8668e206f0ce/probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
+    "cornell-746b8668e206f0ce/studio.css": "a63944872e07ec9dcc56b0ba75a6f85ac6b03bcd2377e6d813a211d09913e4d8",
+    "cornell-746b8668e206f0ce/ultra.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
+    "cornell-746b8668e206f0ce/ultra.wasm": "b0edd223cd9d10e608dfe8fe5afbca139facbf80cfaca498db6740d565abf9ec",
+    "cornell-746b8668e206f0ce/viewer.mjs": "b9fb1255e06de776baa40249335dd94ff0e029b5bfe429cff593420104097703",
+    "cornell-746b8668e206f0ce/card.mjs": "458def1525d625989f56a50c71c37eca97bc06bf3dad589fffc5d510a425ae04"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-8199b9b7f4758244ac52",
@@ -1132,7 +1146,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "5adaa524d62541a4d5f3949bd10322739a895e38",
-    "manifest": "b58944f9d2771d022df788b475316a2f995fd975f5e19c6b8653bd613d603477"
+    "parent": "7ee6aa935f8792f9fd9edade350fca56159c014e",
+    "manifest": "fadf9c1bcb7757b36f62da8b9336df74eedc43ed3087e7b59ce0467a2bfcd692"
   }
 }
