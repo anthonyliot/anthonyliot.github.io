@@ -536,11 +536,7 @@
       }
     },
     "splitlight": {
-      "enabled": true,
       "variant": "Original five-sphere scene on portable v1.6-derived transport",
-      "route": "splitlight-bf95e1f46e646a09/index.html",
-      "preview": "splitlight-bf95e1f46e646a09/capture.png",
-      "rights": "splitlight-bf95e1f46e646a09/NOTICE.txt",
       "grids": [
         [
           64,
@@ -549,15 +545,26 @@
         [
           128,
           72
+        ],
+        [
+          192,
+          108
+        ],
+        [
+          256,
+          144
         ]
       ],
       "production": {
         "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
-        "probe.js": "df63d4e5041d0ac2f5a958adea8d87be3a64674199289bde17c51813e07b0470",
-        "probe.wasm": "79bee9e0d580ed5f6e78e00f3c02b44aba0f696952f962cb4912179b979d705e",
-        "view.mjs": "b1133df0c6e15045d97cd9c27ae3d92e437a40b9125a357c0352eb614a80ee91",
-        "card.mjs": "5cfa225c3710213c05edbbb79d7af27b95fe3e636913131f98d79bbe9d4815da"
-      }
+        "probe.js": "b01eec39d67dcb2644aee9ed9c4521fa3715272ec4a7ac31e2d468a913ec97fa",
+        "probe.wasm": "6a1f87426162fb7846c21695256911bd8f4608a1f864a9220a1aba7b217254aa",
+        "view.mjs": "209c3f78358fba37a24c433ffddc8d59b3dfb129926954a5650a06ee83bdedb1"
+      },
+      "enabled": true,
+      "route": "splitlight-10fd93111a79c63e/index.html",
+      "preview": "splitlight-10fd93111a79c63e/capture.png",
+      "rights": "splitlight-10fd93111a79c63e/NOTICE.txt"
     },
     "cornell": {
       "variant": "SmallptGPU v2.0 · ordered FP32, single GPU, fixed camera",
@@ -735,7 +742,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "ecc366357820ba5369aab57f0d370dc9c54ef9fc3369f08974dfda476ad14514",
+    "index.html": "cec6c36f3d7059278cb1475538c55b74fc9324b7e6a0953eca3ef8afcdb6c578",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1058,7 +1065,17 @@
     "cornell-e6a4e83151426725/ultra.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
     "cornell-e6a4e83151426725/ultra.wasm": "d6fe37c5eb607150697e4f3cd2e89c423b8aa9284b3f72ac9e9f5748083d86eb",
     "cornell-e6a4e83151426725/viewer.mjs": "6d8dc61e60c5191488d5cae23f9c938c5029eadb5d360bb56271fea85b22a812",
-    "cornell-e6a4e83151426725/card.mjs": "3417411a3ed5f453ac4ad475abeab389ea476662d507af0552b5eb4822d5b233"
+    "cornell-e6a4e83151426725/card.mjs": "3417411a3ed5f453ac4ad475abeab389ea476662d507af0552b5eb4822d5b233",
+    "splitlight-10fd93111a79c63e/NOTICE.txt": "c74c43c799ea3e8918865e36ab05d210976eac8d04165d62a10cafaec7cadafd",
+    "splitlight-10fd93111a79c63e/capture.png": "3948ef4ec8178bb5ba450fe10cedadb8c00bc6990a3c6c8e41b52290c839285f",
+    "splitlight-10fd93111a79c63e/config.json": "bd5fb1fc464c1aa624015719c748f6825db0873543aa20aa6e131234bed897cb",
+    "splitlight-10fd93111a79c63e/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "splitlight-10fd93111a79c63e/index.html": "98f67e02cf56f37adc3bdf34fea940134c07dcbc1625bd6a34a30a80bb17467b",
+    "splitlight-10fd93111a79c63e/probe.js": "b01eec39d67dcb2644aee9ed9c4521fa3715272ec4a7ac31e2d468a913ec97fa",
+    "splitlight-10fd93111a79c63e/probe.wasm": "6a1f87426162fb7846c21695256911bd8f4608a1f864a9220a1aba7b217254aa",
+    "splitlight-10fd93111a79c63e/view.css": "7715e59b120b1aab00724a1ae026da47ad3c431f288d7f908758c5179dfe12e5",
+    "splitlight-10fd93111a79c63e/view.mjs": "209c3f78358fba37a24c433ffddc8d59b3dfb129926954a5650a06ee83bdedb1",
+    "splitlight-10fd93111a79c63e/card.mjs": "b8b39aa586d33e36631174d52f2fbd124f5d335b026260bd2bd9a8c5cb510a02"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -1066,7 +1083,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "5c3eb7e2f49b366216364600dfe077be52bab360",
-    "manifest": "ed3463fdfc3883ccc8d818ca69bd52bd5d682d7b79a1734cc0cf5df46ce017ee"
+    "parent": "e3e84bc944945a4fdd617b9dcab91ef3ebab802b",
+    "manifest": "fa3524356617ff5a3a840efa90c0fbb929cdba46925299ab25c18e42fe202f10"
   }
 }
