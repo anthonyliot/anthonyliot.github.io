@@ -560,24 +560,35 @@
       }
     },
     "cornell": {
-      "enabled": true,
       "variant": "SmallptGPU v2.0 · ordered FP32, single GPU, fixed camera",
-      "route": "cornell-3f237e31a54e00f5/index.html",
-      "preview": "cornell-3f237e31a54e00f5/capture.png",
-      "rights": "cornell-3f237e31a54e00f5/NOTICE.txt",
       "grids": [
         [
           129,
           73
+        ],
+        [
+          258,
+          146
+        ],
+        [
+          516,
+          292
         ]
       ],
       "production": {
         "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+        "high.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
+        "high.wasm": "6da6299cb3458171b448f9b14cc9e8de3dddd26b52e7b934416d2e191e1c8a76",
         "probe.js": "76019aa38b0fc0dc762b40428076c1a2b679126246f1ef578c991aa40da50d9b",
         "probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
-        "viewer.mjs": "587c54da7b7e80173c1a6e89f0f7cab6336a30a0170137b8a1a31f21c792d37a",
-        "card.mjs": "1c538efadd88ec4c0931555ab3612a4198d4bb59b0ed13e206c6ecc73623fede"
-      }
+        "ultra.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
+        "ultra.wasm": "d6fe37c5eb607150697e4f3cd2e89c423b8aa9284b3f72ac9e9f5748083d86eb",
+        "viewer.mjs": "6d8dc61e60c5191488d5cae23f9c938c5029eadb5d360bb56271fea85b22a812"
+      },
+      "enabled": true,
+      "route": "cornell-e6a4e83151426725/index.html",
+      "preview": "cornell-e6a4e83151426725/capture.png",
+      "rights": "cornell-e6a4e83151426725/NOTICE.txt"
     },
     "clock": {
       "enabled": true,
@@ -724,7 +735,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "5eeedb861bbb120efb41b524cefe649827eaf1f2377518c6dc002fd346cc8de4",
+    "index.html": "ecc366357820ba5369aab57f0d370dc9c54ef9fc3369f08974dfda476ad14514",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1033,7 +1044,21 @@
     "clock-504b356fbe169d62/source.tar.gz": "dd31a983d35957c1837541c5fef83e2ce9f19e35ffce14803106359328931eda",
     "clock-504b356fbe169d62/viewer.js": "5fcde0fef4f12ee01ccb3302c72b51da483a61942d9cb19a854026e59307d2b2",
     "clock-504b356fbe169d62/viewer.wasm": "cebb1a3bdb1b7092776b281d41c3074ce1eb0ac89ecf05991949b2af701e7685",
-    "clock-504b356fbe169d62/card.mjs": "8e0c4e764d2f253443f5704ca2aef9f385ee420b9f6174ffbb0026a3515b31ce"
+    "clock-504b356fbe169d62/card.mjs": "8e0c4e764d2f253443f5704ca2aef9f385ee420b9f6174ffbb0026a3515b31ce",
+    "cornell-e6a4e83151426725/NOTICE.txt": "b2eb326f52fd1e5900d7cacc96894436e881b0017b205524b97ece095cc0a4e9",
+    "cornell-e6a4e83151426725/capture.png": "ffd7616be14acc1e9fa4e2188bce19d7f72de18f0a1aab98b6cba066e4a2a7f1",
+    "cornell-e6a4e83151426725/config.json": "6a472320871d2c1beff349b1ff52ffdeb10f33b25e8dbb9189d358d705544ac9",
+    "cornell-e6a4e83151426725/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "cornell-e6a4e83151426725/high.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
+    "cornell-e6a4e83151426725/high.wasm": "6da6299cb3458171b448f9b14cc9e8de3dddd26b52e7b934416d2e191e1c8a76",
+    "cornell-e6a4e83151426725/index.html": "a15eb1f195ba5d1fa7fe4c8e7cc0fc11ae22e7a00677cc7e44ddefa2e76e1799",
+    "cornell-e6a4e83151426725/probe.js": "76019aa38b0fc0dc762b40428076c1a2b679126246f1ef578c991aa40da50d9b",
+    "cornell-e6a4e83151426725/probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
+    "cornell-e6a4e83151426725/studio.css": "a63944872e07ec9dcc56b0ba75a6f85ac6b03bcd2377e6d813a211d09913e4d8",
+    "cornell-e6a4e83151426725/ultra.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
+    "cornell-e6a4e83151426725/ultra.wasm": "d6fe37c5eb607150697e4f3cd2e89c423b8aa9284b3f72ac9e9f5748083d86eb",
+    "cornell-e6a4e83151426725/viewer.mjs": "6d8dc61e60c5191488d5cae23f9c938c5029eadb5d360bb56271fea85b22a812",
+    "cornell-e6a4e83151426725/card.mjs": "3417411a3ed5f453ac4ad475abeab389ea476662d507af0552b5eb4822d5b233"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -1041,7 +1066,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "4896e61d8aab59d5edae8a4935fe413ea0de4473",
-    "manifest": "236a731cab067309f1b0a033cd5722570a4a07fea0f1c13d3f7f99e127023858"
+    "parent": "5c3eb7e2f49b366216364600dfe077be52bab360",
+    "manifest": "ed3463fdfc3883ccc8d818ca69bd52bd5d682d7b79a1734cc0cf5df46ce017ee"
   }
 }
