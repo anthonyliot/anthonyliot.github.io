@@ -695,12 +695,12 @@
         "grid-1024.wasm": "c9c7773e4bb38aed964bfd8661817f29004ed871dc3c491314fda740fe814eb8",
         "grid-512.js": "bc648a65f5fe88da352d761130502f9cea431bb23df6ed732b8c2463532583d5",
         "grid-512.wasm": "1711a966f04475224b4b21b0c1bb5c249c94f92696fee2936c0d57c43f8b77a7",
-        "viewer.mjs": "46decf6403c896ea23743e8286817a0c900a125e2a26fa152cca5de2b66746b3"
+        "viewer.mjs": "f003eea7eb88a3345acce81e67635c5bd8cb36c7bab610270588c725a4d0f426"
       },
       "enabled": true,
-      "route": "ridge-ab6f20c13b3ddd7c/index.html",
-      "preview": "ridge-ab6f20c13b3ddd7c/capture.png",
-      "rights": "ridge-ab6f20c13b3ddd7c/NOTICE.txt"
+      "route": "ridge-7f73ad7aac3b15ec/index.html",
+      "preview": "ridge-7f73ad7aac3b15ec/capture.png",
+      "rights": "ridge-7f73ad7aac3b15ec/NOTICE.txt"
     },
     "haze": {
       "version": "1.1",
@@ -743,7 +743,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "22c749c8cab79f5774635df2f8bcb78a686d64be3d6e7ce12302bee96cd2d0a7",
+    "index.html": "764234b7bd1809206f150dd4f44399899e78f2b0940ac916f70b9ca2eb1de089",
     "demo.html": "9772e7c7089910abb44f23faa9333910b1a9d730bad5ee2dc4b1dea49beffe6c",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1113,7 +1113,18 @@
     "v-e600d46999788b6b51e5/qjulia/production/main.js": "00f93d0ddbed29648cec5713cb97df63882fb88de647b0dbef5235ab42cd9081",
     "v-e600d46999788b6b51e5/qjulia/production/main.wasm": "2b2f1b4edfdd51d589237f85885de7eb58eb3bf86fb571d09c260fb21852c358",
     "v-e600d46999788b6b51e5/resolution.mjs": "47c7a49fb52d08ff6ea68e4acc72f28995846d1093e393d77e96cb2ef0f578ab",
-    "v-e600d46999788b6b51e5/style.css": "8ab2f3071f97db6c4fa8ddd8e23bef762a3b60af9d65b95f75756d97be0abf05"
+    "v-e600d46999788b6b51e5/style.css": "8ab2f3071f97db6c4fa8ddd8e23bef762a3b60af9d65b95f75756d97be0abf05",
+    "ridge-7f73ad7aac3b15ec/NOTICE.txt": "d68bb86e265cb5d94a6ac2198e469b225c5ceaa85c85301714b8f55b154f3347",
+    "ridge-7f73ad7aac3b15ec/capture.png": "e9684e81d2ddbcdd7a8b11f3d866ee4c1476f30ecd8c544d5fb9c1c6a7ee745f",
+    "ridge-7f73ad7aac3b15ec/grid-1024.js": "c04d37d4a737177d8937ddcbcf484585ba3e670123b7de22e04f1688625d5e1f",
+    "ridge-7f73ad7aac3b15ec/grid-1024.wasm": "c9c7773e4bb38aed964bfd8661817f29004ed871dc3c491314fda740fe814eb8",
+    "ridge-7f73ad7aac3b15ec/grid-512.js": "bc648a65f5fe88da352d761130502f9cea431bb23df6ed732b8c2463532583d5",
+    "ridge-7f73ad7aac3b15ec/grid-512.wasm": "1711a966f04475224b4b21b0c1bb5c249c94f92696fee2936c0d57c43f8b77a7",
+    "ridge-7f73ad7aac3b15ec/grids.json": "c1b7cc67e2a15d9536bed066f3dba42da6af2175ccf5c10ba3ca1e30dd2dfa96",
+    "ridge-7f73ad7aac3b15ec/index.html": "f9fcbcdc50f69308359d3b9064c943f4ab1c27d116c4d9c8e75009b3eb1988e9",
+    "ridge-7f73ad7aac3b15ec/style.css": "3dfd036b3661ce3f1e5360994a1ff4f70f1802c17de545997b3050ec2f3653b4",
+    "ridge-7f73ad7aac3b15ec/viewer.mjs": "f003eea7eb88a3345acce81e67635c5bd8cb36c7bab610270588c725a4d0f426",
+    "ridge-7f73ad7aac3b15ec/card.mjs": "8558bb4193aca1ffc1813a84b5015d9410abc1013af80229dfe2c5c6c8af1f28"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-8199b9b7f4758244ac52",
@@ -1121,7 +1132,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "f64d3fae64a469d3e9fde38d7a38aa0bdfc8f20a",
-    "manifest": "d007eff0bf03399107d9d7fc089b466e2eb4707955ddb56abdd5456afc1d3025"
+    "parent": "5adaa524d62541a4d5f3949bd10322739a895e38",
+    "manifest": "b58944f9d2771d022df788b475316a2f995fd975f5e19c6b8653bd613d603477"
   }
 }

@@ -1,0 +1,55 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  color: #fff5e6;
+  background: #18182c;
+  font: 16px/1.53 system-ui, sans-serif;
+  --muted: #d1c1d0;
+  --rule: #4e475f;
+  --accent: #ffbd8b;
+}
+body { margin: 0 }
+main { width: min(94%, 1024px); margin: auto; padding-bottom: max(24px, env(safe-area-inset-bottom)) }
+nav, header, footer, .controls, .row, .readout, dl div {
+  display: flex; align-items: center; justify-content: space-between; gap: 9px; flex-wrap: wrap;
+}
+nav, footer { padding: 18px 0; color: var(--muted) }
+nav { border-bottom: 1px solid var(--rule) }
+a { color: inherit; text-underline-offset: 4px }
+header { padding: 20px 0; align-items: baseline; justify-content: start; gap: 1.25rem }
+header span, nav span, .readout, dd { font: 600 12px/1.3 ui-monospace, monospace; letter-spacing: .05em; text-transform: uppercase }
+h1 { font: normal clamp(3rem, 8vw, 5.25rem)/.93 Georgia, serif; letter-spacing: -.055em; margin: 0 }
+header span, dd { color: var(--accent) }
+.stage { position: relative; overflow: hidden; border-radius: 12px 12px 0 0; aspect-ratio: 8 / 5; background: #101328 }
+canvas { cursor: grab; width: 100%; height: auto; vertical-align: top; touch-action: pan-y }
+canvas:active { cursor: grabbing }
+.readout { position: absolute; inset: 14px 16px auto; color: white; pointer-events: none; text-shadow: 0 1px 3px #18182c }
+.controls { padding: 12px; background: #2a273e; border-radius: 0 0 12px 12px }
+.controls .row:first-child, input { flex: 1 }
+input { accent-color: var(--accent); min-width: 70px; min-height: 40px; max-width: 300px }
+button, select {
+  font: 600 14px system-ui, sans-serif; color: inherit; min-height: 44px;
+  min-width: 44px; padding: 0 12px; border: 1px solid #85718a; border-radius: 9px;
+  background: transparent; cursor: pointer;
+}
+button:hover, select:hover { border-color: currentColor }
+button:disabled { opacity: .58; cursor: default }
+#spin { color: #22162f; background: var(--accent); min-width: 84px }
+#state { color: var(--muted); min-height: 21px; font-size: .9rem; overflow-wrap: anywhere }
+.details { display: grid; grid-template-columns: 3fr 2fr; gap: 8%; border-block: 1px solid var(--rule); padding: 22px 0 }
+h2 { font: normal 27px/1.2 Georgia, serif; margin: 0 0 8px }
+.details p, dl, dd { margin: 0 }
+.details p { color: var(--muted) }
+dl div { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 14px }
+@media(max-width: 730px) {
+  .controls .row { width: 100%; flex: auto }
+  .details { display: block }
+  dl { margin-top: 14px }
+}
+@media(max-width: 450px) {
+  main { width: 95% }
+  nav span, .readout, header span { font-size: 10px }
+  .controls { padding: 8px }
+  button, select { padding: 0 8px }
+  nav, footer { font-size: 14px }
+}
