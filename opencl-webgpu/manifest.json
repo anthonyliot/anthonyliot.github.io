@@ -578,12 +578,61 @@
         "viewer.mjs": "587c54da7b7e80173c1a6e89f0f7cab6336a30a0170137b8a1a31f21c792d37a",
         "card.mjs": "1c538efadd88ec4c0931555ab3612a4198d4bb59b0ed13e206c6ecc73623fede"
       }
+    },
+    "clock": {
+      "enabled": true,
+      "cleared": true,
+      "rights": "Modified Holger Bettag ray kernel, combined work GPL-3.0-or-later. See CHANGES.txt, AUTHORS.txt, LICENSE.txt and NOTICE.txt.",
+      "origin": "Original procedural choreography, OpenCL-WebGPU. Ray kernel ancestry in wolfviking0/webcl-ocltoys@909c91e38b93f51839783d613673a78933aaa425",
+      "version": "1.0",
+      "variant": "Tide Clock / projection-v1 / relaxed FP32",
+      "route": "clock-e4bb188e8141f5bd/index.html",
+      "preview": "clock-e4bb188e8141f5bd/capture.jpg",
+      "source": {
+        "file": "clock-e4bb188e8141f5bd/source.tar.gz",
+        "sha256": "560708569fce66570851b710c474392f0577a4f02673a65c9f0ce223fcb73816",
+        "files": 1406
+      },
+      "production": {
+        "viewer.wasm": "615a32d20d9c365be802082a290d6f2440ccffa497eb8902d7b711eb9a867ac1",
+        "viewer.js": "94af51ac3853da0bbda67f430592ab9908da4d221a8a9abc5683e850443cf051"
+      },
+      "shader": "f2cedeb966f7b9486e2823e9766bdd72473dda2982220ba96630cf5d975de400",
+      "sourceSha256": "f393fb9493955817e45fa4c29917b3284aa8d0481b745285c84a1943df3725d6",
+      "toolchain": {
+        "emscripten": "7.0.5",
+        "emdawn": "v20261105.214757",
+        "naga": "31.0.1"
+      },
+      "grids": [
+        {
+          "name": "Compact",
+          "width": 128,
+          "height": 80,
+          "bytes": 40960,
+          "label": "Compact · 128 × 80"
+        },
+        {
+          "name": "Standard",
+          "width": 256,
+          "height": 160,
+          "bytes": 163840,
+          "label": "Standard · 256 × 160"
+        },
+        {
+          "name": "High",
+          "width": 512,
+          "height": 320,
+          "bytes": 655360,
+          "label": "High · 512 × 320"
+        }
+      ]
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "213ab06ef796ab9fb6b96da7d5b9a1c8837f09edb28097a59e6287b713410c13",
+    "index.html": "9604cb2dba310bc2a3164f000ca124eee3e0a2753d08183f9d2cb46e500b1446",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -803,7 +852,22 @@
     "cornell-3f237e31a54e00f5/probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
     "cornell-3f237e31a54e00f5/studio.css": "4f2380dca5d0b979dcd4b3dcdedbe2058965facf29bee84a6ebb79f533420843",
     "cornell-3f237e31a54e00f5/viewer.mjs": "587c54da7b7e80173c1a6e89f0f7cab6336a30a0170137b8a1a31f21c792d37a",
-    "cornell-3f237e31a54e00f5/card.mjs": "1c538efadd88ec4c0931555ab3612a4198d4bb59b0ed13e206c6ecc73623fede"
+    "cornell-3f237e31a54e00f5/card.mjs": "1c538efadd88ec4c0931555ab3612a4198d4bb59b0ed13e206c6ecc73623fede",
+    "clock-e4bb188e8141f5bd/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
+    "clock-e4bb188e8141f5bd/CHANGES.txt": "1d6bce23eef4e01fa308aade2fa025c53ee589af43f6caf37102693e7be39aab",
+    "clock-e4bb188e8141f5bd/LICENSE.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "clock-e4bb188e8141f5bd/NOTICE.txt": "f3bc8fdc7dd12f899576e90eabbb534023dff094cbe0615480ab14bad98a828f",
+    "clock-e4bb188e8141f5bd/capture.jpg": "792e6332bd880a6f46aab000569686f7400fa05bc5eaa11e5e2880b7d53536e1",
+    "clock-e4bb188e8141f5bd/config.json": "e33882a2a55e85fd1bf1c5061922e686481c90f5c46102252d8d019d0ff38a93",
+    "clock-e4bb188e8141f5bd/index.html": "d8f04d707e8c81e5f6e90981fb44723554a8cf983e790697a77e66c9f3fa6c4c",
+    "clock-e4bb188e8141f5bd/julia.mjs": "337b99ab89e388ef4039f4b3073f3a1b69bf6e874b2e7358bb00136f0b27a230",
+    "clock-e4bb188e8141f5bd/play.mjs": "918fa840aceb128d07c1058b774d68af508306f8d4286783ae642ac04b7fc4cf",
+    "clock-e4bb188e8141f5bd/resolution.mjs": "d7e8a31c3e616919d599eb0b716d3cb8de5c48403df2d3a1ed6336b2cd2cdb7a",
+    "clock-e4bb188e8141f5bd/rgba.mjs": "79976d13581cd8ca4a8a583cdd38187157f8abcd2d401ac835fdbed1bfa27ee7",
+    "clock-e4bb188e8141f5bd/source.tar.gz": "560708569fce66570851b710c474392f0577a4f02673a65c9f0ce223fcb73816",
+    "clock-e4bb188e8141f5bd/viewer.js": "94af51ac3853da0bbda67f430592ab9908da4d221a8a9abc5683e850443cf051",
+    "clock-e4bb188e8141f5bd/viewer.wasm": "615a32d20d9c365be802082a290d6f2440ccffa497eb8902d7b711eb9a867ac1",
+    "clock-e4bb188e8141f5bd/card.mjs": "8f41aa4117e3d3e10f465abd78ce824f79ae7d99e858dc7df3646c25c4c9f7f9"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -811,7 +875,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "4c8793fec4d75346686d1dc6d10490ffb9a092b6",
-    "manifest": "e2fe659abe5c614e1caf44f65b485ea9e712440448057a5cd0f362d1a042f730"
+    "parent": "d54dd0efecc4fbbf95171ad4699b1d621ea0d067",
+    "manifest": "7dcfee2038a17351787ff56a09c041a4d40490834f8dd3bb04f83aa0f3660fb9"
   }
 }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mechanical Juggling · OpenCL-WebGPU</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1c23;color:#e7f4f0;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100% - 2rem,880px);margin:1.25rem auto 3rem}a{color:#97e4ce;text-underline-offset:.2em}
+h1{letter-spacing:-.045em;margin:.4rem 0 .25rem;font-size:clamp(1.85rem,5vw,2.85rem);line-height:1.1}
+p{margin:.5rem 0;color:#b9d4d5}header{display:flex;justify-content:space-between;align-items:center}
+small{letter-spacing:.15em;color:#ffbe6a;font-weight:700}canvas{touch-action:none;display:block;width:100%;height:auto;aspect-ratio:8/5;background:#132f38;border-radius:1rem;cursor:grab}
+canvas:active{cursor:grabbing}canvas:fullscreen{object-fit:contain;border-radius:0}
+nav,.choices,footer div{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap;margin:.7rem 0}
+label{display:grid;gap:.2rem;flex:1;font-size:.85rem;color:#b9d4d5}output{font:500 .85rem/1.35 ui-monospace,monospace;color:#ffc775;display:block;margin:.65rem 0;min-height:1.5em}
+button,select{cursor:pointer;padding:.62rem .85rem;border-radius:.65rem;font:600 .95rem system-ui;border:1px solid #41646a;background:#18343d;color:#edf9f7;min-height:44px}
+#pause{background:#96e9c7;color:#09292b;min-width:6em}button:hover{border-color:#b5f3dd}button:disabled{opacity:.5}
+footer{margin-top:1.4rem;border-top:1px solid #35505a;padding-top:1rem;font-size:.86rem;color:#adc5c5}footer div{gap:1rem}
+@media(max-width:470px){button,select{padding:.52rem .6rem;font-size:.9rem}main{width:calc(100% - 1.3rem);margin-top:.85rem}#report{font-size:.8rem}}
+</style>
+<main>
+<header><a href="../index.html">← Gallery</a><small>TIDE CLOCK</small></header>
+<h1>Mechanical Juggling</h1>
+<p>Three balls, two paddles, one 4.8-second orbit. Drag to turn the clock and watch the balls cross at different depths.</p>
+<div class="choices"><label>Ray-traced image<select id="grid"></select></label>
+<label>Motion<select id="rate"><option value=".25">Quarter speed</option><option value=".5">Half speed</option><option value="1" selected>Normal</option><option value="1.5">Fast</option></select></label></div>
+<canvas width="256" height="160" aria-label="Live WebGPU ray tracing of a brass and jade juggling clock"></canvas>
+<output aria-live="off">Starting WebGPU…</output>
+<nav aria-label="Playback"><button id="pause">Pause</button><button id="reset">Reset</button><button id="full">Full screen</button><button id="stop">Stop</button><a id="restart" hidden href="./index.html">Restart</a></nav>
+<nav aria-label="Viewpoint"><button data-step="a">Left</button><button data-step="d">Right</button><button data-step="r">Up</button><button data-step="f">Down</button><button data-step="w">Zoom in</button><button data-step="s">Zoom out</button></nav>
+<p>Use the arrows or drag to orbit. W/S zooms. Space resets motion and camera. Changes take effect on the next frame.</p>
+<button id="report">Export diagnostics</button>
+<footer>Experimental WebGPU ray tracing · Original Tide Clock geometry and motion by OpenCL-WebGPU. Adapted from Holger Bettag’s 2013 jugCLer ray tracer. GPLv3 or later, without warranty.
+<div><a href="source.tar.gz" download>Corresponding source</a><a href="LICENSE.txt">License</a><a href="AUTHORS.txt">Authors</a><a href="CHANGES.txt">Changes</a><a href="NOTICE.txt">Notices</a></div></footer>
+</main><script type="module" src="play.mjs"></script></html>

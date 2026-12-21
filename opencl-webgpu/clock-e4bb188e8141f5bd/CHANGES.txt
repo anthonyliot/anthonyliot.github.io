@@ -1,0 +1,36 @@
+Mechanical Juggling · Tide Clock · 20 December 2026
+Copyright 2026 Anthony Liot, OpenCL-WebGPU. GPL version 3 or later.
+Replaced the Beacon scene, choreography, camera controller and viewer design.
+The winders, dial, paddle motion and folded paths are original procedural
+work. No historical motion samples, animation helpers or character assets.
+The clock hand and markers have a satin finish with direct highlights.
+The unchanged projection-v1 ray kernel traces 84 spheres. Added rate and
+bounded orbit controls. The default is 256 × 160. See below for the earlier
+shader and framework changes. The preview is a live frame from Tide Clock.
+
+19 December 2026 · OpenCL-WebGPU · Anthony Liot
+The resolution selector changes actual ray counts at frame boundaries.
+The original 128 × 80 default remains available alongside 256 × 160
+and 512 × 320. Added a shared size validator, a guarded reusable output,
+a resize-aware viewport and per-frame grid diagnostics. The scene, shader,
+mathematics and animation are unchanged.
+
+Beacon · projection-v1 · 18 December 2026
+OpenCL-WebGPU changes © 2026 Anthony Liot. This combined application is
+offered under GNU GPL version 3 or later, without warranty. See LICENSE.txt.
+Retain the individual notices, including the earlier GPLv2-or-later grant.
+
+Based on Holger Bettag's 2013 jugCLer OpenCL ray tracer in the OCLToys
+collection, wolfviking0/webcl-ocltoys at 909c91e38b93f51839783d613673a78933aaa425.
+The preferred modified kernel is client/shade.cl. It uses a guarded end
+index, explicit alpha, bounded typed scene traversal and a projected
+distance calculation for ray/sphere intersections. This relaxed FP32
+variant can differ from the historical quadratic near silhouettes,
+reflections and checker edges. It makes no exact arithmetic guarantee.
+
+The OpenCL-WebGPU team authored the clockwork keeper, plinth, flying orbs,
+camera path and choreography procedurally. No original character data or
+animation helpers are included. The new C++ host uses the Emscripten port,
+ahead-of-time translation and a WebGL2 copy of completed RGBA8 frames.
+The preview is a frame of this variant. Download source.tar.gz alongside
+the viewer for the editable sources, link inventory and build procedure.
