@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SmallptGPU 2.0 · Cornell Large</title>
+<link rel="stylesheet" href="studio.css">
+</head><body>
+<header><a href="../index.html">← Gallery</a><span>OpenCL / WebGPU</span><a href="NOTICE.txt">Credits</a></header>
+<main>
+<div class="label">Path tracing &nbsp; / &nbsp; Experimental</div>
+<h1>SmallptGPU 2.0 <span>Cornell Large</span></h1>
+<div class="layout">
+<section>
+<div class="frame"><canvas width="129" height="73" aria-label="A mirror sphere and a glass sphere under a spherical light"></canvas></div>
+<div class="labels"><span>First sample</span><span id="latest">Current sample</span></div>
+<input id="wipe" type="range" aria-label="Compare first and current samples" min="0" max="129" value="0" disabled>
+<p>Slide to reveal the first sample on the left. Compare the noise inside the glass sphere and along the floor.</p>
+</section>
+<aside>
+<div class="label">Progressive render</div>
+<div class="readout"><strong id="count">0 / 4</strong> samples per pixel</div>
+<progress id="progress" max="4" value="0"></progress>
+<div id="state" role="status">Loading renderer…</div>
+<div class="row"><button id="pause" disabled>Pause</button><button id="reset" disabled>Reset</button><button id="stop" disabled>Stop</button></div>
+<label>Samples / pixel<select id="limit" disabled><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<dl><dt>Traced grid</dt><dd>129 × 73</dd><dt>Last sample</dt><dd id="time">—</dd><dt>Field storage</dt><dd id="fields">—</dd><dt>Adapter</dt><dd id="adapter">—</dd></dl>
+<div class="row"><button id="save" disabled>Save PNG</button><button id="report" disabled>Export JSON</button></div>
+</aside>
+</div>
+<details><summary>About this version</summary>
+<p>David Bucciarelli’s Cornell Large scene uses nine spheres, including the walls and light. Each ray can meet up to seven surfaces. The camera and seeds are fixed so you can replay the same paths.</p>
+<p>This single-device adaptation uses an explicit floating-point operation order and a portable sine and cosine calculation. Some paths differ from the original native build. Each sample is checked against the adapted native result before display. Times include submission and readback, measured by the browser.</p></details>
+</main><script type="module" src="viewer.mjs"></script></body></html>

@@ -558,12 +558,32 @@
         "view.mjs": "b1133df0c6e15045d97cd9c27ae3d92e437a40b9125a357c0352eb614a80ee91",
         "card.mjs": "5cfa225c3710213c05edbbb79d7af27b95fe3e636913131f98d79bbe9d4815da"
       }
+    },
+    "cornell": {
+      "enabled": true,
+      "variant": "SmallptGPU v2.0 · ordered FP32, single GPU, fixed camera",
+      "route": "cornell-3f237e31a54e00f5/index.html",
+      "preview": "cornell-3f237e31a54e00f5/capture.png",
+      "rights": "cornell-3f237e31a54e00f5/NOTICE.txt",
+      "grids": [
+        [
+          129,
+          73
+        ]
+      ],
+      "production": {
+        "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+        "probe.js": "76019aa38b0fc0dc762b40428076c1a2b679126246f1ef578c991aa40da50d9b",
+        "probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
+        "viewer.mjs": "587c54da7b7e80173c1a6e89f0f7cab6336a30a0170137b8a1a31f21c792d37a",
+        "card.mjs": "1c538efadd88ec4c0931555ab3612a4198d4bb59b0ed13e206c6ecc73623fede"
+      }
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "a51f46d92a175bab721146e8aa46256d7ac84ee9150dcb672fa1425045eccc8a",
+    "index.html": "213ab06ef796ab9fb6b96da7d5b9a1c8837f09edb28097a59e6287b713410c13",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -773,7 +793,17 @@
     "smallpt-11dc34af7f548780/refine.wasm": "9cbcc932834cf44ce6c43be87e0ec2f9aa6d54f059ddac4dd49c99e9e58079cb",
     "smallpt-11dc34af7f548780/ultra.js": "dc7244819e49ac6288c5408fc454ba183e72454cc4343f818e4eed41d5a9b250",
     "smallpt-11dc34af7f548780/ultra.wasm": "6f365657a2277878257a23d501afcc414a98dcf2cf88f4acb4e264413c49fe12",
-    "smallpt-11dc34af7f548780/config.json": "cfa5a3b6325d456191ecd0ac85cb6e6992cc5a3528382ae93c092748bc25c1e6"
+    "smallpt-11dc34af7f548780/config.json": "cfa5a3b6325d456191ecd0ac85cb6e6992cc5a3528382ae93c092748bc25c1e6",
+    "cornell-3f237e31a54e00f5/NOTICE.txt": "b2eb326f52fd1e5900d7cacc96894436e881b0017b205524b97ece095cc0a4e9",
+    "cornell-3f237e31a54e00f5/capture.png": "6c22ab3a51029c7fdd7e8382060990ecbb56020d0e7d879b6b1e24d81910f7ee",
+    "cornell-3f237e31a54e00f5/config.json": "5406f09b482d3b639869df27a08268f2d716766a8f0c77497bb408a075adca73",
+    "cornell-3f237e31a54e00f5/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "cornell-3f237e31a54e00f5/index.html": "03fbdefdcd16ae10918bb5fc9cd809b26e687cc13998252ba847aaa5d4bc7b03",
+    "cornell-3f237e31a54e00f5/probe.js": "76019aa38b0fc0dc762b40428076c1a2b679126246f1ef578c991aa40da50d9b",
+    "cornell-3f237e31a54e00f5/probe.wasm": "8e3c46565da97278e369e1d3e7dba4bc6686cd19248268f5504562474e6f9eed",
+    "cornell-3f237e31a54e00f5/studio.css": "4f2380dca5d0b979dcd4b3dcdedbe2058965facf29bee84a6ebb79f533420843",
+    "cornell-3f237e31a54e00f5/viewer.mjs": "587c54da7b7e80173c1a6e89f0f7cab6336a30a0170137b8a1a31f21c792d37a",
+    "cornell-3f237e31a54e00f5/card.mjs": "1c538efadd88ec4c0931555ab3612a4198d4bb59b0ed13e206c6ecc73623fede"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -781,7 +811,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "60a97f518688e0fde4eee56d31404c1d3e1f8f46",
-    "manifest": "35bc7e2aaac109676fe5826c081d174406c631a4af44c61462f7a07a95afb4c5"
+    "parent": "4c8793fec4d75346686d1dc6d10490ffb9a092b6",
+    "manifest": "e2fe659abe5c614e1caf44f65b485ea9e712440448057a5cd0f362d1a042f730"
   }
 }
