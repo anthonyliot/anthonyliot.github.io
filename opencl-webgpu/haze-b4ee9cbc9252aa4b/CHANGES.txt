@@ -1,0 +1,38 @@
+Haze Orbit · More samples · 21 December 2026
+
+Anthony Liot, OpenCL-WebGPU. Experimental addition to the edition below.
+The default viewer still offers one through four samples on each grid.
+The separate More samples page uses the same scene and two-event
+transport. It keeps two FP32 words per channel for progressive sums,
+uses a compensated quotient and compares the two parts to precomputed
+color transitions. It supports 8, 16, 32 or 64 samples per pixel at
+129 × 73, up to 32 at 258 × 146 and 8 at 516 × 292. Larger runs can
+take a minute or more. Changing a setting restarts the sequence.
+The camera, RNG and derived scene are unchanged. All existing credits,
+license grants and notices remain in effect.
+
+Haze Orbit · OCLToys SmallptGPU adaptation · 20 December 2026
+
+Copyright 2026 Anthony Liot, OpenCL-WebGPU. Combined program under the
+GNU General Public License version 3 or later. See LICENSE.txt, AUTHORS.txt
+and NOTICE.txt. The free corresponding source is in source.tar.gz.
+
+David “Dade” Bucciarelli's OCLToys SmallptGPU and Kevin Beason's smallpt
+inspired this study. The historical Cornell Fog scene, code archive and
+native results are not part of the application. The new arrangement uses
+a soft light enclosure, a curved slate and matte spheres. Rays can scatter
+through mist and reflect off the subjects. Each path has two events and each
+frame averages up to four samples. The camera is fixed. Glass, additional
+bounces and free navigation are outside this edition.
+
+Standard retains the original 129 × 73 viewer executable. High traces
+258 × 146 and Ultra traces 516 × 292. Their new OpenCL host uses bounded
+tiles with persistent GPU sample state, compensated camera projection,
+selected intersections and attenuation, one rounding of the weighted
+mean per step, and device comparisons against independently generated
+monotone color boundaries. Different grids trace different rays.
+
+Drag the comparison slider to reveal the first sample on the left and
+the latest on the right. Changes of grid and sample count restart the
+sequence. Only complete, validated frames are shown. Pause and stop wait
+for pending work to reach the next safe tile or sample boundary.

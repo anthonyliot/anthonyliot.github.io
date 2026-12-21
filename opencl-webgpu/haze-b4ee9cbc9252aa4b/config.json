@@ -1,0 +1,37 @@
+{
+  "app": "haze",
+  "frames": [
+    "15634853aaaf5d841d53f5bf0cf28e6e5b38b9c3de6623a8b2a1a8ced7a2fc7d",
+    "b528a10b2052145387647df88fb52734dc1db13c1c0be6ab8ea8e02cd2153c4f",
+    "19ecb8b5676b8f893aba5fcb34d4e7f3adf317f5401523232960005ea76643b8",
+    "da1e8d68000265b1ffb449ce2dfecec1c043a295b86eb5eea7458e301aba5833"
+  ],
+  "js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
+  "wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734",
+  "optical": {
+    "js": "9486505c6bf4e2a57b519b64ec631763f76549749d5bd00e17c114655ea9dc23",
+    "wasm": "cd15f27c72c2ec4b8a5cc1467292287557d296bdc1e6ded66e1ca3beddfc3e65",
+    "grids": {
+      "258": {
+        "height": 146,
+        "tiles": 2,
+        "frames": [
+          "807b76296c26eb45026bc459638c5c03b614a265a1a15d2d296ddafaee9275a1",
+          "9f4851c0376672ece19f801c4705f68d6c969b3ff9bcc8786e337abd18e2bc81",
+          "2810c3b8b8285a4f044c712d3f5f0e6f4c1e24b49ddfa3d5418e1aff21e7a60a",
+          "ca3322447aec6c6ec1c640e2382681096a46c5ec04e03cc7af9f31989808e7e2"
+        ]
+      },
+      "516": {
+        "height": 292,
+        "tiles": 8,
+        "frames": [
+          "80bc1cb0e53c735bccc51b02d2ad5e3e0258b10705ee2cc87688a08e05fa3982",
+          "cc7517b102a429ee4d939d0f550ea9083b50c6f8729082598f5466b62b741640",
+          "53e5f2c1614bdb4bed2d981a00bf55a650cee4ae7c7774beb141e3f6bcf99b2c",
+          "42fb2f0741800ca024ca2d42147b215718a5e7e2e8b040c4d413d91d9cc4169c"
+        ]
+      }
+    }
+  }
+}

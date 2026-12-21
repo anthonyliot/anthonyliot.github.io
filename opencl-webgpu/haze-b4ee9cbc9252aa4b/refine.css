@@ -1,0 +1,6 @@
+:root{--gold:#a6e6c9;--dark:#10251b}
+.intro p a{display:inline-block;margin-top:.5em;font-weight:600;color:var(--gold)}
+.cost{font-size:.82rem;line-height:1.43;margin:11px 0 0;color:var(--soft)}
+#reset:hover{background:#c2f3dc}
+#limit:disabled{opacity:.8}
+#quality{margin-bottom:12px}

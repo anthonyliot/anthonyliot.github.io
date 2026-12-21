@@ -703,13 +703,13 @@
       "rights": "ridge-7f73ad7aac3b15ec/NOTICE.txt"
     },
     "haze": {
-      "version": "1.1",
-      "variant": "Haze Orbit / two-event matte / Standard and compensated optics",
+      "version": "1.2",
+      "variant": "Haze Orbit / two-event matte / optional split mean estimator",
       "origin": "OCLToys SmallptGPU by David Bucciarelli. Original scene and field composition by Anthony Liot.",
       "source": {
-        "file": "haze-59d251d293160dfa/source.tar.gz",
-        "sha256": "ac7deeccc16a4faeda5618e035a888d8fe33a95748076a802ef2a11c3b0058c5",
-        "files": 1265
+        "file": "haze-b4ee9cbc9252aa4b/source.tar.gz",
+        "sha256": "bafafe26fcfb2803580172c2bf71a5e6d00ab135143a05985a74e297d9f97661",
+        "files": 1289
       },
       "grids": [
         [
@@ -728,22 +728,25 @@
       "debug": false,
       "production": {
         "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
-        "viewer.mjs": "15023157f7336c3e56c7a69ff2a65c14690360a716ac0d525e67db5a1904d432",
-        "probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
+        "probe-refine.js": "18d2c0dbe87a0feed5373629f3c2e40244855af6850764c8787a034fc7a84527",
+        "probe-refine.wasm": "41935bf9f32d610672c910583573db62c750068d2c014d12cc63d19a7a7f6efc",
         "probe-wide.js": "9486505c6bf4e2a57b519b64ec631763f76549749d5bd00e17c114655ea9dc23",
+        "probe-wide.wasm": "cd15f27c72c2ec4b8a5cc1467292287557d296bdc1e6ded66e1ca3beddfc3e65",
+        "probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
         "probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734",
-        "probe-wide.wasm": "cd15f27c72c2ec4b8a5cc1467292287557d296bdc1e6ded66e1ca3beddfc3e65"
+        "refine.mjs": "7a6ad121da2e9bac4f9f0d49b2821eb355eb64db1151db08b29dc20c69f75cbc",
+        "viewer.mjs": "15023157f7336c3e56c7a69ff2a65c14690360a716ac0d525e67db5a1904d432"
       },
       "enabled": true,
-      "route": "haze-59d251d293160dfa/index.html",
-      "preview": "haze-59d251d293160dfa/capture.png",
-      "rights": "haze-59d251d293160dfa/NOTICE.txt"
+      "route": "haze-b4ee9cbc9252aa4b/index.html",
+      "preview": "haze-b4ee9cbc9252aa4b/capture.png",
+      "rights": "haze-b4ee9cbc9252aa4b/NOTICE.txt"
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "83463dddad43f44688e660f1c2e541d700c9f4e069e2e97b57dd754a03fe8326",
+    "index.html": "dba1070ba140dd639a8976cfa82cce5a6ef6fa4e4ae85e12949882768bcce0c2",
     "demo.html": "9772e7c7089910abb44f23faa9333910b1a9d730bad5ee2dc4b1dea49beffe6c",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1138,7 +1141,29 @@
     "cornell-746b8668e206f0ce/ultra.js": "6980802699cc8a3077c7da6a5886a5d742526034e7be88df72d7bd3b27d00d27",
     "cornell-746b8668e206f0ce/ultra.wasm": "b0edd223cd9d10e608dfe8fe5afbca139facbf80cfaca498db6740d565abf9ec",
     "cornell-746b8668e206f0ce/viewer.mjs": "b9fb1255e06de776baa40249335dd94ff0e029b5bfe429cff593420104097703",
-    "cornell-746b8668e206f0ce/card.mjs": "458def1525d625989f56a50c71c37eca97bc06bf3dad589fffc5d510a425ae04"
+    "cornell-746b8668e206f0ce/card.mjs": "458def1525d625989f56a50c71c37eca97bc06bf3dad589fffc5d510a425ae04",
+    "haze-b4ee9cbc9252aa4b/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
+    "haze-b4ee9cbc9252aa4b/CHANGES.txt": "fa10bdb8e1fc122e3f6bf8f8f1cbae4d52265f43de75294506097c5f79f3ae05",
+    "haze-b4ee9cbc9252aa4b/LICENSE.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "haze-b4ee9cbc9252aa4b/NOTICE.txt": "f188f56a1d620aaea1941ab465206343dbbc54583c6f453b26fd1775e483055a",
+    "haze-b4ee9cbc9252aa4b/capture.png": "935904d5b156a43790da153439c45742c85ba9c51738123593f7cfdd5bdfca67",
+    "haze-b4ee9cbc9252aa4b/config.json": "fb2ad3dd510ea05946ba0b3f834517880c4fb26fe8c132991c93d87e8ad6f90d",
+    "haze-b4ee9cbc9252aa4b/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "haze-b4ee9cbc9252aa4b/index.html": "529d912b22c3e823a72262e2be8b35c1c29d937be2b9d0a0854ab93673f05d8a",
+    "haze-b4ee9cbc9252aa4b/probe-refine.js": "18d2c0dbe87a0feed5373629f3c2e40244855af6850764c8787a034fc7a84527",
+    "haze-b4ee9cbc9252aa4b/probe-refine.wasm": "41935bf9f32d610672c910583573db62c750068d2c014d12cc63d19a7a7f6efc",
+    "haze-b4ee9cbc9252aa4b/probe-wide.js": "9486505c6bf4e2a57b519b64ec631763f76549749d5bd00e17c114655ea9dc23",
+    "haze-b4ee9cbc9252aa4b/probe-wide.wasm": "cd15f27c72c2ec4b8a5cc1467292287557d296bdc1e6ded66e1ca3beddfc3e65",
+    "haze-b4ee9cbc9252aa4b/probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
+    "haze-b4ee9cbc9252aa4b/probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734",
+    "haze-b4ee9cbc9252aa4b/refine-config.json": "c7b3095faeaac49ffc9720fa13e3eb180c729c525f84af191b4cbae35845dae4",
+    "haze-b4ee9cbc9252aa4b/refine.css": "acb74afe11b8a1019f204f6a4a0e2a0834cdb7949258c8e61fd8119ac97969e3",
+    "haze-b4ee9cbc9252aa4b/refine.html": "9fa50b4b4a314e7ce62ba48bf8922756369300164caef9a79bdc8dcbc9324931",
+    "haze-b4ee9cbc9252aa4b/refine.mjs": "7a6ad121da2e9bac4f9f0d49b2821eb355eb64db1151db08b29dc20c69f75cbc",
+    "haze-b4ee9cbc9252aa4b/source.tar.gz": "bafafe26fcfb2803580172c2bf71a5e6d00ab135143a05985a74e297d9f97661",
+    "haze-b4ee9cbc9252aa4b/studio.css": "8b1928a5ae8776eaf324a84fd3d1c0d35aee26ed6bc8c83017c266f0d9f000ce",
+    "haze-b4ee9cbc9252aa4b/viewer.mjs": "15023157f7336c3e56c7a69ff2a65c14690360a716ac0d525e67db5a1904d432",
+    "haze-b4ee9cbc9252aa4b/card.mjs": "bbb18b9a5c84202e83cadfdaa017fa093dc0f2c9fe0cff0eaed087c8fff975a6"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-8199b9b7f4758244ac52",
@@ -1146,7 +1171,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "7ee6aa935f8792f9fd9edade350fca56159c014e",
-    "manifest": "fadf9c1bcb7757b36f62da8b9336df74eedc43ed3087e7b59ce0467a2bfcd692"
+    "parent": "2daebd4d59ab8b6d5795ed587b5440737d1b441c",
+    "manifest": "e90deb9336bfc36f5349fb9461af5bc9364d98267a1e277f7635f542e40cb71c"
   }
 }
