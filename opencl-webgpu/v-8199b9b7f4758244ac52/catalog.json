@@ -1,0 +1,172 @@
+{
+  "version": "0.3.0",
+  "revision": "36fe541b8a79c237f06288997bb98b2aa411f4c8",
+  "channel": "pages",
+  "toolchain": {
+    "emscripten": "7.0.5-git",
+    "emdawn": "v20261105.214757",
+    "clspv": "1d4213252ab5a849f9c2749859e0e0bf07db3538",
+    "naga": "31.0.1",
+    "spirvTools": "v2026.4"
+  },
+  "demos": {
+    "lorenz": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Tuganov zlib and GLM MIT with notices.",
+      "preview": "lorenz.jpg",
+      "production": {
+        "path": "lorenz/production",
+        "main.js": "2a4812f2a24e242e3ba71561b9177cff733e75722bfb32a5b98f24b3439e26b4",
+        "main.wasm": "ef055bc089b77cbdbf58042e04aaf1c09c5b912f6c2bb14c67fdf84ef10ac2d9"
+      },
+      "shader": "01e8eaafe5cfc2763e0542324fbdba1f55a392db80704b2112d5aee4cf899e0e"
+    },
+    "qjulia": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Apple 2008 sample terms with full notice. Separate owner approval required for each release.",
+      "preview": "qjulia.png",
+      "production": {
+        "path": "qjulia/production",
+        "main.js": "00f93d0ddbed29648cec5713cb97df63882fb88de647b0dbef5235ab42cd9081",
+        "main.wasm": "2b2f1b4edfdd51d589237f85885de7eb58eb3bf86fb571d09c260fb21852c358"
+      },
+      "shader": {
+        "32x32": {
+          "wgsl": "6fae6150fe45537a326db983dd5453bf26474cf50240505c678fd62db0aaf445",
+          "source": "b9ae4355f7bb4dea63fd12aad0d68d1b2cb16921a198d2c8f1ad0371b3d5b768",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        },
+        "64x32": {
+          "wgsl": "a8c6f40ca74c8c32d58267b7037aff362990dec4e15c5f8eb86d70a4fe91a92c",
+          "source": "fba687d21307b527a2e13a1ad5be9db27c4a1778554cebce3126a134c5bd8baf",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        },
+        "64x64": {
+          "wgsl": "c8ea1f575fbe263666e5b169eec455a012f7f7fbeab1e333dac737fd43835253",
+          "source": "3662569ffe16149ffe734eb4ec76d3efd1ffd46698f80beb2fcbe94f200a7e6e",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        },
+        "128x128": {
+          "wgsl": "2bc5ba0503a4c3143cb51db53f909f4257546d5159bc516ff87dbb4ecb1722d3",
+          "source": "873928776a0fd30c189688483257460cf0dac298c75d587425fd5daa9f6c47b7",
+          "reflection": "117f3d767be3aa94e891418daa56b1665b5d1eaf1c8ebff1de5ce7829c04a2fd"
+        }
+      }
+    },
+    "hello": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and Apple sample terms.",
+      "preview": "hello.svg",
+      "production": {
+        "path": "hello/production",
+        "main.js": "c3f23859e91cd193906f013c92d42cb4e90f1e81654937033962765ed0d6dd67",
+        "main.wasm": "33d4efbc02e0051e525f6c6a15a74becede545b4f4993479801ceb3fd0a536bf",
+        "hello.wgsl": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+      },
+      "shader": "5f6241c79f978658b5e34950be7d9f7ad8dd9337ff741e2508221a20758ce918"
+    },
+    "mm1": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm1.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "df043c5c93379456ddcd6a6ce06606d19a14808708fe91b277710358de02f58d",
+        "main.wasm": "63e1322ccaf855156bc00658418d75de738b79930c5e6e6e03bae9d05eba57a6"
+      },
+      "shader": "e709a039d4a242e5d8fd133d533a49c46696cee7a27f5ad2ec21502b3962a9c4"
+    },
+    "mm2": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "WG owner authorization and SURFsara MIT.",
+      "preview": "mm2.svg",
+      "production": {
+        "path": "matrix/production",
+        "main.js": "df043c5c93379456ddcd6a6ce06606d19a14808708fe91b277710358de02f58d",
+        "main.wasm": "63e1322ccaf855156bc00658418d75de738b79930c5e6e6e03bae9d05eba57a6"
+      },
+      "shader": "c650e46acc5927fb9a9e52545f3d5da902b53559332e743acf01dbf2cbfa0822"
+    },
+    "fluid": {
+      "cleared": true,
+      "enabled": true,
+      "rights": "Schlachter, Kloeckner and WebCLTranslator MIT notices. Owner release approval required.",
+      "preview": "fluid.png",
+      "production": {
+        "path": "fluid/production",
+        "main.js": "18fdac65172714a519e9e0ca045a78057750d15ad075cc2fe72136d9ebfc703e",
+        "main.wasm": "0ee5303426f8f96373686d0e8dcaa61b95dac930071b4b996ec61c2fc9826170"
+      },
+      "shader": "bba5d150c77a8a302bfc2a12fc56e961946c33b967c0695336bc7c82c8c8586a"
+    },
+    "particles": {
+      "enabled": true,
+      "cleared": true,
+      "rights": "Ian Johnson MIT and WebCLTranslator terms in NOTICE.txt",
+      "version": "0.4-dev",
+      "revision": "d72708be4d77fc1c0c240d1df1224245d1d806ade1c39618551aef4222a87a90",
+      "preview": "particles.png",
+      "production": {
+        "path": "particles/production",
+        "main.js": "97772d1e0365744adefb7489405f635cbbdfee1ba3d1819f35616df065262e3c",
+        "main.wasm": "d72708be4d77fc1c0c240d1df1224245d1d806ade1c39618551aef4222a87a90"
+      },
+      "shader": {
+        "source": "2b00128b963da777e14b760e41e801638a4ce59fcb09bbd1517fd1e9c876f063",
+        "reflection": "8233fd64fd19a736b264b17f69a6b0f034c5fe3c177d32e8a461ade590958dc6",
+        "variants": {
+          "16": "f84ba22eb8a9ef34b9b6f96ebdc65df9cae9cfcfc6f055b27503828d06eb3640",
+          "64": "e2108082c7a1f2f201b14b3b4d26142ff50b50d427bb0df41a32618aef06b2bc"
+        }
+      },
+      "hostSha256": "5290edced2b1caa83ca350b27703966e053e7a4197923e5db52a644a77f08b4c",
+      "presets": [
+        4096,
+        16384,
+        32768,
+        65536,
+        131072
+      ]
+    },
+    "mandel": {
+      "enabled": true,
+      "cleared": true,
+      "rights": "David Bucciarelli MIT notice in NOTICE.txt",
+      "version": "0.4-dev",
+      "revision": "853d34fefcf894db8841b7fac3ec0472bc315201dcaa37412e63e4cd9d8f515b",
+      "preview": "mandel.png",
+      "production": {
+        "path": "mandel/production",
+        "main.js": "8cefd965551a81e7bd9fc5a35b8f6a41bb36be7dbae0618962ab5b7b03783737",
+        "main.wasm": "853d34fefcf894db8841b7fac3ec0472bc315201dcaa37412e63e4cd9d8f515b"
+      },
+      "shader": {
+        "127": {
+          "source": "652f751d3ffc52f2d1da2788768597ab77c5f3ad11c85b3fc3014c7af7218bac",
+          "reflection": "8ed9a84cf2f888cd094ffad13cf24d2d9eb8f1d2d0dc4af04039040bc0b1d222",
+          "wgsl": "a3f463042ca9ba30ca5106c7f386738cfd217b2a5cec94a4c14616954e1603d1"
+        },
+        "255": {
+          "source": "f35efbe8830587dae8703b92cf3f1e12006cca2f2bc72a92a8e6c77824f25b36",
+          "reflection": "32cef94b9f57fff789f1a978216d5579e6a7e6965206dab2a6b93a01a4a8afa5",
+          "wgsl": "220ff9e476a95ee6aa1f8e523e142b88b610c5e8bb3d80a09ebd65c723534295"
+        },
+        "510": {
+          "source": "c5c5e735e7a94bd85adb8e6d84aa608039d252bb890404e78ac66eb5cb673f0f",
+          "reflection": "46806543df46f43f92ba99346cc69504b52ac4d1972404996c69c3e4f78e1817",
+          "wgsl": "91a3320b44b9abbc143c41a1ebccd507458a2cde10e9ee16534d0c0ef8600014"
+        },
+        "1020": {
+          "source": "eca8df35d9c496f62e164ed7ea0205622abb9e1adc6cd893f0f1de6c68f40a86",
+          "reflection": "a66cfd9e3cd9e748d9a7dec4f6c40fcf95c0c9aa1a7a1423fe5ea964de72e792",
+          "wgsl": "d717fd2ef8cd6a8fc0ce4f613d0b1ce18973b1073135693c9b475ca89e5b0d91"
+        }
+      }
+    }
+  }
+}
