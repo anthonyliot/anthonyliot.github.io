@@ -645,12 +645,36 @@
       "route": "alcove-00033fcb4650e2f6/index.html",
       "preview": "alcove-00033fcb4650e2f6/capture.png",
       "rights": "alcove-00033fcb4650e2f6/NOTICE.txt"
+    },
+    "ridge": {
+      "variant": "Original fixed-point terrain and water reflection",
+      "grids": [
+        [
+          512,
+          320
+        ],
+        [
+          1024,
+          640
+        ]
+      ],
+      "production": {
+        "grid-1024.js": "c04d37d4a737177d8937ddcbcf484585ba3e670123b7de22e04f1688625d5e1f",
+        "grid-1024.wasm": "c9c7773e4bb38aed964bfd8661817f29004ed871dc3c491314fda740fe814eb8",
+        "grid-512.js": "bc648a65f5fe88da352d761130502f9cea431bb23df6ed732b8c2463532583d5",
+        "grid-512.wasm": "1711a966f04475224b4b21b0c1bb5c249c94f92696fee2936c0d57c43f8b77a7",
+        "viewer.mjs": "46decf6403c896ea23743e8286817a0c900a125e2a26fa152cca5de2b66746b3"
+      },
+      "enabled": true,
+      "route": "ridge-ab6f20c13b3ddd7c/index.html",
+      "preview": "ridge-ab6f20c13b3ddd7c/capture.png",
+      "rights": "ridge-ab6f20c13b3ddd7c/NOTICE.txt"
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "cf7bb4ea76ac299c4dc1d5af95b1c9cb01accd6a9f31f54ce6cee0287fd86d63",
+    "index.html": "0562c31d4dc3daaa7476b0dfcca0069cc0a0220ad4d4d6d2a98c7b9775a7ed5d",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -893,7 +917,18 @@
     "alcove-00033fcb4650e2f6/index.html": "756880db00f21b4288a41e61587940a86d9cce1dd1a29022316b9b4adcba97ed",
     "alcove-00033fcb4650e2f6/style.css": "24d6b63a520f3d51815547cb6448afb5017c9992192679708e3eeaa5fcb1d911",
     "alcove-00033fcb4650e2f6/viewer.mjs": "88f64d74bd32572cfe16d11282e8e76c21f8be646fdea75c7e7f4912553d6b1d",
-    "alcove-00033fcb4650e2f6/card.mjs": "925905a73fa7be214e3214f48c38f5f625b310d333a723b7ef8e8e8308244d52"
+    "alcove-00033fcb4650e2f6/card.mjs": "925905a73fa7be214e3214f48c38f5f625b310d333a723b7ef8e8e8308244d52",
+    "ridge-ab6f20c13b3ddd7c/NOTICE.txt": "d68bb86e265cb5d94a6ac2198e469b225c5ceaa85c85301714b8f55b154f3347",
+    "ridge-ab6f20c13b3ddd7c/capture.png": "e9684e81d2ddbcdd7a8b11f3d866ee4c1476f30ecd8c544d5fb9c1c6a7ee745f",
+    "ridge-ab6f20c13b3ddd7c/grid-1024.js": "c04d37d4a737177d8937ddcbcf484585ba3e670123b7de22e04f1688625d5e1f",
+    "ridge-ab6f20c13b3ddd7c/grid-1024.wasm": "c9c7773e4bb38aed964bfd8661817f29004ed871dc3c491314fda740fe814eb8",
+    "ridge-ab6f20c13b3ddd7c/grid-512.js": "bc648a65f5fe88da352d761130502f9cea431bb23df6ed732b8c2463532583d5",
+    "ridge-ab6f20c13b3ddd7c/grid-512.wasm": "1711a966f04475224b4b21b0c1bb5c249c94f92696fee2936c0d57c43f8b77a7",
+    "ridge-ab6f20c13b3ddd7c/grids.json": "c1b7cc67e2a15d9536bed066f3dba42da6af2175ccf5c10ba3ca1e30dd2dfa96",
+    "ridge-ab6f20c13b3ddd7c/index.html": "b2b7d77cf37de2880d8d769ef2c4c0cb8f1e37a9a7848356aec0f0974ab7e01b",
+    "ridge-ab6f20c13b3ddd7c/style.css": "3dfd036b3661ce3f1e5360994a1ff4f70f1802c17de545997b3050ec2f3653b4",
+    "ridge-ab6f20c13b3ddd7c/viewer.mjs": "46decf6403c896ea23743e8286817a0c900a125e2a26fa152cca5de2b66746b3",
+    "ridge-ab6f20c13b3ddd7c/card.mjs": "8558bb4193aca1ffc1813a84b5015d9410abc1013af80229dfe2c5c6c8af1f28"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -901,7 +936,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "ed1bef0112ef306b731ee1d984e3a83f82358dbf",
-    "manifest": "0b0e0fd1c6c27c1850bcba63261a147c300b24f4beb728b0615f55b9e08c954c"
+    "parent": "6d17bb45983e0d75e87a02609af049592a75220b",
+    "manifest": "4ffbb6d8d936eea7d56f1a61fe48593c28e04e304dea3d816600ee4269601105"
   }
 }
