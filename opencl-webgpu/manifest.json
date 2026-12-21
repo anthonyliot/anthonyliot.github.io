@@ -634,17 +634,23 @@
         [
           512,
           320
+        ],
+        [
+          1024,
+          640
         ]
       ],
       "production": {
         "alcove.js": "4ae8b5b6093a97a4e4f4f5453f6df62532182050d4f8234d104b5e98039f9270",
         "alcove.wasm": "aeb2b4ba4afdef96880c4da5a53d7acf34fb6f902915809f7a35d3364171f5ea",
-        "viewer.mjs": "88f64d74bd32572cfe16d11282e8e76c21f8be646fdea75c7e7f4912553d6b1d"
+        "ultra.js": "535fc06ee415d7a64dfa61eba1efbdbaabdfd313ff363f1aac7846bc4df3c6a7",
+        "ultra.wasm": "cebc93ba82a66119a0e258c87f8e1d09bdd6b491c9e667a1103afce9cbf14ca5",
+        "viewer.mjs": "00f5e3f2a4eab55318d9397d6301e0e9f783bb46b63b1986a35d4ca735524a37"
       },
       "enabled": true,
-      "route": "alcove-00033fcb4650e2f6/index.html",
-      "preview": "alcove-00033fcb4650e2f6/capture.png",
-      "rights": "alcove-00033fcb4650e2f6/NOTICE.txt"
+      "route": "alcove-6c28b1dfca085b3b/index.html",
+      "preview": "alcove-6c28b1dfca085b3b/capture.png",
+      "rights": "alcove-6c28b1dfca085b3b/NOTICE.txt"
     },
     "ridge": {
       "variant": "Original fixed-point terrain and water reflection",
@@ -701,7 +707,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "adc7bc4a91e738091cccb85fb33e6721a1ee886e5419ab34b30695402d65e915",
+    "index.html": "6bf628cd69bf30c4db0c87bfa5bfa5a401db1a1a87b0ce7943acd897af26e43c",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -969,7 +975,17 @@
     "haze-2fc8107f93aca39e/source.tar.gz": "b87c2a95c7db7fa28d71e4e6f03273075a3b6eb75a779336497c317b008d37bb",
     "haze-2fc8107f93aca39e/studio.css": "8294eaaac68f9913d08106d8b281c359017c7b17eacb2690024dc0f3fbbae2fa",
     "haze-2fc8107f93aca39e/viewer.mjs": "f0d35bbd5b3c3b93f3cfb26ef9fca8a874c5518b0ed2127f5c0ce52d66cc8bbe",
-    "haze-2fc8107f93aca39e/card.mjs": "6a71b9f30b81431f44199b43a2df5b296d463d94152f606b9f880ca6f1933e96"
+    "haze-2fc8107f93aca39e/card.mjs": "6a71b9f30b81431f44199b43a2df5b296d463d94152f606b9f880ca6f1933e96",
+    "alcove-6c28b1dfca085b3b/NOTICE.txt": "f7e6484a399915c069dfe7a696af10e9be2b6011abe44e68bcbb5d62d9360015",
+    "alcove-6c28b1dfca085b3b/alcove.js": "4ae8b5b6093a97a4e4f4f5453f6df62532182050d4f8234d104b5e98039f9270",
+    "alcove-6c28b1dfca085b3b/alcove.wasm": "aeb2b4ba4afdef96880c4da5a53d7acf34fb6f902915809f7a35d3364171f5ea",
+    "alcove-6c28b1dfca085b3b/capture.png": "293f366484db0be7c34bacceafc3512a64226e987e809a1d50e655a2ac501518",
+    "alcove-6c28b1dfca085b3b/index.html": "0b336028e0012ec70c47247fb330b9e62512b74d5973689b999327c4bfc3a484",
+    "alcove-6c28b1dfca085b3b/style.css": "6c1b2391fecad8c6fe27bbefd3ef7dd31365c6a34f15675d4d19d1ca8009fa9f",
+    "alcove-6c28b1dfca085b3b/ultra.js": "535fc06ee415d7a64dfa61eba1efbdbaabdfd313ff363f1aac7846bc4df3c6a7",
+    "alcove-6c28b1dfca085b3b/ultra.wasm": "cebc93ba82a66119a0e258c87f8e1d09bdd6b491c9e667a1103afce9cbf14ca5",
+    "alcove-6c28b1dfca085b3b/viewer.mjs": "00f5e3f2a4eab55318d9397d6301e0e9f783bb46b63b1986a35d4ca735524a37",
+    "alcove-6c28b1dfca085b3b/card.mjs": "63914fad2b5d2f5b60c6c4a9f3b9699bbbab2f583b4fb69b2382e5f30f471ade"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -977,7 +993,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "6ba67028e1d02d4c962ff980032b6390674b798c",
-    "manifest": "47d401df99771de9588e00df6e2dfc6ff230ee42cd8e4e2ab6d32d1f85f18aa2"
+    "parent": "56cc1082145cc6dc201a4fc441c8512e3c493583",
+    "manifest": "605980be0029c06c9c3867d778d8be2429f10938b65ba4098eaaddb9ae8555b0"
   }
 }
