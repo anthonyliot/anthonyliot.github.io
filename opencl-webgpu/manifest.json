@@ -750,8 +750,8 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "387b4282b89da03f33136472a80ccd511c917280333b8fff1f9e2833d5d36367",
-    "demo.html": "9772e7c7089910abb44f23faa9333910b1a9d730bad5ee2dc4b1dea49beffe6c",
+    "index.html": "a0b6e35b833704c28e029f2f66cb9fc0dc95f534414a20262565c944f5ca69c8",
+    "demo.html": "a8202078ad5a754fb7f1e3e8041217d45041a779536fdaf5651dc5389ce4a5cb",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
     "ocltoys-mandel-24758df17522cf21/NOTICE.txt": "ff877671a9f7a1951c8e6eee9d75afdc0af8656a70afae6200ac72f285037598",
@@ -1188,7 +1188,23 @@
     "ridge-4ff5c5cb2f6f2de9/index.html": "a0b24e346021c523f00f32ccfa49ff90ebdd840594ad3c9047f5bf71e9002dfe",
     "ridge-4ff5c5cb2f6f2de9/style.css": "3dfd036b3661ce3f1e5360994a1ff4f70f1802c17de545997b3050ec2f3653b4",
     "ridge-4ff5c5cb2f6f2de9/viewer.mjs": "d4d1ea07e3dbf96cfc6828eb107e7c56f9a7e592a609a93d5cd301a62fe0cbb9",
-    "ridge-4ff5c5cb2f6f2de9/card.mjs": "c0d1d7eccc885282cbfaae550256da27ecdfeaea8380fee4ec758c7425fb81da"
+    "ridge-4ff5c5cb2f6f2de9/card.mjs": "c0d1d7eccc885282cbfaae550256da27ecdfeaea8380fee4ec758c7425fb81da",
+    "examples-a0c04e3fdfdce67a/alcove/1024/alcove.cl": "11d2e36da6f935d20a0c7a6535a03b797092c6a30fb27f66efd0183be1bb283a",
+    "examples-a0c04e3fdfdce67a/alcove/NOTICE.txt": "f7e6484a399915c069dfe7a696af10e9be2b6011abe44e68bcbb5d62d9360015",
+    "examples-a0c04e3fdfdce67a/alcove/512/alcove.cl": "b4061c011b8553db29dce32715f7280418e4c05ea668d724dcbf06674442179a",
+    "examples-a0c04e3fdfdce67a/facets/facets-1024.cl": "41ba306c004fce09b3498dfb5a0200e59926aadcd4ea1d0d4b809c52d108d146",
+    "examples-a0c04e3fdfdce67a/facets/NOTICE.txt": "4e5829f7b549eb97dd3b71e577fcc9c057de5f440bc9b6b2f8d3e5053f6e05f0",
+    "examples-a0c04e3fdfdce67a/facets/facets.cl": "c0cb4732d433d6e5dea07b4f52764f12e0277617c84cce1af8f0fd61ca53085d",
+    "examples-a0c04e3fdfdce67a/ridge/ridge-1024.cl": "1ef51bb0e62afe9d9b61dcc7f27a26811884015e773b37533f2fb81f7977ccc6",
+    "examples-a0c04e3fdfdce67a/ridge/NOTICE.txt": "d68bb86e265cb5d94a6ac2198e469b225c5ceaa85c85301714b8f55b154f3347",
+    "examples-a0c04e3fdfdce67a/ridge/ridge-512.cl": "d509f0d7a8e35c601d39ce08e7e8ebcb02c33d10f34fbc7d57c129633de80e24",
+    "examples-a0c04e3fdfdce67a/vista/arith.cl": "f690068bd047c07be80e7626fe98fde92d9129ee704d37aa2b6e7490b2459d0a",
+    "examples-a0c04e3fdfdce67a/vista/NOTICE.txt": "e4f243fcdc6ae64cc27966b3b4ee5bf29ecb53d0ea963843ef79ba74b7170a64",
+    "examples-a0c04e3fdfdce67a/vista/fields.cl": "902f56c5847f7b9c496c3bbbfccb66b4b5d3e15ebb60363d03f493c734f8efcb",
+    "examples-a0c04e3fdfdce67a/vista/kernel.cl": "92977f3b5d5f485a4cfc76e52aa763fcd4b7466b10f3552f37712e88b3c8895e",
+    "examples-a0c04e3fdfdce67a/vista/sample.cl": "8e2f1fa7b11ece412da9995d8084040739f883184bbae4f28f7980e72dccc472",
+    "links-f59bfb2b798cccab.css": "a3409fb8686a6824e63aa7631fd447c6762fdf878bee7a4a55a1e4aa9eebe102",
+    "links-f59bfb2b798cccab.mjs": "6ea3d7724a70ac9928121149619d6b2d704b1c7d9e0c85970a432b16740029b6"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-8199b9b7f4758244ac52",
@@ -1196,7 +1212,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "dceb120adc4a5ad8b6fe4551b676713b3a7ecab7",
-    "manifest": "975483bd81cf2e8cf370aab706b71e9bcda10b19ac271a198a20ffb9ad122269"
+    "parent": "2c854764d47e553d8d5e95cf340251b8d8c836d9",
+    "manifest": "53a46ff137ed26e0a3795682a6e5d11a2a163e48ecad14a1a86fc0504e0f3bb6"
   }
 }
