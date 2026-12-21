@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haze Orbit · OCLToys SmallptGPU</title>
+<meta name="description" content="A two-event volumetric path tracing study using OpenCL and WebGPU. Compare real samples of a miniature scene.">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><a href="../index.html"><span aria-hidden="true">←</span> Gallery</a>
+<span class="brand"><i></i> OpenCL / WebGPU</span>
+<a href="CHANGES.txt">Credits</a></header>
+<main>
+<div class="intro">
+<div><div class="label">OCLToys SmallptGPU <span>·</span> Experimental</div>
+<h1>Haze Orbit<span>.</span></h1></div>
+<p>Watch the mist soften as more light paths reach each pixel. Drag the divider to compare the first sample with the latest render.</p>
+</div>
+<div class="layout">
+<section aria-label="Sample comparison">
+<div class="frame" id="frame">
+<canvas width="129" height="73" aria-label="An assortment of matte spheres above a curved slate surface, lit through a fine mist"></canvas>
+<div id="empty"><i></i> Waiting for the first sample</div>
+<div id="marker" hidden aria-hidden="true"></div>
+</div>
+<div class="labels"><span>First sample</span><span id="latest">Latest sample</span></div>
+<input id="wipe" type="range" aria-label="First sample portion" min="0" max="129" value="0" disabled>
+<div class="under"><button type="button" id="save" disabled>Save PNG</button><button type="button" id="report" disabled>Export JSON</button></div>
+</section>
+<aside>
+<div class="asideTitle"><span class="label">Refinement</span><span class="led" aria-hidden="true"></span></div>
+<div class="readout"><strong id="count">0 / 4</strong> samples per pixel</div>
+<progress id="progress" max="4" value="0"></progress>
+<div id="state" role="status" aria-live="polite">Loading renderer…</div>
+<label for="limit">Sample limit</label>
+<select id="limit" disabled><option value="1">1 sample per pixel</option><option value="2">2 samples per pixel</option><option value="3">3 samples per pixel</option><option value="4" selected>4 samples per pixel</option></select>
+<div class="row"><button id="pause" disabled>Pause</button><button id="reset" disabled>Reset</button><button id="stop" disabled>Stop</button></div>
+<dl>
+<dt>Traced grid</dt><dd>129 × 73</dd>
+<dt>Last sample</dt><dd id="time">—</dd>
+<dt>Field storage</dt><dd id="fields">—</dd>
+<dt>WebGPU adapter</dt><dd id="adapter">—</dd>
+</dl>
+</aside>
+</div>
+<details><summary>Inside the renderer</summary>
+<div class="notes">
+<p>The camera and scene are fixed. Each pixel follows a deterministic random stream. A ray can meet mist, a matte surface or a light. The trace ends after two events. Changing the sample limit starts the same sequence over.</p>
+<p>This is an adaptation of David Bucciarelli’s OCLToys SmallptGPU with original geometry. It omits glass and longer paths. The visible grain is part of the four-sample result. The canvas scales the image for display.</p>
+<p>The browser checks every completed sample before showing it. Wall times include submission and readback. Field storage counts OpenCL buffers alone. Backgrounding pauses work at the next sample boundary.</p>
+</div></details>
+</main>
+<footer>
+<span>OCLToys · David Bucciarelli &nbsp; / &nbsp; Adaptation · Anthony Liot</span>
+<nav aria-label="License and source"><a href="NOTICE.txt">Notices</a><a href="LICENSE.txt">GPL v3+</a><a href="AUTHORS.txt">Authors</a><a href="source.tar.gz" download="haze-orbit-source.tar.gz">Download source ↓</a></nav>
+</footer>
+<script type="module" src="viewer.mjs"></script>
+</body></html>

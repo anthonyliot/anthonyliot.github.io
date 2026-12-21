@@ -669,12 +669,39 @@
       "route": "ridge-ab6f20c13b3ddd7c/index.html",
       "preview": "ridge-ab6f20c13b3ddd7c/capture.png",
       "rights": "ridge-ab6f20c13b3ddd7c/NOTICE.txt"
+    },
+    "haze": {
+      "version": "1.0",
+      "variant": "Haze Orbit / two-event matte / relaxed FP32",
+      "origin": "OCLToys SmallptGPU by David Bucciarelli. Original scene and field composition by Anthony Liot.",
+      "source": {
+        "file": "haze-2fc8107f93aca39e/source.tar.gz",
+        "sha256": "b87c2a95c7db7fa28d71e4e6f03273075a3b6eb75a779336497c317b008d37bb",
+        "files": 1247
+      },
+      "grids": [
+        [
+          129,
+          73
+        ]
+      ],
+      "debug": false,
+      "production": {
+        "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+        "viewer.mjs": "f0d35bbd5b3c3b93f3cfb26ef9fca8a874c5518b0ed2127f5c0ce52d66cc8bbe",
+        "probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
+        "probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734"
+      },
+      "enabled": true,
+      "route": "haze-2fc8107f93aca39e/index.html",
+      "preview": "haze-2fc8107f93aca39e/capture.png",
+      "rights": "haze-2fc8107f93aca39e/NOTICE.txt"
     }
   },
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "0562c31d4dc3daaa7476b0dfcca0069cc0a0220ad4d4d6d2a98c7b9775a7ed5d",
+    "index.html": "adc7bc4a91e738091cccb85fb33e6721a1ee886e5419ab34b30695402d65e915",
     "demo.html": "b2cf5893bea2a6dc8901f6d55d55395408e0c69e2fce5cbc3bae8e4b309b5741",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -928,7 +955,21 @@
     "ridge-ab6f20c13b3ddd7c/index.html": "b2b7d77cf37de2880d8d769ef2c4c0cb8f1e37a9a7848356aec0f0974ab7e01b",
     "ridge-ab6f20c13b3ddd7c/style.css": "3dfd036b3661ce3f1e5360994a1ff4f70f1802c17de545997b3050ec2f3653b4",
     "ridge-ab6f20c13b3ddd7c/viewer.mjs": "46decf6403c896ea23743e8286817a0c900a125e2a26fa152cca5de2b66746b3",
-    "ridge-ab6f20c13b3ddd7c/card.mjs": "8558bb4193aca1ffc1813a84b5015d9410abc1013af80229dfe2c5c6c8af1f28"
+    "ridge-ab6f20c13b3ddd7c/card.mjs": "8558bb4193aca1ffc1813a84b5015d9410abc1013af80229dfe2c5c6c8af1f28",
+    "haze-2fc8107f93aca39e/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
+    "haze-2fc8107f93aca39e/CHANGES.txt": "db78564564f4780c71607d19235e200f7867b6eb3408608267fcacece68366ce",
+    "haze-2fc8107f93aca39e/LICENSE.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "haze-2fc8107f93aca39e/NOTICE.txt": "afdce91c99c6d290169c011bbc5ea6d1d2b5b044cbce00580f16d230fdbcfeab",
+    "haze-2fc8107f93aca39e/capture.png": "e5e5e80855dd480dbc605f58c936bfab34223b9be63ad439e54d49c77de67d38",
+    "haze-2fc8107f93aca39e/config.json": "91f2f0947659e5db5685efa60024789f1ff479d54aa19fdd3ba367bfa1cc0adf",
+    "haze-2fc8107f93aca39e/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "haze-2fc8107f93aca39e/index.html": "e81844c629d2fe8b47f57dbee58a6d65dc85ca6b56db6f2a21aecc8ce8e497b2",
+    "haze-2fc8107f93aca39e/probe.js": "dad54c55f14b586082c924015f06cfe498840b76238a7276f0971834147f6200",
+    "haze-2fc8107f93aca39e/probe.wasm": "ceba8ab4a48e83aa3ca36d955f19a5c94445777cba8efa57770c8cc6c0588734",
+    "haze-2fc8107f93aca39e/source.tar.gz": "b87c2a95c7db7fa28d71e4e6f03273075a3b6eb75a779336497c317b008d37bb",
+    "haze-2fc8107f93aca39e/studio.css": "8294eaaac68f9913d08106d8b281c359017c7b17eacb2690024dc0f3fbbae2fa",
+    "haze-2fc8107f93aca39e/viewer.mjs": "f0d35bbd5b3c3b93f3cfb26ef9fca8a874c5518b0ed2127f5c0ce52d66cc8bbe",
+    "haze-2fc8107f93aca39e/card.mjs": "6a71b9f30b81431f44199b43a2df5b296d463d94152f606b9f880ca6f1933e96"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-e600d46999788b6b51e5",
@@ -936,7 +977,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "6d17bb45983e0d75e87a02609af049592a75220b",
-    "manifest": "4ffbb6d8d936eea7d56f1a61fe48593c28e04e304dea3d816600ee4269601105"
+    "parent": "6ba67028e1d02d4c962ff980032b6390674b798c",
+    "manifest": "47d401df99771de9588e00df6e2dfc6ff230ee42cd8e4e2ab6d32d1f85f18aa2"
   }
 }

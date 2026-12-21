@@ -1,0 +1,21 @@
+Haze Orbit · OCLToys SmallptGPU adaptation · 20 December 2026
+
+Copyright 2026 Anthony Liot, OpenCL-WebGPU. Combined program under the
+GNU General Public License version 3 or later. See LICENSE.txt, AUTHORS.txt
+and NOTICE.txt. The free corresponding source is in source.tar.gz.
+
+David “Dade” Bucciarelli's OCLToys SmallptGPU and Kevin Beason's smallpt
+inspired this study. The historical Cornell Fog scene, code archive and
+native results are not part of the application. The scene is a new
+arrangement of ten spheres including a soft light enclosure and curved
+slate. The viewer uses an OpenCL field composition for WebGPU, deterministic
+per-pixel seeds, a two-event limit, fog scattering, diffuse reflections
+and accumulation over one to four samples. There is no dielectric material
+or free camera in this version. Flight interval, phase, intersection
+and trigonometric computations use an explicit portable order. Some
+trajectories can differ from historical native builds.
+
+The 129 × 73 grid is fixed. Each validated sample replaces the canvas.
+The slider compares the first sample on the left with the newest sample
+on the right. Pause takes effect at a sample boundary. Reset cancels
+after pending GPU work and starts the same deterministic sequence.
