@@ -695,16 +695,16 @@
         ]
       ],
       "production": {
-        "grid-1024.js": "c04d37d4a737177d8937ddcbcf484585ba3e670123b7de22e04f1688625d5e1f",
-        "grid-1024.wasm": "c9c7773e4bb38aed964bfd8661817f29004ed871dc3c491314fda740fe814eb8",
-        "grid-512.js": "bc648a65f5fe88da352d761130502f9cea431bb23df6ed732b8c2463532583d5",
-        "grid-512.wasm": "1711a966f04475224b4b21b0c1bb5c249c94f92696fee2936c0d57c43f8b77a7",
-        "viewer.mjs": "f003eea7eb88a3345acce81e67635c5bd8cb36c7bab610270588c725a4d0f426"
+        "grid-1024.js": "fa89a2bf5a1905ca4f070eeab462bc83345182610cd373bb5c2def964135b0b8",
+        "grid-1024.wasm": "1b9a0e92544ba18cf4ee266e16b23c9cf624eb039a3a475c75bfc435f2e0568a",
+        "grid-512.js": "4d0fecc56b107d8fc752872aa8229e378e987ef056affb4074c5c957f99de4da",
+        "grid-512.wasm": "b0001b3e2a0fdf7cf124425f07a6ec62e5356d9fd97d1865bab0efe50c255341",
+        "viewer.mjs": "d4d1ea07e3dbf96cfc6828eb107e7c56f9a7e592a609a93d5cd301a62fe0cbb9"
       },
       "enabled": true,
-      "route": "ridge-7f73ad7aac3b15ec/index.html",
-      "preview": "ridge-7f73ad7aac3b15ec/capture.png",
-      "rights": "ridge-7f73ad7aac3b15ec/NOTICE.txt"
+      "route": "ridge-4ff5c5cb2f6f2de9/index.html",
+      "preview": "ridge-4ff5c5cb2f6f2de9/capture.png",
+      "rights": "ridge-4ff5c5cb2f6f2de9/NOTICE.txt"
     },
     "haze": {
       "version": "1.2",
@@ -750,7 +750,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "b5215099cc9e8ad0a51d05dacaf1a5984e9f81ba403c2b8a09fcb601a452c0ec",
+    "index.html": "387b4282b89da03f33136472a80ccd511c917280333b8fff1f9e2833d5d36367",
     "demo.html": "9772e7c7089910abb44f23faa9333910b1a9d730bad5ee2dc4b1dea49beffe6c",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1177,7 +1177,18 @@
     "splitlight-24fc350dc3b0f98b/probe.wasm": "9c7d6b5cde73d8db9c6925a74ef326a30d6aca91066c31c1878de69df1607d92",
     "splitlight-24fc350dc3b0f98b/view.css": "7715e59b120b1aab00724a1ae026da47ad3c431f288d7f908758c5179dfe12e5",
     "splitlight-24fc350dc3b0f98b/view.mjs": "75ef42e4c093c17e54ab3e292e0f11c4ff2160050652cce8880b384510653035",
-    "splitlight-24fc350dc3b0f98b/card.mjs": "47ccfc073b8f29af5a3c6d5a1dd5d01a63a0126a668121c619120e89ffc09415"
+    "splitlight-24fc350dc3b0f98b/card.mjs": "47ccfc073b8f29af5a3c6d5a1dd5d01a63a0126a668121c619120e89ffc09415",
+    "ridge-4ff5c5cb2f6f2de9/NOTICE.txt": "d68bb86e265cb5d94a6ac2198e469b225c5ceaa85c85301714b8f55b154f3347",
+    "ridge-4ff5c5cb2f6f2de9/capture.png": "e9684e81d2ddbcdd7a8b11f3d866ee4c1476f30ecd8c544d5fb9c1c6a7ee745f",
+    "ridge-4ff5c5cb2f6f2de9/grid-1024.js": "fa89a2bf5a1905ca4f070eeab462bc83345182610cd373bb5c2def964135b0b8",
+    "ridge-4ff5c5cb2f6f2de9/grid-1024.wasm": "1b9a0e92544ba18cf4ee266e16b23c9cf624eb039a3a475c75bfc435f2e0568a",
+    "ridge-4ff5c5cb2f6f2de9/grid-512.js": "4d0fecc56b107d8fc752872aa8229e378e987ef056affb4074c5c957f99de4da",
+    "ridge-4ff5c5cb2f6f2de9/grid-512.wasm": "b0001b3e2a0fdf7cf124425f07a6ec62e5356d9fd97d1865bab0efe50c255341",
+    "ridge-4ff5c5cb2f6f2de9/grids.json": "3e5e16b4b65a4b0f29fa6f0fae2ceae13e2efc780c05b08a21d51ece9a0cb07a",
+    "ridge-4ff5c5cb2f6f2de9/index.html": "a0b24e346021c523f00f32ccfa49ff90ebdd840594ad3c9047f5bf71e9002dfe",
+    "ridge-4ff5c5cb2f6f2de9/style.css": "3dfd036b3661ce3f1e5360994a1ff4f70f1802c17de545997b3050ec2f3653b4",
+    "ridge-4ff5c5cb2f6f2de9/viewer.mjs": "d4d1ea07e3dbf96cfc6828eb107e7c56f9a7e592a609a93d5cd301a62fe0cbb9",
+    "ridge-4ff5c5cb2f6f2de9/card.mjs": "c0d1d7eccc885282cbfaae550256da27ecdfeaea8380fee4ec758c7425fb81da"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-8199b9b7f4758244ac52",
@@ -1185,7 +1196,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "db32de632c6b562bf57e4e1e0ce80bf081dfca33",
-    "manifest": "e8bf24aef29699028a44c83537ffb1fb22a704436a5a1bba326d302d6608a973"
+    "parent": "dceb120adc4a5ad8b6fe4551b676713b3a7ecab7",
+    "manifest": "975483bd81cf2e8cf370aab706b71e9bcda10b19ac271a198a20ffb9ad122269"
   }
 }

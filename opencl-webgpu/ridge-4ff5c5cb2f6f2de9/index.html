@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18182c">
+<title>Ridge · Sunset Passage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav><a href="../index.html#gallery">← All demonstrations</a><span>OpenCL / WebGPU</span></nav>
+  <header><h1>Ridge</h1><span>Sunset Passage</span></header>
+  <section aria-label="Live landscape">
+    <div class="stage">
+      <canvas hidden aria-label="Sunset between folded mountain ranges" tabindex="0"></canvas>
+      <div class="readout"><span id="frame">Preparing the view</span><span id="angle"></span></div>
+    </div>
+    <div class="controls">
+      <div class="row">
+        <button id="back" aria-label="Previous view">←</button>
+        <button id="spin" aria-pressed="false">Play</button>
+        <button id="forward" aria-label="Next view">→</button>
+        <input id="orbit" type="range" min="0" max="95" value="0" aria-label="Camera position">
+      </div>
+      <div class="row">
+        <select aria-label="Compute resolution" id="size">
+          <option value="512">Standard · 512 × 320</option>
+          <option value="1024">Ultra · 1024 × 640</option>
+        </select>
+        <button id="reset">Reset</button>
+        <button id="stop">Stop</button>
+      </div>
+    </div>
+  </section>
+  <p id="state" role="status">Starting OpenCL on WebGPU…</p>
+  <div class="details">
+    <div>
+      <h2>Cross the valley</h2>
+      <p>Drag horizontally or press the arrow keys to move the camera. Play cycles through 96 views. The GPU samples twelve layers of folded terrain and reflects their silhouettes on the lake.</p>
+    </div>
+    <dl>
+      <div><dt>Render + readback</dt><dd id="time">—</dd></div>
+      <div><dt>Frames shown</dt><dd id="total">0</dd></div>
+      <div><dt>Field storage</dt><dd id="memory">—</dd></div>
+    </dl>
+  </div>
+  <footer><a href="NOTICE.txt">Credits and licenses</a><div class="row"><button id="save" disabled>Save PNG</button><button id="report">Diagnostics</button></div></footer>
+</main>
+<script type="module" src="./viewer.mjs"></script>
+</body>
+</html>
