@@ -1,0 +1,40 @@
+{
+  "app": "clock",
+  "runtime": "002028fefb72fb618b33dec568463eaf47d4d93adc8e68a4131e7af5af6b1e97",
+  "js": "5fcde0fef4f12ee01ccb3302c72b51da483a61942d9cb19a854026e59307d2b2",
+  "wasm": "cebb1a3bdb1b7092776b281d41c3074ce1eb0ac89ecf05991949b2af701e7685",
+  "wgsl": "0935b7ec7cb6eb8ca15b9ceca12521e982296457f6199250cb73685b3e6e1bf0",
+  "variant": "projection-v1",
+  "width": 256,
+  "height": 160,
+  "grids": [
+    {
+      "name": "Compact",
+      "width": 128,
+      "height": 80,
+      "bytes": 40960,
+      "label": "Compact · 128 × 80"
+    },
+    {
+      "name": "Standard",
+      "width": 256,
+      "height": 160,
+      "bytes": 163840,
+      "label": "Standard · 256 × 160"
+    },
+    {
+      "name": "High",
+      "width": 512,
+      "height": 320,
+      "bytes": 655360,
+      "label": "High · 512 × 320"
+    },
+    {
+      "name": "Ultra",
+      "width": 1024,
+      "height": 640,
+      "bytes": 2621440,
+      "label": "Ultra · 1024 × 640"
+    }
+  ]
+}
