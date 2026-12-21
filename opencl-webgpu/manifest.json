@@ -554,18 +554,22 @@
         [
           256,
           144
+        ],
+        [
+          512,
+          288
         ]
       ],
       "production": {
         "deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
-        "probe.js": "b01eec39d67dcb2644aee9ed9c4521fa3715272ec4a7ac31e2d468a913ec97fa",
-        "probe.wasm": "6a1f87426162fb7846c21695256911bd8f4608a1f864a9220a1aba7b217254aa",
-        "view.mjs": "209c3f78358fba37a24c433ffddc8d59b3dfb129926954a5650a06ee83bdedb1"
+        "probe.js": "47d361c09599874f656b392b6174fa9da6c7a5e5b5326df5438b2057c65163a4",
+        "probe.wasm": "9c7d6b5cde73d8db9c6925a74ef326a30d6aca91066c31c1878de69df1607d92",
+        "view.mjs": "75ef42e4c093c17e54ab3e292e0f11c4ff2160050652cce8880b384510653035"
       },
       "enabled": true,
-      "route": "splitlight-10fd93111a79c63e/index.html",
-      "preview": "splitlight-10fd93111a79c63e/capture.png",
-      "rights": "splitlight-10fd93111a79c63e/NOTICE.txt"
+      "route": "splitlight-24fc350dc3b0f98b/index.html",
+      "preview": "splitlight-24fc350dc3b0f98b/capture.png",
+      "rights": "splitlight-24fc350dc3b0f98b/NOTICE.txt"
     },
     "cornell": {
       "variant": "SmallptGPU v2.0 · ordered FP32, single GPU, fixed camera",
@@ -746,7 +750,7 @@
   "prefix": "/opencl-webgpu/",
   "hashes": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "index.html": "dba1070ba140dd639a8976cfa82cce5a6ef6fa4e4ae85e12949882768bcce0c2",
+    "index.html": "b5215099cc9e8ad0a51d05dacaf1a5984e9f81ba403c2b8a09fcb601a452c0ec",
     "demo.html": "9772e7c7089910abb44f23faa9333910b1a9d730bad5ee2dc4b1dea49beffe6c",
     "ocltoys-mandel-24758df17522cf21/AUTHORS.txt": "28271628a9459f41fb531714da4641c4c819068d365d0d57471024a0f6422598",
     "ocltoys-mandel-24758df17522cf21/COPYING.txt": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
@@ -1163,7 +1167,17 @@
     "haze-b4ee9cbc9252aa4b/source.tar.gz": "bafafe26fcfb2803580172c2bf71a5e6d00ab135143a05985a74e297d9f97661",
     "haze-b4ee9cbc9252aa4b/studio.css": "8b1928a5ae8776eaf324a84fd3d1c0d35aee26ed6bc8c83017c266f0d9f000ce",
     "haze-b4ee9cbc9252aa4b/viewer.mjs": "15023157f7336c3e56c7a69ff2a65c14690360a716ac0d525e67db5a1904d432",
-    "haze-b4ee9cbc9252aa4b/card.mjs": "bbb18b9a5c84202e83cadfdaa017fa093dc0f2c9fe0cff0eaed087c8fff975a6"
+    "haze-b4ee9cbc9252aa4b/card.mjs": "bbb18b9a5c84202e83cadfdaa017fa093dc0f2c9fe0cff0eaed087c8fff975a6",
+    "splitlight-24fc350dc3b0f98b/NOTICE.txt": "c74c43c799ea3e8918865e36ab05d210976eac8d04165d62a10cafaec7cadafd",
+    "splitlight-24fc350dc3b0f98b/capture.png": "3948ef4ec8178bb5ba450fe10cedadb8c00bc6990a3c6c8e41b52290c839285f",
+    "splitlight-24fc350dc3b0f98b/config.json": "f942eed7926315d9dc91698510b685129306c5976f5283dafc12b7f780db14a6",
+    "splitlight-24fc350dc3b0f98b/deadline.mjs": "1ffb2ab57e6abffa9d43411716d2f8aeeb73d6b7f7ec39e29749a2ce0c94fdda",
+    "splitlight-24fc350dc3b0f98b/index.html": "93dbbdeb5a6ce6fdd222bbf603cb7e8f766f575800b84b100011b10b17846f49",
+    "splitlight-24fc350dc3b0f98b/probe.js": "47d361c09599874f656b392b6174fa9da6c7a5e5b5326df5438b2057c65163a4",
+    "splitlight-24fc350dc3b0f98b/probe.wasm": "9c7d6b5cde73d8db9c6925a74ef326a30d6aca91066c31c1878de69df1607d92",
+    "splitlight-24fc350dc3b0f98b/view.css": "7715e59b120b1aab00724a1ae026da47ad3c431f288d7f908758c5179dfe12e5",
+    "splitlight-24fc350dc3b0f98b/view.mjs": "75ef42e4c093c17e54ab3e292e0f11c4ff2160050652cce8880b384510653035",
+    "splitlight-24fc350dc3b0f98b/card.mjs": "47ccfc073b8f29af5a3c6d5a1dd5d01a63a0126a668121c619120e89ffc09415"
   },
   "baseManifest": "792bb73248882ecec58c6de7194a2a3153691012eee8317d9ed6617d4364d41f",
   "bundle": "v-8199b9b7f4758244ac52",
@@ -1171,7 +1185,7 @@
   "fluidHostSha256": "f50d7f11d4a522f99c5017026c053b32b10e53a4c79c84bacfd5f0cc4e0f3b95",
   "maintenanceBase": "72d796edc2ab94f27ae6b0d2436c0fd2ebf9e5d255bf15ab9e915dc9f04fd2e5",
   "previousRelease": {
-    "parent": "2daebd4d59ab8b6d5795ed587b5440737d1b441c",
-    "manifest": "e90deb9336bfc36f5349fb9461af5bc9364d98267a1e277f7635f542e40cb71c"
+    "parent": "db32de632c6b562bf57e4e1e0ce80bf081dfca33",
+    "manifest": "e8bf24aef29699028a44c83537ffb1fb22a704436a5a1bba326d302d6608a973"
   }
 }
